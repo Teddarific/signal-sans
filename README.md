@@ -18,7 +18,7 @@ python3 -m http.server 8000
 
 The demo is a plain `<textarea>` set in Signal Sans. A Signal Sans / Plain Geist toggle turns the substitutions off with `font-feature-settings: "calt" 0`, the palette chips switch `font-palette` (the two dark palettes also switch the page to dark), and Custom overrides the anchor tint (CPAL entry 2) with `@font-palette-values`. The text is styled by CSS alone; the page's small script only fills in presets, the Custom tint, and the copyable CSS snippet.
 
-To deploy, point any static host at the repo root. On Vercel, import the repo with the "Other" preset and no build command. The canonical and `og:image` URLs in `index.html` assume `https://signalsans.com/`; change them there if the site lives elsewhere.
+To deploy, point any static host at the repo root. On Vercel, import the repo with the "Other" preset and no build command. The canonical, `og:url` and `og:image` URLs in `index.html` are absolute and point at `https://signal-sans-beta.vercel.app/`; update those four lines when the site moves to its own domain.
 
 ## Use it
 
