@@ -8,22 +8,48 @@ A pure-OpenType reading-focus font for AI output. Drop `fonts/SignalSans.woff2` 
 
 Built on [Geist](https://vercel.com/font) (SIL Open Font License 1.1), with Geist's kerning restored across the three weights. Color comes from `COLR`/`CPAL`, so palettes are selectable with CSS `font-palette`.
 
-## Playground
+## Demo site
 
-Open `index.html` in a browser, or serve the folder:
+`index.html` is the whole site: one static page, no build step and no dependencies. Open it in a browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-The playground is a plain `<textarea>` styled with Signal Sans, plus palette controls and a Plain Geist toggle.
+The demo is a plain `<textarea>` set in Signal Sans. A Signal Sans / Plain Geist toggle turns the substitutions off with `font-feature-settings: "calt" 0`, the palette chips switch `font-palette` (the two dark palettes also switch the page to dark), and Custom overrides the anchor tint (CPAL entry 2) with `@font-palette-values`. The text is styled by CSS alone; the page's small script only fills in presets, the Custom tint, and the copyable CSS snippet.
+
+To deploy, point any static host at the repo root. On Vercel, import the repo with the "Other" preset and no build command. The canonical and `og:image` URLs in `index.html` assume `https://signalsans.com/`; change them there if the site lives elsewhere.
+
+## Use it
+
+```css
+@font-face {
+  font-family: "Signal Sans";
+  src: url("/fonts/SignalSans.woff2") format("woff2");
+}
+
+@font-palette-values --signal {
+  font-family: "Signal Sans";
+  base-palette: 0; /* 0 Muted Clay, 1 Dusty Slate, 2 Quiet Sage, 3 Pure Ink,
+                      4 Whisper, 5 Dark Clay, 6 Dark Slate */
+}
+
+.ai-output {
+  font-family: "Signal Sans", sans-serif;
+  font-palette: --signal;
+  color: #57534E; /* Context tier */
+}
+```
 
 ## Files
 
-- `index.html` — playground
+- `index.html` — the demo site
 - `fonts/SignalSans.woff2`, `fonts/SignalSans.ttf` — the compiled font
 - `fonts/SignalSans.fea` — the generated OpenType feature source
-- `fonts/Geist-Variable.woff2`, `fonts/Geist-Regular.woff2` — Geist used by the playground UI
+- `fonts/Geist-Variable.woff2` — Geist, used by the site UI
+- `fonts/Geist-Regular.woff2` — static Geist Regular (not loaded by the site)
+- `fonts/GeistMono-Regular.woff2` — Geist Mono (Basic Latin subset), used for the site's code and labels
+- `favicon.svg`, `apple-touch-icon.png`, `og.png` — icons and the link-preview image
 - `build_font.py` — compiles the font
 - `test_shape.py` — shapes sample AI messages with HarfBuzz to check the substitutions
 
