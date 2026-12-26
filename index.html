@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Signal Sans — optical reading focus for AI output, inside the font</title>
+<style>
+  @font-face {
+    font-family: "Geist";
+    src: url("./fonts/Geist-Variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Signal Sans";
+    src: url("./fonts/SignalSans.woff2") format("woff2"),
+         url("./fonts/SignalSans.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+  }
+
+  @font-palette-values --signal-clay    { font-family: "Signal Sans"; base-palette: 0; }
+  @font-palette-values --signal-slate   { font-family: "Signal Sans"; base-palette: 1; }
+  @font-palette-values --signal-sage    { font-family: "Signal Sans"; base-palette: 2; }
+  @font-palette-values --signal-ink     { font-family: "Signal Sans"; base-palette: 3; }
+  @font-palette-values --signal-whisper { font-family: "Signal Sans"; base-palette: 4; }
+  @font-palette-values --signal-darkclay { font-family: "Signal Sans"; base-palette: 5; }
+  @font-palette-values --signal-darkslate { font-family: "Signal Sans"; base-palette: 6; }
+  /* Custom tint: overrides CPAL color 2 (Anchor) on top of the Muted Clay palette */
+
+  :root {
+    --bg: #FAFAFA;
+    --surface: #FFFFFF;
+    --line: #EBEBEF;
+    --line-strong: #D4D4DC;
+    --text: #1A1614;
+    --context: #57534E;
+    --muted: #71717A;
+    --faint: #A1A1AA;
+    --sw-anchor: #8C5A3C;
+    --sw-focus: #1A1614;
+    --sw-context: #57534E;
+    --sw-filler: #A8A29E;
+    --btn-bg: #09090B;
+    --btn-fg: #FFFFFF;
+    --seg-on: #F4F4F5;
+  }
+
+  body:has(#pal-slate:checked) {
+    --bg: #F8F9FB; --surface: #FFFFFF; --line: #E6EAF0; --line-strong: #D0D7E0;
+    --text: #121B28; --context: #525B66; --muted: #6B7380; --faint: #A0A8B0;
+    --sw-anchor: #3D5F7D; --sw-focus: #121B28; --sw-context: #525B66; --sw-filler: #A0A8B0;
+    --btn-bg: #121B28;
+  }
+  body:has(#pal-sage:checked) {
+    --bg: #F8F9F8; --surface: #FFFFFF; --line: #E6EAE8; --line-strong: #D0D6D3;
+    --text: #141C19; --context: #525956; --muted: #6B736F; --faint: #A1A8A5;
+    --sw-anchor: #3E6355; --sw-focus: #141C19; --sw-context: #525956; --sw-filler: #A1A8A5;
+    --btn-bg: #141C19;
+  }
+  body:has(#pal-ink:checked) {
+    --bg: #FAFAFA; --surface: #FFFFFF; --line: #EBEBEF; --line-strong: #D4D4DC;
+    --text: #09090B; --context: #52525B; --muted: #71717A; --faint: #A1A1AA;
+    --sw-anchor: #09090B; --sw-focus: #09090B; --sw-context: #52525B; --sw-filler: #A8A8B2;
+    --btn-bg: #09090B;
+  }
+  body:has(#pal-whisper:checked) { --sw-filler: #D4D4DC; --context: #52525B; }
+  body:has(#pal-custom:checked) { --sw-anchor: var(--custom-accent, #8C5A3C); }
+  body:has(#pal-darkclay:checked),
+  body:has(#pal-darkslate:checked) {
+    --bg: #0A0A0B;
+    --surface: #0A0A0B;
+    --line: #202024;
+    --line-strong: #35353C;
+    --text: #F4F4F5;
+    --context: #94949E;
+    --muted: #8E8E98;
+    --faint: #52525B;
+    --sw-anchor: #C89572;
+    --sw-focus: #F4F4F5;
+    --sw-context: #94949E;
+    --sw-filler: #484852;
+    --btn-bg: #F4F4F5;
+    --btn-fg: #0A0A0B;
+    --seg-on: #161619;
+  }
+  body:has(#pal-darkslate:checked) { --sw-anchor: #7FA3C2; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Geist", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background 160ms ease, color 160ms ease;
+  }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 56px 32px 64px; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; }
+  .eyebrow {
+    font-family: ui-monospace, "Geist Mono", SFMono-Regular, Menlo, monospace;
+    font-size: 12px; letter-spacing: 0.02em; color: var(--muted); margin: 0 0 14px;
+  }
+  h1 { margin: 0; font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: -0.045em; }
+  .lede { margin: 16px 0 0; max-width: 520px; font-size: 15.5px; line-height: 1.6; color: var(--muted); letter-spacing: -0.005em; }
+
+  .dl { display: flex; gap: 8px; flex-shrink: 0; }
+  .btn {
+    display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 6px;
+    font: 500 13px/1 "Geist", sans-serif; text-decoration: none; letter-spacing: -0.005em;
+    border: 1px solid var(--line-strong); color: var(--text); background: transparent;
+  }
+  .btn.primary { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; margin-bottom: 12px; flex-wrap: wrap; }
+  .seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); flex-wrap: wrap; }
+  .seg input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label {
+    display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 6px;
+    font-size: 13px; font-weight: 450; color: var(--muted); cursor: pointer; user-select: none; letter-spacing: -0.005em; white-space: nowrap;
+  }
+  .seg label:hover { color: var(--text); }
+  .seg input[type="radio"]:checked + label { background: var(--seg-on); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; box-shadow: inset 0 0 0 1px rgba(128,128,128,0.25); }
+
+  .tint { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px 0 6px; margin-left: 2px; border-radius: 6px; cursor: pointer; font-size: 13px; color: var(--muted); }
+  .tint:hover { color: var(--text); }
+  .tint input[type="color"] {
+    appearance: none; -webkit-appearance: none; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer;
+  }
+  .tint input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+  .tint input[type="color"]::-webkit-color-swatch { border: 1px solid var(--line-strong); border-radius: 50%; }
+  body:has(#pal-custom:checked) .tint { background: var(--seg-on); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+
+  .panel { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+  .panel-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px 16px;
+    padding: 0 22px; min-height: 46px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+  }
+  .tabs { display: flex; gap: 18px; height: 46px; }
+  .tab {
+    appearance: none; border: 0; background: none; padding: 0; height: 100%; cursor: pointer;
+    font: 450 13px "Geist", sans-serif; color: var(--muted); letter-spacing: -0.005em;
+    border-bottom: 1px solid transparent; margin-bottom: -1px; white-space: nowrap;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--text); border-bottom-color: var(--text); }
+
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .sw.anchor  { background: var(--sw-anchor); }
+  .sw.focus   { background: var(--sw-focus); }
+  .sw.context { background: var(--sw-context); }
+  .sw.filler  { background: var(--sw-filler); }
+
+  textarea#editor {
+    display: block; width: 100%; height: 500px; margin: 0;
+    padding: 36px 40px 32px;
+    border: 0; outline: none; resize: none; overflow: hidden;
+    background: var(--surface); color: var(--context);
+    font-family: "Signal Sans", "Geist", sans-serif;
+    font-size: 17px; line-height: 1.78; letter-spacing: 0;
+    font-feature-settings: "calt" 1, "kern" 1;
+    font-palette: --signal-clay;
+    -webkit-font-smoothing: antialiased;
+  }
+  body:has(#font-plain:checked) textarea#editor { font-family: "Geist", sans-serif; color: var(--text); }
+  body:has(#pal-slate:checked) textarea#editor   { font-palette: --signal-slate; }
+  body:has(#pal-sage:checked) textarea#editor    { font-palette: --signal-sage; }
+  body:has(#pal-ink:checked) textarea#editor     { font-palette: --signal-ink; }
+  body:has(#pal-whisper:checked) textarea#editor { font-palette: --signal-whisper; }
+  body:has(#pal-darkclay:checked) textarea#editor { font-palette: --signal-darkclay; }
+  body:has(#pal-darkslate:checked) textarea#editor { font-palette: --signal-darkslate; }
+  body:has(#pal-custom:checked) textarea#editor  { font-palette: --signal-custom; }
+
+  .note {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; flex-wrap: wrap;
+    margin-top: 18px; font-size: 12.5px; line-height: 1.6; color: var(--muted);
+  }
+  .note p { margin: 0; max-width: 560px; }
+  .note .mono { font-family: ui-monospace, "Geist Mono", SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--faint); }
+  .note b { font-weight: 500; color: var(--text); }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 32px 16px 48px; }
+    header { flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 28px; }
+    h1 { font-size: 36px; }
+    .bar { flex-direction: column; align-items: stretch; }
+    .seg { width: 100%; }
+    .seg.palettes label { padding: 0 9px; }
+    .panel-top { padding: 0 16px; }
+    .tabs { gap: 14px; }
+    .legend { padding-bottom: 10px; }
+    textarea#editor { height: 620px; padding: 22px 18px 20px; font-size: 16px; line-height: 1.7; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <p class="eyebrow">Pure OpenType · GSUB + COLR/CPAL · zero JavaScript</p>
+        <h1>Signal Sans</h1>
+        <p class="lede">An optical reading-focus lens built on Geist. Fluff feathers back, context stays calm, and the sentences that need you step into near-black focus — with only the signal anchors, like “Warning:” or “?”, carrying a soft hint of color.</p>
+      </div>
+      <div class="dl">
+        <a class="btn primary" href="./fonts/SignalSans.woff2" download="SignalSans.woff2">Download .woff2</a>
+        <a class="btn" href="./fonts/SignalSans.ttf" download="SignalSans.ttf">.ttf</a>
+      </div>
+    </header>
+
+    <div class="bar">
+      <div class="seg" role="radiogroup" aria-label="Font">
+        <input type="radio" name="font" id="font-signal" checked /><label for="font-signal">Signal Sans</label>
+        <input type="radio" name="font" id="font-plain" /><label for="font-plain">Plain Geist</label>
+      </div>
+      <div class="seg palettes" role="radiogroup" aria-label="Palette">
+        <input type="radio" name="palette" id="pal-clay" checked /><label for="pal-clay"><i class="dot" style="background:#8C5A3C"></i>Muted Clay</label>
+        <input type="radio" name="palette" id="pal-slate" /><label for="pal-slate"><i class="dot" style="background:#3D5F7D"></i>Dusty Slate</label>
+        <input type="radio" name="palette" id="pal-sage" /><label for="pal-sage"><i class="dot" style="background:#3E6355"></i>Quiet Sage</label>
+        <input type="radio" name="palette" id="pal-ink" /><label for="pal-ink">Pure Ink</label>
+        <input type="radio" name="palette" id="pal-whisper" /><label for="pal-whisper">Whisper</label>
+        <input type="radio" name="palette" id="pal-darkclay" /><label for="pal-darkclay"><i class="dot" style="background:#C89572"></i>Dark Clay</label>
+        <input type="radio" name="palette" id="pal-darkslate" /><label for="pal-darkslate"><i class="dot" style="background:#7FA3C2"></i>Dark Slate</label>
+        <input type="radio" name="palette" id="pal-custom" /><label class="tint" for="pal-custom" title="Pick any anchor color"><input type="color" id="tint" value="#8C5A3C" aria-label="Custom anchor color" />Custom</label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-top">
+        <div class="tabs">
+          <button class="tab active" data-sample="chat" type="button">Verbose answer</button>
+          <button class="tab" data-sample="pr" type="button">Coding agent PR</button>
+          <button class="tab" data-sample="email" type="button">Drafted email</button>
+        </div>
+        <div class="legend">
+          <span><i class="sw anchor"></i>Anchor</span>
+          <span><i class="sw focus"></i>Focus</span>
+          <span><i class="sw context"></i>Context</span>
+          <span><i class="sw filler"></i>Filler</span>
+        </div>
+      </div>
+      <textarea id="editor" spellcheck="false" aria-label="Signal Sans live editor">Great question! I'd be happy to help you evaluate the database migration plan.
+
+It's worth noting that moving our session store to Postgres dropped p95 latency by 42% (180ms down to 104ms) and saves roughly $12k/yr in Redis spend. Overall, the rollout is essentially straightforward and leverages `pg_pool` cleanly across all 8 workers.
+
+Warning: v2.4 has a breaking change — legacy tokens expire and 3 staging tests failed.
+Action required: this needs your approval before you deploy to prod by Friday.
+
+Should I proceed with the rollback on staging, or wait for your sign-off?
+
+Hope this helps! Let me know if you have any questions or would like me to dive deeper.</textarea>
+    </div>
+
+    <div class="note">
+      <p><b>How it works.</b> Contextual <b>GSUB</b> rules shift whole sentences across three Geist weights — Filler 350, Context 400, Focus 500 — painted through a calm <b>CPAL</b> ink scale. Focus sentences stay near-black; only the anchors — labels like “Warning:” and the question mark — take a soft, desaturated tint. Seven built-in palettes. Zero JavaScript.</p>
+      <span class="mono">Geist 350/400/500 · 33 KB woff2 · 526 glyphs · 7 palettes</span>
+    </div>
+  </div>
+
+  <script>
+    // JS only swaps preset strings and sets the custom tint variable. Styling and focus tiers are pure font + CSS.
+    const SAMPLES = {
+      chat: document.getElementById("editor").value,
+      pr: "Certainly! Here's a summary of PR #418 for the checkout refactor.\n\nI updated `stripe_webhook.ts` and `billing_sync.py` to streamline invoice retries. P99 webhook processing dropped from 620ms to 95ms (84% faster) across 12/12 unit suites.\n\nBLOCKED: the integration build failed on `test_refund_idempotency` with HTTP 500 (P0 blocker, missing `STRIPE_SIGNING_SECRET` in CI). Note: do not merge until the security review passes.\n\nCan you confirm whether we should rotate the key today?\n\nFeel free to reach out if you need any other details!",
+      email: "Thanks for reaching out! I just wanted to share a quick update on the Q1 launch timeline.\n\nIn summary, the design system audit is basically complete and utilizes our new token pipeline seamlessly. We are tracking $45k under budget with 99.4% uptime on v2.1.\n\nImportant: the vendor contract expires by Monday, which creates a high risk of delay if unsigned. This is urgent and waiting on your approval before we can proceed.\n\nWould you prefer to review the redlines today or push the deadline to next week?\n\nI hope this helps! Don't hesitate to let me know if you have any questions."
+    };
+
+    const editor = document.getElementById("editor");
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        editor.value = SAMPLES[btn.dataset.sample];
+      });
+    });
+
+    const tint = document.getElementById("tint");
+    // @font-palette-values can't read CSS variables, so rewrite the rule with the literal color.
+    const tintStyle = document.createElement("style");
+    document.head.appendChild(tintStyle);
+    const applyTint = () => {
+      document.documentElement.style.setProperty("--custom-accent", tint.value);
+      tintStyle.textContent = '@font-palette-values --signal-custom { font-family: "Signal Sans"; base-palette: 0; override-colors: 2 ' + tint.value + '; }';
+      document.getElementById("pal-custom").checked = true;
+    };
+    tintStyle.textContent = '@font-palette-values --signal-custom { font-family: "Signal Sans"; base-palette: 0; override-colors: 2 #8C5A3C; }';
+    tint.addEventListener("input", applyTint);
+    tint.addEventListener("click", () => { document.getElementById("pal-custom").checked = true; });
+  </script>
+</body>
+</html>
