@@ -1,17 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Signal Sans — optical reading focus for AI output, inside the font</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Signal Sans — a reading-focus font for AI output</title>
+<meta name="description" content="Signal Sans is a 33 KB OpenType font that skims AI text for you. Filler fades, context stays calm, and the sentences that need you step into focus. Zero JavaScript." />
+<meta name="theme-color" content="#FAFAFA" />
+<link rel="canonical" href="https://signalsans.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Signal Sans" />
+<meta property="og:url" content="https://signalsans.com/" />
+<meta property="og:title" content="Signal Sans" />
+<meta property="og:description" content="A 33 KB font that skims AI text for you. Filler fades, context stays calm, what needs you steps into focus. Pure OpenType, zero JavaScript." />
+<meta property="og:image" content="https://signalsans.com/og.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="An AI answer set in Signal Sans: the greeting fades to light gray, and a warning and a question stand out in near-black." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Signal Sans" />
+<meta name="twitter:description" content="A 33 KB font that skims AI text for you. Pure OpenType, zero JavaScript." />
+<meta name="twitter:image" content="https://signalsans.com/og.png" />
+<meta name="twitter:image:alt" content="An AI answer set in Signal Sans: the greeting fades to light gray, and a warning and a question stand out in near-black." />
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<link rel="preload" href="./fonts/SignalSans.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="./fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
 <style>
-  @font-face {
-    font-family: "Geist";
-    src: url("./fonts/Geist-Variable.woff2") format("woff2");
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: block;
-  }
   @font-face {
     font-family: "Signal Sans";
     src: url("./fonts/SignalSans.woff2") format("woff2"),
@@ -20,279 +35,503 @@
     font-style: normal;
     font-display: block;
   }
+  @font-face {
+    font-family: "Geist";
+    src: url("./fonts/Geist-Variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Geist Mono";
+    src: url("./fonts/GeistMono-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
 
-  @font-palette-values --signal-clay    { font-family: "Signal Sans"; base-palette: 0; }
-  @font-palette-values --signal-slate   { font-family: "Signal Sans"; base-palette: 1; }
-  @font-palette-values --signal-sage    { font-family: "Signal Sans"; base-palette: 2; }
-  @font-palette-values --signal-ink     { font-family: "Signal Sans"; base-palette: 3; }
-  @font-palette-values --signal-whisper { font-family: "Signal Sans"; base-palette: 4; }
-  @font-palette-values --signal-darkclay { font-family: "Signal Sans"; base-palette: 5; }
+  @font-palette-values --signal-clay      { font-family: "Signal Sans"; base-palette: 0; }
+  @font-palette-values --signal-slate     { font-family: "Signal Sans"; base-palette: 1; }
+  @font-palette-values --signal-sage      { font-family: "Signal Sans"; base-palette: 2; }
+  @font-palette-values --signal-ink       { font-family: "Signal Sans"; base-palette: 3; }
+  @font-palette-values --signal-whisper   { font-family: "Signal Sans"; base-palette: 4; }
+  @font-palette-values --signal-darkclay  { font-family: "Signal Sans"; base-palette: 5; }
   @font-palette-values --signal-darkslate { font-family: "Signal Sans"; base-palette: 6; }
-  /* Custom tint: overrides CPAL color 2 (Anchor) on top of the Muted Clay palette */
 
+  /* The page takes its colors from the selected palette. `data-base` is the
+     built-in palette that a Custom tint sits on. */
   :root {
-    --bg: #FAFAFA;
-    --surface: #FFFFFF;
-    --line: #EBEBEF;
-    --line-strong: #D4D4DC;
-    --text: #1A1614;
-    --context: #57534E;
-    --muted: #71717A;
-    --faint: #A1A1AA;
-    --sw-anchor: #8C5A3C;
-    --sw-focus: #1A1614;
-    --sw-context: #57534E;
-    --sw-filler: #A8A29E;
-    --btn-bg: #09090B;
-    --btn-fg: #FFFFFF;
-    --seg-on: #F4F4F5;
-  }
-
-  body:has(#pal-slate:checked) {
-    --bg: #F8F9FB; --surface: #FFFFFF; --line: #E6EAF0; --line-strong: #D0D7E0;
-    --text: #121B28; --context: #525B66; --muted: #6B7380; --faint: #A0A8B0;
-    --sw-anchor: #3D5F7D; --sw-focus: #121B28; --sw-context: #525B66; --sw-filler: #A0A8B0;
-    --btn-bg: #121B28;
-  }
-  body:has(#pal-sage:checked) {
-    --bg: #F8F9F8; --surface: #FFFFFF; --line: #E6EAE8; --line-strong: #D0D6D3;
-    --text: #141C19; --context: #525956; --muted: #6B736F; --faint: #A1A8A5;
-    --sw-anchor: #3E6355; --sw-focus: #141C19; --sw-context: #525956; --sw-filler: #A1A8A5;
-    --btn-bg: #141C19;
-  }
-  body:has(#pal-ink:checked) {
+    color-scheme: light;
     --bg: #FAFAFA; --surface: #FFFFFF; --line: #EBEBEF; --line-strong: #D4D4DC;
-    --text: #09090B; --context: #52525B; --muted: #71717A; --faint: #A1A1AA;
-    --sw-anchor: #09090B; --sw-focus: #09090B; --sw-context: #52525B; --sw-filler: #A8A8B2;
-    --btn-bg: #09090B;
+    --text: #1A1614; --context: #57534E; --muted: #71717A; --faint: #A1A1AA;
+    --anchor: #8C5A3C; --filler: #A8A29E;
+    --btn-bg: #1A1614; --btn-fg: #FFFFFF; --seg-on: #F4F4F5;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
-  body:has(#pal-whisper:checked) { --sw-filler: #D4D4DC; --context: #52525B; }
-  body:has(#pal-custom:checked) { --sw-anchor: var(--custom-accent, #8C5A3C); }
-  body:has(#pal-darkclay:checked),
-  body:has(#pal-darkslate:checked) {
-    --bg: #0A0A0B;
-    --surface: #0A0A0B;
-    --line: #202024;
-    --line-strong: #35353C;
-    --text: #F4F4F5;
-    --context: #94949E;
-    --muted: #8E8E98;
-    --faint: #52525B;
-    --sw-anchor: #C89572;
-    --sw-focus: #F4F4F5;
-    --sw-context: #94949E;
-    --sw-filler: #484852;
-    --btn-bg: #F4F4F5;
-    --btn-fg: #0A0A0B;
-    --seg-on: #161619;
+  :root:has(#p-slate:checked), :root[data-base="slate"]:has(#p-custom:checked) {
+    --bg: #F8F9FB; --line: #E6EAF0; --line-strong: #D0D7E0;
+    --text: #121B28; --context: #525B66; --muted: #6B7380; --faint: #A0A8B0;
+    --anchor: #3D5F7D; --filler: #A0A8B0; --btn-bg: #121B28; --seg-on: #F1F3F6;
   }
-  body:has(#pal-darkslate:checked) { --sw-anchor: #7FA3C2; }
+  :root:has(#p-sage:checked), :root[data-base="sage"]:has(#p-custom:checked) {
+    --bg: #F8F9F8; --line: #E6EAE8; --line-strong: #D0D6D3;
+    --text: #141C19; --context: #525956; --muted: #6B736F; --faint: #A1A8A5;
+    --anchor: #3E6355; --filler: #A1A8A5; --btn-bg: #141C19; --seg-on: #F1F4F2;
+  }
+  :root:has(#p-ink:checked), :root[data-base="ink"]:has(#p-custom:checked) {
+    --text: #09090B; --context: #52525B;
+    --anchor: #09090B; --filler: #A8A8B2; --btn-bg: #09090B;
+  }
+  :root:has(#p-whisper:checked), :root[data-base="whisper"]:has(#p-custom:checked) {
+    --context: #52525B; --filler: #D4D4DC;
+  }
+  :root:has(#p-darkclay:checked), :root[data-base="darkclay"]:has(#p-custom:checked),
+  :root:has(#p-darkslate:checked), :root[data-base="darkslate"]:has(#p-custom:checked) {
+    color-scheme: dark;
+    --bg: #0A0A0B; --surface: #0A0A0B; --line: #202024; --line-strong: #35353C;
+    --text: #F4F4F5; --context: #94949E; --muted: #8E8E98; --faint: #52525B;
+    --anchor: #C89572; --filler: #484852;
+    --btn-bg: #F4F4F5; --btn-fg: #0A0A0B; --seg-on: #161619;
+  }
+  :root:has(#p-darkslate:checked), :root[data-base="darkslate"]:has(#p-custom:checked) { --anchor: #7FA3C2; }
+  :root:has(#p-custom:checked), :root[data-base]:has(#p-custom:checked) { --anchor: var(--tint, #5B6BC0); }
 
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
   body {
+    margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: "Geist", sans-serif;
+    font: 400 14px/1.5 "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: -0.005em;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    transition: background 160ms ease, color 160ms ease;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, p, ul, pre { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  a { color: inherit; }
+  button { font: inherit; letter-spacing: inherit; color: inherit; }
+  code, pre, .mono { font-family: var(--mono); letter-spacing: 0; }
+  ::selection { background: color-mix(in srgb, var(--anchor) 22%, transparent); }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+  .wrap {
+    max-width: 888px;
+    margin: 0 auto;
+    padding: 52px max(24px, env(safe-area-inset-right)) 56px max(24px, env(safe-area-inset-left));
   }
 
-  .wrap { max-width: 860px; margin: 0 auto; padding: 56px 32px 64px; }
+  /* Header */
+  .eyebrow { font-size: 12px; line-height: 1.5; color: var(--muted); margin-bottom: 14px; }
+  .title { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+  h1 { font-size: 44px; line-height: 1.05; font-weight: 600; letter-spacing: -0.045em; }
+  .lede { margin-top: 12px; font-size: 15.5px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
 
-  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 40px; }
-  .eyebrow {
-    font-family: ui-monospace, "Geist Mono", SFMono-Regular, Menlo, monospace;
-    font-size: 12px; letter-spacing: 0.02em; color: var(--muted); margin: 0 0 14px;
-  }
-  h1 { margin: 0; font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: -0.045em; }
-  .lede { margin: 16px 0 0; max-width: 520px; font-size: 15.5px; line-height: 1.6; color: var(--muted); letter-spacing: -0.005em; }
-
-  .dl { display: flex; gap: 8px; flex-shrink: 0; }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; }
   .btn {
-    display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 6px;
-    font: 500 13px/1 "Geist", sans-serif; text-decoration: none; letter-spacing: -0.005em;
-    border: 1px solid var(--line-strong); color: var(--text); background: transparent;
+    display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px;
+    border: 1px solid var(--line-strong); border-radius: 7px;
+    font-size: 13px; font-weight: 500; line-height: 1; text-decoration: none; white-space: nowrap;
+    color: var(--text); background: transparent;
   }
-  .btn.primary { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+  .btn:hover { border-color: var(--muted); }
+  .btn.primary { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
+  .btn.primary:hover { opacity: 0.86; }
+  .btn .size { font-weight: 400; opacity: 0.62; }
+  .btn svg { display: block; }
 
-  .bar { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; margin-bottom: 12px; flex-wrap: wrap; }
-  .seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); flex-wrap: wrap; }
-  .seg input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
-  .seg label {
-    display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 6px;
-    font-size: 13px; font-weight: 450; color: var(--muted); cursor: pointer; user-select: none; letter-spacing: -0.005em; white-space: nowrap;
+  /* Playground */
+  .panel {
+    margin-top: 30px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--surface); overflow: hidden;
   }
-  .seg label:hover { color: var(--text); }
-  .seg input[type="radio"]:checked + label { background: var(--seg-on); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; box-shadow: inset 0 0 0 1px rgba(128,128,128,0.25); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 0 16px; }
+  .bar.top { min-height: 50px; padding: 0 20px 0 9px; border-bottom: 1px solid var(--line); }
+  .bar.bottom { padding: 9px; border-top: 1px solid var(--line); }
 
-  .tint { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px 0 6px; margin-left: 2px; border-radius: 6px; cursor: pointer; font-size: 13px; color: var(--muted); }
-  .tint:hover { color: var(--text); }
-  .tint input[type="color"] {
-    appearance: none; -webkit-appearance: none; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer;
+  .seg, .palettes { display: flex; gap: 2px; }
+  .palettes { flex-wrap: wrap; }
+  .seg input, .palettes input[type="radio"] {
+    position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none;
   }
-  .tint input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
-  .tint input[type="color"]::-webkit-color-swatch { border: 1px solid var(--line-strong); border-radius: 50%; }
-  body:has(#pal-custom:checked) .tint { background: var(--seg-on); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
-
-  .panel { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
-  .panel-top {
-    display: flex; justify-content: space-between; align-items: center; gap: 12px 16px;
-    padding: 0 22px; min-height: 46px; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+  .seg label, .chip {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    height: 32px; padding: 0 12px; border-radius: 7px;
+    font-size: 13px; line-height: 1; color: var(--muted);
+    white-space: nowrap; cursor: pointer; user-select: none; -webkit-user-select: none;
   }
-  .tabs { display: flex; gap: 18px; height: 46px; }
-  .tab {
-    appearance: none; border: 0; background: none; padding: 0; height: 100%; cursor: pointer;
-    font: 450 13px "Geist", sans-serif; color: var(--muted); letter-spacing: -0.005em;
-    border-bottom: 1px solid transparent; margin-bottom: -1px; white-space: nowrap;
+  .seg label { font-weight: 500; }
+  .chip { height: 30px; padding: 0 10px; font-size: 12.5px; }
+  .seg label:hover, .chip:hover { color: var(--text); }
+  .seg input:checked + label { background: var(--btn-bg); color: var(--btn-fg); }
+  .palettes input[type="radio"]:checked + .chip {
+    background: var(--seg-on); color: var(--text); box-shadow: inset 0 0 0 1px var(--line);
   }
-  .tab:hover { color: var(--text); }
-  .tab.active { color: var(--text); border-bottom-color: var(--text); }
+  .seg input:focus-visible + label,
+  .palettes input[type="radio"]:focus-visible + .chip { outline: 2px solid var(--text); outline-offset: 2px; }
 
-  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); }
-  .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .sw { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-  .sw.anchor  { background: var(--sw-anchor); }
-  .sw.focus   { background: var(--sw-focus); }
-  .sw.context { background: var(--sw-context); }
-  .sw.filler  { background: var(--sw-filler); }
+  .dot {
+    flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c);
+    box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.28);
+  }
+  .dot.dark { background: #0A0A0B; box-shadow: inset 0 0 0 2.5px var(--c); }
+  /* The native color input is an invisible hit area: over the dot at first,
+     over the whole chip once Custom is selected. */
+  .chip.custom { position: relative; }
+  .chip.custom input {
+    position: absolute; top: 0; left: 0; width: 28px; height: 100%; margin: 0; padding: 0; border: 0;
+    opacity: 0; cursor: pointer;
+  }
+  .palettes input[type="radio"]:checked + .chip.custom input { width: 100%; }
+  .chip.custom:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
 
-  textarea#editor {
-    display: block; width: 100%; height: 500px; margin: 0;
-    padding: 36px 40px 32px;
-    border: 0; outline: none; resize: none; overflow: hidden;
-    background: var(--surface); color: var(--context);
+  .presets { display: flex; gap: 20px; align-self: stretch; }
+  .presets button {
+    padding: 0; border: 0; border-bottom: 1px solid transparent; margin-bottom: -1px; background: none;
+    font-size: 13px; color: var(--muted); white-space: nowrap; cursor: pointer;
+  }
+  .presets button:hover { color: var(--text); }
+  .presets button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--text); }
+  .presets .short { display: none; }
+
+  /* The demo itself: a native textarea, styled only by font-family and font-palette. */
+  #editor {
+    display: block; width: 100%; height: 405px; margin: 0; padding: 30px 36px 28px;
+    border: 0; border-radius: 0; outline: 0; resize: none; overflow: auto;
+    appearance: none; -webkit-appearance: none;
+    background: var(--surface);
+    color: var(--context);
+    caret-color: var(--anchor);
     font-family: "Signal Sans", "Geist", sans-serif;
-    font-size: 17px; line-height: 1.78; letter-spacing: 0;
-    font-feature-settings: "calt" 1, "kern" 1;
+    font-size: 17px; line-height: 1.7; letter-spacing: 0;
     font-palette: --signal-clay;
-    -webkit-font-smoothing: antialiased;
   }
-  body:has(#font-plain:checked) textarea#editor { font-family: "Geist", sans-serif; color: var(--text); }
-  body:has(#pal-slate:checked) textarea#editor   { font-palette: --signal-slate; }
-  body:has(#pal-sage:checked) textarea#editor    { font-palette: --signal-sage; }
-  body:has(#pal-ink:checked) textarea#editor     { font-palette: --signal-ink; }
-  body:has(#pal-whisper:checked) textarea#editor { font-palette: --signal-whisper; }
-  body:has(#pal-darkclay:checked) textarea#editor { font-palette: --signal-darkclay; }
-  body:has(#pal-darkslate:checked) textarea#editor { font-palette: --signal-darkslate; }
-  body:has(#pal-custom:checked) textarea#editor  { font-palette: --signal-custom; }
+  @supports (field-sizing: content) {
+    #editor { field-sizing: content; height: auto; min-height: 405px; max-height: 760px; }
+  }
+  :root:has(#p-slate:checked) #editor     { font-palette: --signal-slate; }
+  :root:has(#p-sage:checked) #editor      { font-palette: --signal-sage; }
+  :root:has(#p-ink:checked) #editor       { font-palette: --signal-ink; }
+  :root:has(#p-whisper:checked) #editor   { font-palette: --signal-whisper; }
+  :root:has(#p-darkclay:checked) #editor  { font-palette: --signal-darkclay; }
+  :root:has(#p-darkslate:checked) #editor { font-palette: --signal-darkslate; }
+  :root:has(#p-custom:checked) #editor    { font-palette: --signal-custom; }
+  /* Plain Geist: the same font with contextual alternates off. */
+  :root:has(#f-plain:checked) #editor { font-feature-settings: "calt" 0; color: var(--text); }
 
+  .meta {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap;
+    margin-top: 12px; padding: 0 2px; font-size: 12.5px; color: var(--muted);
+  }
+  .legend { display: flex; gap: 16px; }
+  .legend li { display: inline-flex; align-items: center; gap: 6px; }
+  .legend .dot { width: 7px; height: 7px; }
+  :root:has(#f-plain:checked) .legend { opacity: 0.4; }
+  .meta code { font-size: 11.5px; }
+
+  /* CSS snippet */
+  .use {
+    position: relative; margin-top: 26px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+  }
+  .use summary {
+    display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 110px 0 16px; border-radius: 11px;
+    font-size: 13px; font-weight: 500; cursor: pointer; list-style: none;
+    user-select: none; -webkit-user-select: none;
+  }
+  .use summary::-webkit-details-marker { display: none; }
+  .use summary svg { flex: none; color: var(--muted); }
+  .use summary b { flex: none; font-weight: 500; white-space: nowrap; }
+  .use details[open] summary svg { transform: rotate(90deg); }
+  .use summary .with { min-width: 0; font-weight: 400; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #copy {
+    position: absolute; top: 8px; right: 9px; height: 30px; min-width: 78px; padding: 0 11px;
+    border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface);
+    font-size: 12.5px; font-weight: 500; cursor: pointer;
+  }
+  #copy:hover { border-color: var(--muted); }
+  #snippet {
+    padding: 18px 20px 20px; border-top: 1px solid var(--line); overflow-x: auto;
+    font-size: 12.5px; line-height: 1.75; color: var(--context); tab-size: 2;
+  }
+  #snippet .c { color: var(--faint); }
+  #snippet .v { color: var(--text); }
+
+  /* Footer note */
   .note {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; flex-wrap: wrap;
-    margin-top: 18px; font-size: 12.5px; line-height: 1.6; color: var(--muted);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px;
+    margin-top: 26px; padding: 0 2px; font-size: 12.5px; line-height: 1.65; color: var(--muted);
   }
-  .note p { margin: 0; max-width: 560px; }
-  .note .mono { font-family: ui-monospace, "Geist Mono", SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--faint); }
   .note b { font-weight: 500; color: var(--text); }
+  .note a { text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  .note a:hover { color: var(--text); }
+  .note .mono { grid-column: 1 / -1; font-size: 11.5px; color: var(--faint); }
 
-  @media (max-width: 640px) {
-    .wrap { padding: 32px 16px 48px; }
-    header { flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 28px; }
-    h1 { font-size: 36px; }
-    .bar { flex-direction: column; align-items: stretch; }
-    .seg { width: 100%; }
-    .seg.palettes label { padding: 0 9px; }
-    .panel-top { padding: 0 16px; }
-    .tabs { gap: 14px; }
-    .legend { padding-bottom: 10px; }
-    textarea#editor { height: 620px; padding: 22px 18px 20px; font-size: 16px; line-height: 1.7; }
+  @media (max-width: 860px) {
+    .palettes { display: grid; grid-template-columns: repeat(4, max-content); column-gap: 8px; }
+    .chip { justify-content: flex-start; }
   }
+  @media (max-width: 760px) {
+    .wrap { padding-top: 30px; padding-bottom: 40px; }
+    .wrap { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+    .eyebrow { font-size: clamp(9px, 2.9vw, 12px); margin-bottom: 12px; }
+    h1 { font-size: 38px; }
+    .lede { margin-top: 10px; font-size: 15px; }
+    .title { display: contents; }
+    .links { order: 1; margin-top: 18px; }
+    header { display: flex; flex-direction: column; }
+    .btn { height: 38px; }
+
+    .panel { margin-top: 24px; }
+    .bar.top { flex-direction: column; align-items: stretch; padding: 9px 9px 0; }
+    .seg { border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
+    .seg label { flex: 1; height: 36px; }
+    .presets { justify-content: space-between; gap: 8px; height: 44px; padding: 0 8px; }
+    .presets .full { display: none; }
+    .presets .short { display: inline; }
+    .chip { height: 34px; }
+
+    #editor { height: 383px; padding: 20px 18px; font-size: 16px; line-height: 1.65; }
+    @supports (field-sizing: content) {
+      #editor { height: auto; min-height: 383px; max-height: none; }
+    }
+
+    .meta { margin-top: 12px; }
+    .legend { gap: 14px; }
+    .use { margin-top: 22px; }
+    #snippet { padding: 16px; font-size: 12px; }
+    .note { grid-template-columns: 1fr; margin-top: 22px; }
+  }
+  @media (max-width: 480px) {
+    .palettes { grid-template-columns: repeat(3, 1fr); column-gap: 2px; }
+    #editor { height: 489px; }
+    @supports (field-sizing: content) {
+      #editor { height: auto; min-height: 462px; }
+    }
+  }
+  @media (max-width: 350px) {
+    .palettes { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+<!-- CPAL index 2 is the Anchor. The script rewrites this rule with the picked tint. -->
+<style id="custom-palette">
+  @font-palette-values --signal-custom { font-family: "Signal Sans"; base-palette: 0; override-colors: 2 #5B6BC0; }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <p class="eyebrow">Pure OpenType · GSUB + COLR/CPAL · zero JavaScript</p>
-        <h1>Signal Sans</h1>
-        <p class="lede">An optical reading-focus lens built on Geist. Fluff feathers back, context stays calm, and the sentences that need you step into near-black focus — with only the signal anchors, like “Warning:” or “?”, carrying a soft hint of color.</p>
-      </div>
-      <div class="dl">
-        <a class="btn primary" href="./fonts/SignalSans.woff2" download="SignalSans.woff2">Download .woff2</a>
+<main class="wrap">
+  <header>
+    <p class="eyebrow mono">Pure OpenType · GSUB + COLR/CPAL · Zero JavaScript</p>
+    <div class="title">
+      <h1>Signal Sans</h1>
+      <nav class="links" aria-label="Get the font">
+        <a class="btn primary" href="./fonts/SignalSans.woff2" download="SignalSans.woff2">Download .woff2 <span class="size">(33 KB)</span></a>
         <a class="btn" href="./fonts/SignalSans.ttf" download="SignalSans.ttf">.ttf</a>
-      </div>
-    </header>
+        <a class="btn" href="https://github.com/Teddarific/signal-sans" target="_blank" rel="noopener">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+      </nav>
+    </div>
+    <p class="lede">A font that skims AI text for you. Filler fades, context stays calm, and what needs you steps into focus.</p>
+  </header>
 
-    <div class="bar">
-      <div class="seg" role="radiogroup" aria-label="Font">
-        <input type="radio" name="font" id="font-signal" checked /><label for="font-signal">Signal Sans</label>
-        <input type="radio" name="font" id="font-plain" /><label for="font-plain">Plain Geist</label>
+  <section class="panel" aria-label="Playground">
+    <div class="bar top">
+      <div class="seg" role="radiogroup" aria-label="Rendering">
+        <input type="radio" name="font" id="f-signal" checked /><label for="f-signal">Signal Sans</label>
+        <input type="radio" name="font" id="f-plain" /><label for="f-plain">Plain Geist</label>
       </div>
-      <div class="seg palettes" role="radiogroup" aria-label="Palette">
-        <input type="radio" name="palette" id="pal-clay" checked /><label for="pal-clay"><i class="dot" style="background:#8C5A3C"></i>Muted Clay</label>
-        <input type="radio" name="palette" id="pal-slate" /><label for="pal-slate"><i class="dot" style="background:#3D5F7D"></i>Dusty Slate</label>
-        <input type="radio" name="palette" id="pal-sage" /><label for="pal-sage"><i class="dot" style="background:#3E6355"></i>Quiet Sage</label>
-        <input type="radio" name="palette" id="pal-ink" /><label for="pal-ink">Pure Ink</label>
-        <input type="radio" name="palette" id="pal-whisper" /><label for="pal-whisper">Whisper</label>
-        <input type="radio" name="palette" id="pal-darkclay" /><label for="pal-darkclay"><i class="dot" style="background:#C89572"></i>Dark Clay</label>
-        <input type="radio" name="palette" id="pal-darkslate" /><label for="pal-darkslate"><i class="dot" style="background:#7FA3C2"></i>Dark Slate</label>
-        <input type="radio" name="palette" id="pal-custom" /><label class="tint" for="pal-custom" title="Pick any anchor color"><input type="color" id="tint" value="#8C5A3C" aria-label="Custom anchor color" />Custom</label>
+      <div class="presets" role="group" aria-label="Sample text">
+        <button type="button" data-preset="answer" aria-pressed="true"><span class="full">Verbose answer</span><span class="short">Answer</span></button>
+        <button type="button" data-preset="pr" aria-pressed="false"><span class="full">Coding agent PR</span><span class="short">Agent PR</span></button>
+        <button type="button" data-preset="email" aria-pressed="false"><span class="full">Drafted email</span><span class="short">Email</span></button>
+        <button type="button" data-preset="recap" aria-pressed="false"><span class="full">Meeting recap</span><span class="short">Recap</span></button>
       </div>
     </div>
 
-    <div class="panel">
-      <div class="panel-top">
-        <div class="tabs">
-          <button class="tab active" data-sample="chat" type="button">Verbose answer</button>
-          <button class="tab" data-sample="pr" type="button">Coding agent PR</button>
-          <button class="tab" data-sample="email" type="button">Drafted email</button>
-        </div>
-        <div class="legend">
-          <span><i class="sw anchor"></i>Anchor</span>
-          <span><i class="sw focus"></i>Focus</span>
-          <span><i class="sw context"></i>Context</span>
-          <span><i class="sw filler"></i>Filler</span>
-        </div>
+    <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Text set in Signal Sans. Edit it or paste your own.">Great question! I'd be happy to help.
+
+It's worth noting that moving the session store to Postgres cut p95 latency by 42% (180ms down to 104ms) and saves roughly $12k/yr in Redis spend. Overall, the rollout is straightforward and reuses `pg_pool` across all 8 workers.
+
+Warning: 3 staging tests failed.
+Action required: this needs your approval before you deploy by Friday.
+
+Should I roll back staging for now?
+
+Hope this helps! Happy to dive deeper.</textarea>
+
+    <div class="bar bottom">
+      <div class="palettes" role="radiogroup" aria-label="Palette">
+        <input type="radio" name="palette" id="p-clay" value="clay" checked /><label class="chip" for="p-clay"><i class="dot" style="--c:#8C5A3C"></i>Muted Clay</label>
+        <input type="radio" name="palette" id="p-slate" value="slate" /><label class="chip" for="p-slate"><i class="dot" style="--c:#3D5F7D"></i>Dusty Slate</label>
+        <input type="radio" name="palette" id="p-sage" value="sage" /><label class="chip" for="p-sage"><i class="dot" style="--c:#3E6355"></i>Quiet Sage</label>
+        <input type="radio" name="palette" id="p-ink" value="ink" /><label class="chip" for="p-ink"><i class="dot" style="--c:#09090B"></i>Pure Ink</label>
+        <input type="radio" name="palette" id="p-whisper" value="whisper" /><label class="chip" for="p-whisper"><i class="dot" style="--c:#D4D4DC"></i>Whisper</label>
+        <input type="radio" name="palette" id="p-darkclay" value="darkclay" /><label class="chip" for="p-darkclay"><i class="dot dark" style="--c:#C89572"></i>Dark Clay</label>
+        <input type="radio" name="palette" id="p-darkslate" value="darkslate" /><label class="chip" for="p-darkslate"><i class="dot dark" style="--c:#7FA3C2"></i>Dark Slate</label>
+        <input type="radio" name="palette" id="p-custom" value="custom" /><label class="chip custom" for="p-custom" title="Pick your own anchor tint"><i class="dot" style="--c:var(--tint, #5B6BC0)"></i>Custom<input type="color" id="tint" value="#5B6BC0" aria-label="Custom anchor tint" /></label>
       </div>
-      <textarea id="editor" spellcheck="false" aria-label="Signal Sans live editor">Great question! I'd be happy to help you evaluate the database migration plan.
-
-It's worth noting that moving our session store to Postgres dropped p95 latency by 42% (180ms down to 104ms) and saves roughly $12k/yr in Redis spend. Overall, the rollout is essentially straightforward and leverages `pg_pool` cleanly across all 8 workers.
-
-Warning: v2.4 has a breaking change — legacy tokens expire and 3 staging tests failed.
-Action required: this needs your approval before you deploy to prod by Friday.
-
-Should I proceed with the rollback on staging, or wait for your sign-off?
-
-Hope this helps! Let me know if you have any questions or would like me to dive deeper.</textarea>
     </div>
+  </section>
 
-    <div class="note">
-      <p><b>How it works.</b> Contextual <b>GSUB</b> rules shift whole sentences across three Geist weights — Filler 350, Context 400, Focus 500 — painted through a calm <b>CPAL</b> ink scale. Focus sentences stay near-black; only the anchors — labels like “Warning:” and the question mark — take a soft, desaturated tint. Seven built-in palettes. Zero JavaScript.</p>
-      <span class="mono">Geist 350/400/500 · 33 KB woff2 · 526 glyphs · 7 palettes</span>
-    </div>
+  <div class="meta">
+    <ul class="legend" aria-label="Tiers">
+      <li><i class="dot" style="--c:var(--anchor)"></i>Anchor</li>
+      <li><i class="dot" style="--c:var(--text)"></i>Focus</li>
+      <li><i class="dot" style="--c:var(--context)"></i>Context</li>
+      <li><i class="dot" style="--c:var(--filler)"></i>Filler</li>
+    </ul>
+    <p>Edit it, or paste any AI response. It’s a plain <code>&lt;textarea&gt;</code>.</p>
   </div>
 
-  <script>
-    // JS only swaps preset strings and sets the custom tint variable. Styling and focus tiers are pure font + CSS.
-    const SAMPLES = {
-      chat: document.getElementById("editor").value,
-      pr: "Certainly! Here's a summary of PR #418 for the checkout refactor.\n\nI updated `stripe_webhook.ts` and `billing_sync.py` to streamline invoice retries. P99 webhook processing dropped from 620ms to 95ms (84% faster) across 12/12 unit suites.\n\nBLOCKED: the integration build failed on `test_refund_idempotency` with HTTP 500 (P0 blocker, missing `STRIPE_SIGNING_SECRET` in CI). Note: do not merge until the security review passes.\n\nCan you confirm whether we should rotate the key today?\n\nFeel free to reach out if you need any other details!",
-      email: "Thanks for reaching out! I just wanted to share a quick update on the Q1 launch timeline.\n\nIn summary, the design system audit is basically complete and utilizes our new token pipeline seamlessly. We are tracking $45k under budget with 99.4% uptime on v2.1.\n\nImportant: the vendor contract expires by Monday, which creates a high risk of delay if unsigned. This is urgent and waiting on your approval before we can proceed.\n\nWould you prefer to review the redlines today or push the deadline to next week?\n\nI hope this helps! Don't hesitate to let me know if you have any questions."
+  <section class="use" aria-label="Use it with CSS">
+    <details>
+      <summary>
+        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 1.5 7 5 3.5 8.5"/></svg>
+        <b>Use it with CSS</b><span class="with" id="with">· Muted Clay</span>
+      </summary>
+      <pre id="snippet" tabindex="0" translate="no">@font-face {
+  font-family: "Signal Sans";
+  src: url("/fonts/SignalSans.woff2")
+       format("woff2");
+}
+
+@font-palette-values --signal {
+  font-family: "Signal Sans";
+  base-palette: 0; <span class="c">/* Muted Clay */</span>
+  <span class="c">/* Optional: your own anchor tint
+     override-colors: 2 #5B6BC0; */</span>
+}
+
+.ai-output {
+  font-family: "Signal Sans", sans-serif;
+  font-palette: --signal;
+  color: #57534E; <span class="c">/* Context tier */</span>
+}</pre>
+    </details>
+    <button id="copy" type="button" aria-live="polite">Copy CSS</button>
+  </section>
+
+  <footer class="note">
+    <p><b>How it works.</b> One 33 KB <code>.woff2</code> holds three <a href="https://vercel.com/font" target="_blank" rel="noopener">Geist</a> weights: Filler 350, Context 400, Focus 500. As the browser shapes the text, 33 GSUB lookups match filler openers and attention phrases, then carry the tier across the sentence. Seven CPAL palettes supply the ink.</p>
+    <p><b>Honest limits.</b> It matches a fixed list of English phrases, not meaning, so it will sometimes miss or misfire. And browsers that re-shape text at a soft wrap (Chromium does) can drop a long sentence back to Context on its next line.</p>
+    <p class="mono">Geist 350 / 400 / 500 · 526 glyphs · 33 lookups · 7 palettes · SIL OFL 1.1</p>
+  </footer>
+</main>
+
+<script>
+  // This script never styles the text. It swaps sample strings, rewrites the
+  // Custom tint rule, and keeps the CSS snippet in step with the palette.
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const root = document.documentElement;
+    const editor = $("editor");
+    const tint = $("tint");
+    const copy = $("copy");
+
+    const PALETTES = {
+      clay:      { index: 0, name: "Muted Clay",  context: "#57534E" },
+      slate:     { index: 1, name: "Dusty Slate", context: "#525B66" },
+      sage:      { index: 2, name: "Quiet Sage",  context: "#525956" },
+      ink:       { index: 3, name: "Pure Ink",    context: "#52525B" },
+      whisper:   { index: 4, name: "Whisper",     context: "#52525B" },
+      darkclay:  { index: 5, name: "Dark Clay",   context: "#94949E" },
+      darkslate: { index: 6, name: "Dark Slate",  context: "#94949E" },
     };
 
-    const editor = document.getElementById("editor");
-    document.querySelectorAll(".tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        editor.value = SAMPLES[btn.dataset.sample];
+    const PRESETS = {
+      answer: editor.defaultValue,
+      pr: "Certainly! Here's a summary of PR #418.\n\nI updated `stripe_webhook.ts` and `billing_sync.py` to streamline invoice retries. P99 webhook processing dropped from 620ms to 95ms (84% faster), and all 12 unit suites pass.\n\nBlocked: the integration build failed.\nNote: do not merge until CI is green.\n\nShould I rotate the signing key now?\n\nFeel free to reach out with questions!",
+      email: "Hi Maya, thanks for reaching out!\n\nI just wanted to share a quick update on the Q1 launch. In summary, the design system audit is complete and the new token pipeline is live. We are tracking $45k under budget, with 99.4% uptime on v2.1.\n\nImportant: the contract expires today.\nAction required: legal needs your approval.\n\nWould you prefer to review it first?\n\nI hope this helps! Don't hesitate to ask.",
+      recap: "Thanks for sharing the recording!\n\nHere's a quick overview of Tuesday's launch sync. The pricing page ships March 4 with the annual toggle on by default. Onboarding drops from 7 steps to 4, and Priya owns the new copy. Overall, the beta cohort stays at 200 accounts.\n\nWarning: analytics has a regression.\nAction required: legal review is overdue.\n\nDo you want me to send the notes?\n\nLet me know if I missed anything.",
+    };
+
+    const presetButtons = document.querySelectorAll("[data-preset]");
+    presetButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        presetButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        editor.value = PRESETS[button.dataset.preset];
+        editor.scrollTop = 0;
       });
     });
 
-    const tint = document.getElementById("tint");
-    // @font-palette-values can't read CSS variables, so rewrite the rule with the literal color.
-    const tintStyle = document.createElement("style");
-    document.head.appendChild(tintStyle);
-    const applyTint = () => {
-      document.documentElement.style.setProperty("--custom-accent", tint.value);
-      tintStyle.textContent = '@font-palette-values --signal-custom { font-family: "Signal Sans"; base-palette: 0; override-colors: 2 ' + tint.value + '; }';
-      document.getElementById("pal-custom").checked = true;
+    // @font-palette-values can't read CSS variables, so the Custom rule is
+    // rewritten with the literal tint each time it changes.
+    const customRule = $("custom-palette");
+    let base = "clay";
+    let snippet = $("snippet").textContent;
+
+    const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+    const render = () => {
+      const selected = document.querySelector('input[name="palette"]:checked').value;
+      const custom = selected === "custom";
+      if (!custom) base = selected;
+      const palette = PALETTES[base];
+      const color = tint.value.toUpperCase();
+
+      root.dataset.base = base;
+      root.style.setProperty("--tint", color);
+      customRule.textContent = `@font-palette-values --signal-custom { font-family: "Signal Sans"; base-palette: ${palette.index}; override-colors: 2 ${color}; }`;
+
+      const override = `override-colors: 2 ${color};`;
+      snippet = [
+        "@font-face {",
+        '  font-family: "Signal Sans";',
+        '  src: url("/fonts/SignalSans.woff2")',
+        '       format("woff2");',
+        "}",
+        "",
+        "@font-palette-values --signal {",
+        '  font-family: "Signal Sans";',
+        `  base-palette: ${palette.index}; /* ${palette.name} */`,
+        custom ? `  ${override} /* Anchor */` : `  /* Optional: your own anchor tint\n     ${override} */`,
+        "}",
+        "",
+        ".ai-output {",
+        '  font-family: "Signal Sans", sans-serif;',
+        "  font-palette: --signal;",
+        `  color: ${palette.context}; /* Context tier */`,
+        "}",
+      ].join("\n");
+      $("snippet").innerHTML = escapeHtml(snippet).replace(/\/\*[\s\S]*?\*\//g, '<span class="c">$&</span>');
+      $("with").textContent = "· " + (custom ? `Custom ${color}` : palette.name);
+
+      document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--bg").trim();
     };
-    tintStyle.textContent = '@font-palette-values --signal-custom { font-family: "Signal Sans"; base-palette: 0; override-colors: 2 #8C5A3C; }';
-    tint.addEventListener("input", applyTint);
-    tint.addEventListener("click", () => { document.getElementById("pal-custom").checked = true; });
-  </script>
+
+    document.querySelectorAll('input[name="palette"]').forEach((input) => input.addEventListener("change", render));
+    const pickCustom = () => { $("p-custom").checked = true; render(); };
+    tint.addEventListener("input", pickCustom);
+    tint.addEventListener("click", pickCustom);
+    // Browsers can restore the radios and the color after a reload or Back.
+    window.addEventListener("pageshow", render);
+    render();
+
+    let resetCopy;
+    const copied = (ok) => {
+      copy.textContent = ok ? "Copied" : "Selected";
+      clearTimeout(resetCopy);
+      resetCopy = setTimeout(() => { copy.textContent = "Copy CSS"; }, 1600);
+    };
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(snippet);
+        copied(true);
+      } catch {
+        // No async clipboard (older browser or insecure origin): select the
+        // snippet so a manual copy works.
+        $("copy").previousElementSibling.open = true;
+        const range = document.createRange();
+        range.selectNodeContents($("snippet"));
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copied(document.execCommand("copy"));
+      }
+    });
+  })();
+</script>
 </body>
 </html>
