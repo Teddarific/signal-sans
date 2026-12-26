@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*_v1.*
+subtle/
+_pip_test.ttf
+.DS_Store
+.vercel/
+sources/
