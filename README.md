@@ -16,7 +16,11 @@ Built on [Geist](https://vercel.com/font) (SIL Open Font License 1.1), with Geis
 python3 -m http.server 8000
 ```
 
-The demo is a plain `<textarea>` set in Signal Sans. A Signal Sans / Plain Geist toggle turns the substitutions off with `font-feature-settings: "calt" 0`, the palette chips switch `font-palette` (the two dark palettes also switch the page to dark), and Custom overrides the anchor tint (CPAL entry 2) with `@font-palette-values`. The text is styled by CSS alone; the page's small script only fills in presets, the Custom tint, and the copyable CSS snippet.
+The demo is a plain `<textarea>` set in Signal Sans, framed as a chat: a one-line question, then a reply that streams in piece by piece, so you can watch the font fade the filler and snap a question into focus as its `?` arrives. Replay streams another of the six sample replies, picked at random and never the same one twice in a row. Clicking into the reply stops the stream so you can edit it or paste your own. A Signal Sans / Plain Geist toggle turns the substitutions off with `font-feature-settings: "calt" 0`, and four dots switch `font-palette` between Muted Clay, Dusty Slate, Quiet Sage and Dark Clay (which also turns the page dark).
+
+The text is styled by CSS alone. The page's script streams the sample text, keeps the copyable CSS snippet in step with the palette, and asks Chromium to re-shape the reply after each keystroke (see the notes under "Use it").
+
+The sample replies live in a JSON block near the end of `index.html`. They are written so that no sentence loses its tier at a soft wrap, which is why the reply's text column has a fixed measure on phones and on desktop. If you edit them, check both widths in Chrome.
 
 To deploy, point any static host at the repo root. On Vercel, import the repo with the "Other" preset and no build command. The canonical, `og:url` and `og:image` URLs in `index.html` are absolute and point at `https://signal-sans-beta.vercel.app/`; update those four lines when the site moves to its own domain.
 
@@ -38,8 +42,15 @@ To deploy, point any static host at the repo root. On Vercel, import the repo wi
   font-family: "Signal Sans", sans-serif;
   font-palette: --signal;
   color: #57534E; /* Context tier */
+  letter-spacing: 0; /* see below */
 }
 ```
+
+Three things to know in Chromium-based browsers:
+
+- Any `letter-spacing` other than `0` turns contextual alternates off, and the tiers with them. Set it to `0` on the element, including when a parent sets tracking.
+- Text is re-shaped around a soft wrap, so a long Focus or Filler sentence can drop back to Context on its second line.
+- When text changes one piece at a time (typing in a field, or `appendData()` on a text node), only the text around the edit is shaped again, so a phrase that the edit completes can be missed. Replacing the whole string (`textContent`, `nodeValue`, `value`) or appending new nodes is shaped correctly, so streamed output rendered that way is fine.
 
 ## Files
 
