@@ -1,0 +1,52 @@
+{
+  "dataset": {
+    "total": 918,
+    "train": 648,
+    "val": 135,
+    "test": 135
+  },
+  "model": {
+    "family": "Lasso(alpha=0.002)",
+    "num_features": 71,
+    "t_focus": 2,
+    "t_filler": -2,
+    "state_range": [
+      -5,
+      5
+    ]
+  },
+  "train": {
+    "accuracy": 0.9043,
+    "macro_f1": 0.9047
+  },
+  "val": {
+    "accuracy": 0.8963,
+    "macro_f1": 0.898
+  },
+  "test": {
+    "accuracy": 0.9037,
+    "macro_f1": 0.9054,
+    "per_class_f1": {
+      "FILLER": 0.9535,
+      "CONTEXT": 0.8738,
+      "FOCUS": 0.8889
+    },
+    "confusion_matrix": [
+      [
+        41,
+        4,
+        0
+      ],
+      [
+        0,
+        45,
+        0
+      ],
+      [
+        0,
+        9,
+        36
+      ]
+    ]
+  }
+}
