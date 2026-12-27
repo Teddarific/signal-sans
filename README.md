@@ -4,9 +4,43 @@ A pure-OpenType reading-focus font for AI output. Drop `fonts/SignalSans.woff2` 
 
 - **Filler** — AI fluff (sycophancy, throat-clearing, sign-offs) feathers back into a soft light gray, Geist 350.
 - **Context** — ordinary sentences stay in calm charcoal, Geist 400.
-- **Focus** — questions, warnings, blockers, and approval asks step the whole sentence into near-black, Geist 500. Only the anchors (`Warning:`, `Action required:`, `Blocked:`, `Note:`, and the `?`) carry a soft, desaturated tint.
+- **Focus** — questions, warnings, blockers, and approval asks step the whole sentence into near-black, Geist 500. Only the anchors (`Warning:`, `Action required:`, `Blocked:`, `Important:`, `Note:`, and the `?`) carry a soft, desaturated tint.
 
 Built on [Geist](https://vercel.com/font) (SIL Open Font License 1.1), with Geist's kerning restored across the three weights. Color comes from `COLR`/`CPAL`, so palettes are selectable with CSS `font-palette`.
+
+## The classifier in the font
+
+The tiers are not picked by a hand-written phrase list. A small linear classifier is trained on labelled sentences, and its weights are compiled into the font's `GSUB` table, so the text shaper runs the model while it lays out the text.
+
+1. **Dataset.** `classifier/dataset.jsonl` holds 918 sentences of AI output from nine domains, labelled Filler, Context or Focus (306 each), split 648 / 135 / 135 into train, validation and test.
+2. **Training.** `classifier/train_classifier.py` fits a `Lasso(alpha=0.002)` regression on the train split over words, two-word phrases, `word:` labels, `?` and `!`. Lasso keeps the model sparse: 71 features survive.
+3. **Quantizing.** Each weight is rounded to a whole number from −3 to +3, and the two thresholds are tuned on the validation split: a sentence whose weights sum to **+2 or more is Focus**, **−2 or less is Filler**, anything between is Context. The running sum is clamped to −5..+5. The result is `classifier/model_weights.json`.
+4. **Compiling.** `classifier/build_ml_font.py` turns that file into 35 `GSUB` lookups, run in this order under `calt`:
+   - `mask_internal_dots` hides the `.` in `v2.4` and `webhook.ts`, so only real sentence ends count.
+   - `feat_match` finds the learned words and phrases, longest first and on word boundaries, and tags the last glyph of each with its weight.
+   - `accumulate` adds the tags up. The lookup ignores base glyphs (`GDEF` marks the tags and the sentence-ending punctuation as the only glyphs it sees), so each tag sits next to the previous running sum no matter how many words lie between them. One contextual substitution per tag is then a real, clamped addition.
+   - `finalize_unpunctuated` closes a sentence that stops without punctuation, as streamed text does.
+   - `back_prop` carries the verdict from the end of the sentence back to its start in one pass, with a reverse chaining substitution (`rsub`, GSUB type 8). `fwd_prop` covers the tail of an unpunctuated sentence.
+   - `cleanup_states`, `unmask_internal_dots` and `anchors` put the working glyphs back and tint the anchors.
+
+   Every substitution is one glyph for one glyph, so carets, selection and copy and paste behave as in any other font.
+
+### Benchmark
+
+On the 135 held-out test sentences, as shaped by HarfBuzz from the compiled fonts (`classifier/verify_ml_font.py`, results in `classifier/benchmark_report.json`):
+
+| | Trained classifier | Hand-coded rules (before) |
+| --- | --- | --- |
+| Accuracy | **88.9%** | 75.6% |
+| Macro-F1 | **0.892** | 0.752 |
+| `.woff2` | **27.2 KB** (27,900 bytes) | 33.3 KB |
+| `.ttf` | 79.1 KB (80,964 bytes) | 88.8 KB |
+| GSUB lookups | 35 | 33 |
+| Shaping a 1 KB reply | **0.95 ms** | 8.53 ms (9x slower) |
+
+The quantized model scores 90.4% on the same split when simulated in Python (`classifier/eval_report.json`). The font agrees with that simulation on 133 of the 135 sentences; the other two hold two sentences each, which the font scores separately.
+
+It is still a bag of words. `not` is worth +2 on its own, and two weak cues such as `will` and `on the` add up to Focus in a sentence that does not need you.
 
 ## Demo site
 
@@ -16,11 +50,23 @@ Built on [Geist](https://vercel.com/font) (SIL Open Font License 1.1), with Geis
 python3 -m http.server 8000
 ```
 
-The demo is a plain `<textarea>` set in Signal Sans, framed as a chat: a one-line question, then a reply that streams in piece by piece, so you can watch the font fade the filler and snap a question into focus as its `?` arrives. Replay streams another of the six sample replies, picked at random and never the same one twice in a row. Clicking into the reply stops the stream so you can edit it or paste your own. Four dots under the reply switch `font-palette` between Muted Clay, Dusty Slate, Quiet Sage and Dark Clay (which also turns the page dark). The Download button at the top opens a menu with the `.woff2` (web) and `.ttf` (desktop) files.
+The demo is a plain `<textarea>` set in Signal Sans, framed as a chat: a one-line question, then a reply that streams in piece by piece, so you can watch the font fade the filler and snap a question into focus as its `?` arrives. Replay streams another of the six sample replies, picked at random and never the same one twice in a row. The box is live: clicking into it stops the stream so you can type or paste your own text, and "clear it" empties it. Four dots under the reply switch `font-palette` between Muted Clay, Dusty Slate, Quiet Sage and Dark Clay (which also turns the page dark). The Download button at the top opens a menu with the `.woff2` (web) and `.ttf` (desktop) files.
 
-The text is styled by CSS alone. The page's script streams the sample text, runs the download menu, keeps the copyable CSS snippet in step with the palette, and asks Chromium to re-shape the reply after each keystroke (see the notes under "Use it").
+Under the box, a readout shows the classifier at work on whatever the box holds: one row per sentence, with the learned words the font found, their weights, the sum, and the tier. It updates as you type, paste or stream. Two example sentences next to it show weak cues adding up and strong cues cancelling.
 
-The sample replies live in a JSON block near the end of `index.html`. They are written so that no sentence loses its tier at a soft wrap, which is why the reply's text column has a fixed measure on phones and on desktop. If you edit them, check both widths in Chrome.
+The text is styled by CSS alone. The page's script streams the sample text, writes the readout, runs the download menu, keeps the copyable CSS snippet in step with the palette, and asks Chromium to re-shape the reply after each keystroke (see the notes under "Use it").
+
+### How the readout stays honest
+
+The readout cannot ask the font what it did, so the page carries a copy of the weights (the `model` block) and a short script (the `scorer` block) that repeats the arithmetic of the `GSUB` lookups, quirks included. It also has to know what the browser does with a sentence that wraps, because the three engines differ (see "Use it"). The page measures which way its browser behaves and marks, with a `↳` row, every wrapped line that came out in a different tier from its sentence.
+
+`classifier/verify_trace.py` checks the page against the font. It compares the weights in the page with `model_weights.json`, then runs the scorer and HarfBuzz over the dataset and 7,500 generated edge cases and requires the same tier for every character, the same unsafe-to-break flags, and the same result after wrapping the way Chromium and WebKit do. It needs `node` on the path.
+
+```bash
+python3 classifier/verify_trace.py
+```
+
+The sample replies live in a JSON block near the end of `index.html`. They are written so that no sentence changes tier at a soft wrap, which is why the reply's text column has a fixed measure on phones and on desktop. If you edit them, load the page at both widths in Chrome and Safari and look for `↳` rows in the readout.
 
 To deploy, point any static host at the repo root. On Vercel, import the repo with the "Other" preset and no build command. The canonical, `og:url` and `og:image` URLs in `index.html` are absolute and point at `https://signal-sans-beta.vercel.app/`; update those four lines when the site moves to its own domain.
 
@@ -46,11 +92,13 @@ To deploy, point any static host at the repo root. On Vercel, import the repo wi
 }
 ```
 
-Three things to know in Chromium-based browsers:
+Things to know:
 
-- Any `letter-spacing` other than `0` turns contextual alternates off, and the tiers with them. Set it to `0` on the element, including when a parent sets tracking.
-- Text is re-shaped around a soft wrap, so a long Focus or Filler sentence can drop back to Context on its second line.
-- When text changes one piece at a time (typing in a field, or `appendData()` on a text node), only the text around the edit is shaped again, so a phrase that the edit completes can be missed. Replacing the whole string (`textContent`, `nodeValue`, `value`) or appending new nodes is shaped correctly, so streamed output rendered that way is fine.
+- In Chromium-based browsers, any `letter-spacing` other than `0` turns contextual alternates off, and the tiers with them. Set it to `0` on the element, including when a parent sets tracking.
+- Browsers shape a sentence that wraps in different ways, so its later lines can come out in a different tier. Firefox keeps the tier of the whole sentence on every line. Chromium keeps it on the first line and scores each later line by the learned words on that line alone. WebKit scores every line of a wrapped paragraph alone. (Measured by reading pixels in Chrome 157, Firefox 162 and Playwright's WebKit 27.2 build.) In all three, a question is in Focus on the line that holds its `?`.
+- In Chromium, when text changes one piece at a time (typing in a field, or `appendData()` on a text node), only the text around the edit is shaped again, so a phrase that the edit completes can be missed. Replacing the whole string (`textContent`, `nodeValue`, `value`) or appending new nodes is shaped correctly, so streamed output rendered that way is fine.
+- Focus and Filler forms exist for Basic Latin and common punctuation. Other glyphs in the font, such as `é` or `→`, always render in Context and end the run of a tier.
+- The desktop `.ttf` installs under the family name "Signal Sans ML".
 
 ## Files
 
@@ -61,25 +109,45 @@ Three things to know in Chromium-based browsers:
 - `fonts/Geist-Regular.woff2` — static Geist Regular (not loaded by the site)
 - `fonts/GeistMono-Regular.woff2` — Geist Mono (Basic Latin subset), used for the site's code and labels
 - `favicon.svg`, `apple-touch-icon.png`, `og.png` — icons and the link-preview image
-- `build_font.py` — compiles the font
-- `test_shape.py` — shapes sample AI messages with HarfBuzz to check the substitutions
+- `classifier/build_dataset.py`, `classifier/dataset.jsonl` — the labelled sentences and the script that writes them
+- `classifier/train_classifier.py` — trains and quantizes the model; writes `model_weights.json` and `eval_report.json`
+- `classifier/build_ml_font.py` — compiles `model_weights.json` and Geist into `fonts/SignalSans.*`
+- `classifier/verify_ml_font.py` — shapes the test split with HarfBuzz and benchmarks the font against the hand-coded one; writes `benchmark_report.json`
+- `classifier/verify_trace.py` — checks the demo page's readout against the font
+- `build_font.py` — compiles the earlier hand-coded font into `baseline/`, for the benchmark
+- `test_shape.py` — shapes sample AI messages with HarfBuzz and prints the tier of each glyph
 
-## Rebuilding
+## Retraining and recompiling
 
-The build compiles from the Geist variable font (`Geist-VariableFont_wght.ttf`, available from [vercel/geist-font](https://github.com/vercel/geist-font)) and writes into `fonts/`. It needs `fonttools` (with `brotli` for woff2); the shaping test also needs `uharfbuzz`.
+The font compiles from the Geist variable font (`Geist-VariableFont_wght.ttf`, available from [vercel/geist-font](https://github.com/vercel/geist-font)).
 
 ```bash
-pip install fonttools brotli uharfbuzz
+pip install fonttools brotli uharfbuzz scikit-learn numpy
 ```
 
-Point the build at Geist in one of three ways, in order of precedence:
+Point the build scripts at Geist in one of three ways, in order of precedence:
 
-1. `--geist` flag: `python3 build_font.py --geist path/to/Geist-VariableFont_wght.ttf`
-2. `GEIST_FONT_PATH` environment variable: `GEIST_FONT_PATH=path/to/Geist-VariableFont_wght.ttf python3 build_font.py`
-3. A local copy at `sources/Geist-VariableFont_wght.ttf` (ignored by git), then just `python3 build_font.py`
+1. `--geist` flag: `python3 classifier/build_ml_font.py --geist path/to/Geist-VariableFont_wght.ttf`
+2. `GEIST_FONT_PATH` environment variable
+3. A local copy at `sources/Geist-VariableFont_wght.ttf` (ignored by git)
 
-Then check the shaping:
+Then run the pipeline from the repo root. Each step reads what the one before it wrote:
 
 ```bash
-python3 test_shape.py
+python3 classifier/build_dataset.py      # writes classifier/dataset.jsonl
+python3 classifier/train_classifier.py   # writes model_weights.json, eval_report.json
+python3 classifier/build_ml_font.py      # writes fonts/SignalSans.{ttf,woff2,fea}
+python3 build_font.py                    # writes the hand-coded baseline into baseline/
+python3 classifier/verify_ml_font.py     # benchmarks both; writes benchmark_report.json
+python3 classifier/verify_trace.py --sync  # copies the weights into index.html and checks the readout
+```
+
+To change what the font learns, edit the sentences in `classifier/build_dataset.py` and run the pipeline again. The split is seeded, so the same dataset gives the same weights and the same `.fea`. After a rebuild, update the file sizes and the glyph and lookup counts quoted in `index.html` and in this file, and check the sample replies as described under "Demo site".
+
+`baseline/` is ignored by git. `build_font.py` rebuilds the hand-coded font from source; to benchmark against the exact binary that shipped before, take it from history instead:
+
+```bash
+mkdir -p baseline
+git show 5f2a89d:fonts/SignalSans.ttf > baseline/SignalSans-handcoded.ttf
+git show 5f2a89d:fonts/SignalSans.woff2 > baseline/SignalSans-handcoded.woff2
 ```

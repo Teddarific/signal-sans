@@ -1,0 +1,180 @@
+{
+  "python_vs_harfbuzz_agreement": {
+    "matched": 133,
+    "total": 135,
+    "rate": 0.985185
+  },
+  "glyph_1to1_violations": 0,
+  "leaked_temp_glyphs": 0,
+  "signal_sans_ml": {
+    "accuracy": 0.8889,
+    "macro_f1": 0.8915,
+    "per_class_f1": {
+      "FILLER": 0.9286,
+      "CONTEXT": 0.8571,
+      "FOCUS": 0.8889
+    },
+    "lookups": 35,
+    "ttf_bytes": 80964,
+    "woff2_bytes": 27900,
+    "shape_ms_long": 0.949
+  },
+  "signal_sans_handcoded": {
+    "accuracy": 0.7556,
+    "macro_f1": 0.7519,
+    "per_class_f1": {
+      "FILLER": 0.6765,
+      "CONTEXT": 0.75,
+      "FOCUS": 0.8293
+    },
+    "lookups": 33,
+    "ttf_bytes": 90968,
+    "woff2_bytes": 34076,
+    "shape_ms_long": 8.529
+  },
+  "proof_cases": [
+    {
+      "case": "1 weak +1 cue alone -> CONTEXT",
+      "text": "We set the deadline to next week.",
+      "score": 1,
+      "matched": [
+        [
+          "deadline",
+          1
+        ]
+      ],
+      "hb_tier": "CONTEXT"
+    },
+    {
+      "case": "2 weak +1 cues -> +2 -> FOCUS",
+      "text": "We need your approval by the deadline.",
+      "score": 3,
+      "matched": [
+        [
+          "need",
+          1
+        ],
+        [
+          "approval",
+          1
+        ],
+        [
+          "deadline",
+          1
+        ]
+      ],
+      "hb_tier": "FOCUS"
+    },
+    {
+      "case": "1 weak +1 cue alone -> CONTEXT",
+      "text": "Check the staging dashboard logs.",
+      "score": 0,
+      "matched": [],
+      "hb_tier": "CONTEXT"
+    },
+    {
+      "case": "2 weak +1 cues -> +2 -> FOCUS",
+      "text": "Check the production schema approval.",
+      "score": 1,
+      "matched": [
+        [
+          "approval",
+          1
+        ]
+      ],
+      "hb_tier": "CONTEXT"
+    },
+    {
+      "case": "Strong +3 + Strong -3 -> 0 -> CONTEXT",
+      "text": "Warning: glad this worked smoothly.",
+      "score": 1,
+      "matched": [
+        [
+          "warning",
+          3
+        ],
+        [
+          "glad",
+          -2
+        ]
+      ],
+      "hb_tier": "CONTEXT"
+    },
+    {
+      "case": "Strong +2 + Strong -2 -> 0 -> CONTEXT",
+      "text": "Please hope this lands smoothly.",
+      "score": 0,
+      "matched": [
+        [
+          "please",
+          2
+        ],
+        [
+          "hope",
+          -2
+        ]
+      ],
+      "hb_tier": "CONTEXT"
+    },
+    {
+      "case": "1 weak -1 cue alone -> CONTEXT",
+      "text": "The quick cache stores user profiles.",
+      "score": -1,
+      "matched": [
+        [
+          "quick",
+          -1
+        ]
+      ],
+      "hb_tier": "CONTEXT"
+    },
+    {
+      "case": "2 weak -1 cues -> -2 -> FILLER",
+      "text": "No problem, just a quick note for you.",
+      "score": -3,
+      "matched": [
+        [
+          "no problem",
+          -1
+        ],
+        [
+          "just",
+          -1
+        ],
+        [
+          "quick",
+          -1
+        ]
+      ],
+      "hb_tier": "FILLER"
+    },
+    {
+      "case": "Internal dots preserved (v2.4 & .ts)",
+      "text": "Warning: v2.4 broke stripe_webhook.ts in staging.",
+      "score": 3,
+      "matched": [
+        [
+          "warning",
+          3
+        ]
+      ],
+      "hb_tier": "FOCUS"
+    },
+    {
+      "case": "Unpunctuated streaming sentence -> FOCUS",
+      "text": "Action required: verify the backup before deploy",
+      "score": 2,
+      "matched": [
+        [
+          "action required",
+          1
+        ],
+        [
+          "before",
+          1
+        ]
+      ],
+      "hb_tier": "FOCUS"
+    }
+  ]
+}

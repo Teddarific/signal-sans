@@ -4,24 +4,24 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Signal Sans — a reading-focus font for AI output</title>
-<meta name="description" content="Signal Sans is a 33 KB OpenType font that skims AI text for you. Filler fades, context stays calm, and the sentences that need you step into focus. Zero JavaScript." />
+<meta name="description" content="Signal Sans is a 27 KB OpenType font that skims AI text for you. A small trained classifier, compiled into the font, fades the filler and steps the sentences that need you into focus. Zero JavaScript." />
 <meta name="theme-color" content="#FAFAFA" />
 <link rel="canonical" href="https://signal-sans-beta.vercel.app/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Signal Sans" />
 <meta property="og:url" content="https://signal-sans-beta.vercel.app/" />
 <meta property="og:title" content="Signal Sans" />
-<meta property="og:description" content="A 33 KB font that skims AI text for you. Filler fades, context stays calm, what needs you steps into focus. Pure OpenType, zero JavaScript." />
+<meta property="og:description" content="A 27 KB font that skims AI text for you. Filler fades, context stays calm, what needs you steps into focus. Pure OpenType, zero JavaScript." />
 <meta property="og:image" content="https://signal-sans-beta.vercel.app/og.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="An AI answer set in Signal Sans: the greeting fades to light gray, and a caveat and a question stand out in near-black." />
+<meta property="og:image:alt" content="An AI answer set in Signal Sans: the greeting fades to light gray, and a warning and a question stand out in near-black." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Signal Sans" />
-<meta name="twitter:description" content="A 33 KB font that skims AI text for you. Pure OpenType, zero JavaScript." />
+<meta name="twitter:description" content="A 27 KB font that skims AI text for you. Pure OpenType, zero JavaScript." />
 <meta name="twitter:image" content="https://signal-sans-beta.vercel.app/og.png" />
-<meta name="twitter:image:alt" content="An AI answer set in Signal Sans: the greeting fades to light gray, and a caveat and a question stand out in near-black." />
+<meta name="twitter:image:alt" content="An AI answer set in Signal Sans: the greeting fades to light gray, and a warning and a question stand out in near-black." />
 <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 <link rel="preload" href="./fonts/SignalSans.woff2" as="font" type="font/woff2" crossorigin />
@@ -160,10 +160,12 @@
     --measure: 640px;
     --gutter: max(16px, calc((100% - var(--measure)) / 2));
     --height: calc(13 * 1.7 * var(--size) + 48px);
-    margin-top: 30px;
+    position: relative; margin-top: 30px;
     border: 1px solid var(--line); border-radius: 12px;
     background: var(--surface); overflow: hidden;
+    transition: border-color 0.15s;
   }
+  .panel:has(#editor:focus) { border-color: var(--line-strong); }
   .swatches input {
     position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none;
   }
@@ -203,6 +205,15 @@
     font-palette: --signal-clay;
   }
   #editor::placeholder { color: var(--filler); opacity: 1; }
+  /* Never shown. The script reads from these how the browser wraps and shapes
+     the reply's text; they are set in the same font at the same size. */
+  .mirror, .probe {
+    position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none;
+    font-family: "Signal Sans", "Geist", sans-serif; letter-spacing: 0;
+    white-space: pre-wrap; overflow-wrap: break-word;
+  }
+  .mirror { font-size: var(--size); }
+  .probe { width: min-content; font-size: 40px; }
   @supports (field-sizing: content) {
     #editor { field-sizing: content; height: auto; min-height: var(--height); max-height: 820px; }
   }
@@ -214,6 +225,11 @@
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
     margin-top: 10px; padding: 0 2px 0 3px; font-size: 12.5px; color: var(--muted);
   }
+  .link {
+    padding: 0; border: 0; border-radius: 2px; background: none; color: var(--context); cursor: pointer;
+    text-align: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px;
+  }
+  .link:hover { color: var(--text); text-decoration-color: var(--muted); }
   .swatches { display: flex; margin-right: -7px; }
   .swatches label { display: block; padding: 7px; border-radius: 50%; cursor: pointer; }
   .swatches i {
@@ -223,6 +239,35 @@
   .swatches i.dark { background: #0A0A0B; box-shadow: inset 0 0 0 3.5px var(--c); }
   .swatches input:checked + label i { outline: 1.5px solid var(--text); outline-offset: 2.5px; }
   .swatches input:focus-visible + label { outline: 2px solid var(--text); outline-offset: -2px; }
+
+  /* The classifier readout: the sum the font works out for each sentence of
+     the reply, repeated by the script so that it can be read. */
+  .trace { margin-top: 24px; padding: 0 2px 0 3px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+  .trace p { text-wrap: pretty; }
+  .trace p + p { margin-top: 6px; }
+  .trace b { font-weight: 500; color: var(--text); }
+  .rows { margin: 14px 0 10px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .rows li {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto 2.5em 4.25em; align-items: baseline; column-gap: 14px;
+    padding: 6px 0; border-bottom: 1px solid var(--line); line-height: 1.5;
+  }
+  .rows .said { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--context); }
+  .rows [data-tier="focus"] .said { color: var(--text); font-weight: 500; }
+  .rows [data-tier="filler"] .said { color: var(--filler); font-weight: 350; }
+  .rows .sum { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 12px; max-width: 30em; font-size: 11.5px; white-space: nowrap; }
+  .rows .sum b { font-weight: 400; color: var(--context); }
+  .rows .sum .none { color: var(--faint); }
+  .rows .total { font-size: 11.5px; text-align: right; color: var(--context); }
+  .rows [data-tier="focus"] :is(.total, .tier) { color: var(--text); }
+  .rows [data-tier="focus"] .tier { font-weight: 500; }
+  /* A line or stretch of a sentence that the browser set apart from the rest. */
+  .rows li:has(+ .sub) { border-bottom-color: transparent; }
+  .rows .sub { padding-top: 0; margin-top: -3px; }
+  .rows .sub .said { padding-left: 1.5em; font-size: 12.5px; }
+  .rows .sub .said::before { content: "\21B3"; display: inline-block; width: 1.5em; margin-left: -1.5em; color: var(--faint); font-weight: 400; }
+  .rows .empty { display: block; color: var(--faint); }
+  .trace .more { margin-bottom: 10px; }
+  .trace .aside { color: var(--faint); }
 
   /* CSS snippet */
   .use {
@@ -285,6 +330,7 @@
     }
     .swatches { margin-right: -9px; }
     .swatches label { padding: 9px; }
+    .trace { margin-top: 18px; }
     .use { margin-top: 20px; }
     #snippet { padding: 16px; font-size: 12px; }
     .note { grid-template-columns: 1fr; margin-top: 22px; }
@@ -307,6 +353,11 @@
     .menu { left: 0; right: auto; }
     .top { flex-direction: column; align-items: flex-end; }
     #replay { align-self: flex-start; }
+    /* The readout stacks: the sentence and its tier, then the sum under them. */
+    .rows li { grid-template-columns: minmax(0, 1fr) auto; gap: 1px 14px; }
+    .rows .tier { grid-area: 1 / 2; text-align: right; }
+    .rows .sum { grid-area: 2 / 1; justify-content: flex-start; max-width: none; }
+    .rows .total { grid-area: 2 / 2; }
   }
 </style>
 </head>
@@ -320,8 +371,8 @@
         <details class="dl" id="download">
           <summary>Download<svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.75 5 6.75 8 3.75"/></svg></summary>
           <ul class="menu">
-            <li><a href="./fonts/SignalSans.woff2" download="SignalSans.woff2"><span class="format mono">.woff2</span><span>Web</span><span class="size">33 KB</span></a></li>
-            <li><a href="./fonts/SignalSans.ttf" download="SignalSans.ttf"><span class="format mono">.ttf</span><span>Desktop</span><span class="size">89 KB</span></a></li>
+            <li><a href="./fonts/SignalSans.woff2" download="SignalSans.woff2"><span class="format mono">.woff2</span><span>Web</span><span class="size">27 KB</span></a></li>
+            <li><a href="./fonts/SignalSans.ttf" download="SignalSans.ttf"><span class="format mono">.ttf</span><span>Desktop</span><span class="size">79 KB</span></a></li>
           </ul>
         </details>
       </nav>
@@ -335,11 +386,13 @@
         <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>Replay</button>
       <p class="prompt"><span class="sr">You asked: </span><span id="prompt"></span></p>
     </div>
-    <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Paste an AI reply here." aria-label="AI reply, set in Signal Sans. Edit it or paste your own."></textarea>
+    <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Type or paste any AI response to see the font classify it live…" aria-label="AI reply, set in Signal Sans. Type in it or paste your own."></textarea>
+    <div class="mirror" id="mirror" aria-hidden="true"></div>
+    <div class="probe" id="probe" aria-hidden="true"></div>
   </section>
 
   <div class="meta">
-    <p>Edit the reply, or paste your own.</p>
+    <p>This is a live text box. Type in it, paste your own, or <button class="link" id="clear" type="button">clear it</button>.</p>
     <div class="swatches" role="radiogroup" aria-label="Palette">
       <input type="radio" name="palette" id="p-clay" value="clay" checked /><label for="p-clay" title="Muted Clay"><i style="--c:#8C5A3C"></i><span class="sr">Muted Clay</span></label>
       <input type="radio" name="palette" id="p-slate" value="slate" /><label for="p-slate" title="Dusty Slate"><i style="--c:#3D5F7D"></i><span class="sr">Dusty Slate</span></label>
@@ -347,6 +400,15 @@
       <input type="radio" name="palette" id="p-dark" value="dark" /><label for="p-dark" title="Dark Clay"><i class="dark" style="--c:#C89572"></i><span class="sr">Dark Clay</span></label>
     </div>
   </div>
+
+  <section class="trace" aria-label="The classifier at work">
+    <p><b>The font is running a classifier.</b> A Lasso model with 71 learned words and phrases, each quantized to a weight from −3 to +3, is compiled into its OpenType <code>GSUB</code> table. As the browser shapes a sentence, the font adds up the weights it finds: +2 or more sets the sentence in Focus, −2 or less in Filler. No JavaScript styles the text.</p>
+    <p>Here is that sum for each sentence in the box. Try one where small cues add up: <button class="link" type="button" data-try="We need your approval by the deadline.">We need your approval by the deadline.</button> Or one where they cancel: <button class="link" type="button" data-try="Warning: glad this worked smoothly.">Warning: glad this worked smoothly.</button></p>
+    <ol class="rows" id="rows"></ol>
+    <p class="more" id="more" hidden><button class="link" type="button"></button></p>
+    <p class="aside" id="wrapped" hidden>↳ A wrapped line that this browser shaped on its own, so the font scored it without the rest of its sentence.</p>
+    <p class="aside">This readout is a script repeating the font's sum so you can see it. It only reads the text. The reply is styled by the font alone.</p>
+  </section>
 
   <section class="use" aria-label="Use it with CSS">
     <details>
@@ -378,10 +440,10 @@
   </section>
 
   <footer class="note">
-    <p><b>How it works.</b> One 33 KB <code>.woff2</code> holds three <a href="https://vercel.com/font" target="_blank" rel="noopener">Geist</a> weights: Filler 350, Context 400, Focus 500. As the browser shapes the text, 33 GSUB lookups match filler openers and attention phrases, then carry the tier across the sentence. Seven CPAL palettes supply the ink.</p>
-    <p><b>Honest limits.</b> It matches a fixed list of English phrases, not meaning, so it will sometimes miss or misfire. Chromium also shapes text in pieces: a long sentence can drop back to Context after a soft wrap, and a phrase typed one key at a time can be missed until the text is shaped again, which this page asks for as you type.</p>
+    <p><b>How it works.</b> One 27 KB <code>.woff2</code> holds three <a href="https://vercel.com/font" target="_blank" rel="noopener">Geist</a> weights: Filler 350, Context 400, Focus 500. As the browser shapes the text, 35 GSUB lookups tag the learned words, keep a running sum in the glyphs themselves, and carry the result across the sentence. Seven CPAL palettes supply the ink.</p>
+    <p><b>Honest limits.</b> The model learned from 918 labelled English sentences and counts words, not meaning, so it will sometimes miss or misfire. Browsers also shape text in pieces: a long sentence can change tier after a soft wrap, and a phrase typed one key at a time can be missed until the text is shaped again, which this page asks for as you type.</p>
     <p class="mono">
-      <span>Geist 350 / 400 / 500 · 526 glyphs · 33 lookups · 7 palettes · SIL OFL 1.1</span>
+      <span>Geist 350 / 400 / 500 · 837 glyphs · 35 lookups · 7 palettes · SIL OFL 1.1</span>
       <a href="https://github.com/Teddarific/signal-sans" target="_blank" rel="noopener"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
     </p>
   </footer>
@@ -390,19 +452,197 @@
 <!-- The sample replies. Replay streams one of them at random. -->
 <script type="application/json" id="replies">
 [
-  {"prompt": "How do I index a huge Postgres table?", "reply": "Great question! I'd be happy to help.\n\nFor a table that size, you'll want `CREATE INDEX CONCURRENTLY`. It builds the index in the background without locking the table, so your app keeps reading and writing the whole time. That being said, this is roughly twice as slow as a normal build, so run it when traffic is low.\n\nOne caveat: the build can fail halfway. Drop the broken index it leaves behind before you retry.\n\nWant me to write the migration for you?"},
-  {"prompt": "The checkout test is still flaky.", "reply": "You're absolutely right! The test was still racing the cart API.\n\nHere's a summary of what I changed:\n- `useCart.ts` cancels stale requests\n- `checkout.spec.ts` waits for the total\n- Added 4 tests for rapid add and remove\n\nAll 132 unit tests pass now, and I ran the checkout spec 50 times in a row without a single flake.\n\nHeads up: CI failed on 2 billing tests. Please check them before you merge.\n\nWant me to look into those too?"},
-  {"prompt": "Catch me up on the Acme thread.", "reply": "Of course! Here's a quick overview.\n\nMaya sent you the revised contract on Tuesday, and finance has signed off on the new pricing. It's worth noting that Acme agreed to the 12% discount and to the 30-day payment terms you wanted. Overall, things are in good shape.\n\nThe one open item: legal still needs your approval on the new contract by Friday.\n\nWould you like me to draft a reply?\n\nLet me know if you need anything else!"},
-  {"prompt": "Can baking soda replace baking powder?", "reply": "Good question! Yes, it can, with one extra ingredient.\n\nFor every teaspoon of baking powder in the recipe, use a quarter teaspoon of baking soda plus half a teaspoon of cream of tartar. Baking soda is about three times stronger, but it needs an acid to work. Keep in mind that lemon juice or buttermilk will do the same job.\n\nOne caveat: it starts fizzing right away. Add it just before you bake.\n\nWould you like me to adjust the recipe?\n\nI hope this helps, and happy baking!"},
-  {"prompt": "Add rate limiting to the login route.", "reply": "Sure thing! I've added rate limiting to the login route.\n\nEach IP address now gets 5 login attempts per minute, and anything past that returns a 429 with a `Retry-After` header. Please note that the counts are kept in Redis, so the limit holds across every one of your servers.\n\n`REDIS_URL` is missing in production. Please don't deploy until it's set.\n\nShould I add it to the deploy checklist?\n\nLet me know if you'd like any changes!"},
-  {"prompt": "How do I remove duplicates in Sheets?", "reply": "Happy to help! Sheets has this built in.\n\nSelect your data, then go to Data > Data cleanup > Remove duplicates. Pick the columns you want to compare and click the button. Sheets tells you how many rows it removed and how many are left.\n\nHeads up: this deletes rows for good. Make a copy before you start.\n\nWould you prefer a formula instead?\n\nLet me know if you get stuck!"}
+  {"prompt": "How do I index a huge Postgres table?", "reply": "Great question! I'd be happy to help.\n\nFor a table that size, use `CREATE INDEX CONCURRENTLY`. It builds the index in the background without locking the table, so your app keeps reading and writing the whole time. It takes about twice as long as a normal build, so run it when traffic is low.\n\nWarning: the build can fail halfway. Please drop the broken index it leaves.\n\nWant me to write the migration for you?"},
+  {"prompt": "The checkout test is still flaky.", "reply": "You're absolutely right! The test was still racing the cart API.\n\nHere's a summary of what I changed:\n- `useCart.ts` cancels stale requests\n- `checkout.spec.ts` waits for the total\n- Added 4 tests for rapid add and remove\n\nGlad to say no unit test failed: all 132 pass, and the checkout spec ran 50 times in a row without a flake.\n\nHeads up: CI failed on 2 billing tests. Please check them before you merge.\n\nWant me to look into those too?"},
+  {"prompt": "Catch me up on the Acme thread.", "reply": "Of course! Here's a quick overview.\n\nOverall, things are in good shape. Maya sent you the revised contract on Tuesday, and finance has signed off on the new pricing. Acme agreed to the 12% discount and to the 30-day payment terms you wanted.\n\nOne open item: legal needs your approval before the Friday deadline.\n\nWould you like me to draft a reply?\n\nLet me know if you need anything else!"},
+  {"prompt": "Can baking soda replace baking powder?", "reply": "Good question! Yes, it can, with one extra ingredient.\n\nFor every teaspoon of baking powder in the recipe, use a quarter teaspoon of baking soda plus half a teaspoon of cream of tartar. Baking soda is about three times stronger, and it wants an acid to react with. Lemon juice or buttermilk can stand in for the cream of tartar.\n\nCaution: it starts fizzing right away. Please add it just before you bake.\n\nWould you like me to adjust the recipe?\n\nI hope this helps, and happy baking!"},
+  {"prompt": "Add rate limiting to the login route.", "reply": "Sure thing! I've added rate limiting to the login route.\n\nEach IP address now gets 5 login attempts per minute, and anything past that returns a 429 with a `Retry-After` header. The counts are kept in Redis, so the limit holds across every one of your servers.\n\nImportant: prod is missing `REDIS_URL`. Please don't deploy until it's set.\n\nShould I add it to the deploy checklist?\n\nLet me know if you'd like any changes!"},
+  {"prompt": "How do I remove duplicates in Sheets?", "reply": "Happy to help! Sheets has this built in.\n\nSelect your data, then go to Data > Data cleanup > Remove duplicates. Tick the columns you want to compare and click the button. Sheets tells you how many rows it removed and how many are left.\n\nHeads up: this deletes rows for good and cannot be undone.\n\nWould you prefer a formula instead?\n\nLet me know if you get stuck!"}
 ]
+</script>
+
+<!-- The classifier's weights, as compiled into the font. A copy of
+     classifier/model_weights.json, kept in step by classifier/verify_trace.py. -->
+<script type="application/json" id="model">
+{"state_min": -5, "state_max": 5, "t_focus": 2, "t_filler": -2, "weights": {
+  "overall": -3, "warning": 3, "i can": -3, "?": 3, "just wanted": -2, "in summary": -2,
+  "feel free": -2, "important": 2, "critical": 2, "reminder": 2, "blocked": 2, "caution": 2,
+  "cannot": 2, "failed": 2, "here's": -2, "if you": -2, "please": 2, "thanks": -2, "urgent": 2,
+  "heads": 2, "let's": -2, "needs": 2, "reach": -2, "thank": -2, "glad": -2, "hope": -2, "love": -2,
+  "out:": 2, "risk": 2, "not": 2, "!": -2, "absolutely right": -1, "action required": 1,
+  "don't hesitate": -1, "please confirm": 1, "absolutely": -1, "no problem": -1, "please let": -1,
+  "quarterly": 1, "approval": 1, "deadline": 1, "happy to": -1, "if you'd": -1, "question": -1,
+  "that's a": -1, "awesome": -1, "because": 1, "expires": 1, "instead": 1, "missing": 1, "action": 1,
+  "alert:": 1, "any of": -1, "before": 1, "needed": 1, "on the": 1, "really": -1, "you're": -1,
+  "error": 1, "happy": -1, "lines": -1, "quick": -1, "sense": -1, "just": -1, "know": -1, "need": 1,
+  "once": -1, "pick": 1, "will": 1, "i'd": -1, "id": 1
+}}
+</script>
+
+<script id="scorer">
+  // A plain-script copy of the arithmetic in the font's GSUB lookups, so the
+  // page can show its working. It follows fonts/SignalSans.fea step by step,
+  // quirks included, and classifier/verify_trace.py checks it against HarfBuzz.
+  const createScorer = (model) => {
+    const { weights, state_min: min, state_max: max, t_focus: focus, t_filler: filler } = model;
+    const isLetter = (c) => (c > 64 && c < 91) || (c > 96 && c < 123);
+    const isWord = (c) => isLetter(c) || (c > 47 && c < 58) || c === 95;
+    // The glyphs with Focus and Filler forms, then the rest of the font.
+    const isActive = (c) => (c > 31 && c < 127) || (c > 8210 && "\u2013\u2014\u2018\u2019\u201C\u201D\u2026".includes(String.fromCharCode(c)));
+    const inFont = (c) => isActive(c) || (c > 159 && c < 256 && c !== 173) || (c > 8210 && "\u2022\u20AC\u2190\u2192".includes(String.fromCharCode(c)));
+
+    // feat_match tries the features longest first, then in code-point order.
+    // "?" and "!" are features too, scored where they close a sentence.
+    const byFirst = new Map();
+    Object.keys(weights)
+      .filter((name) => name !== "?" && name !== "!")
+      .sort((a, b) => b.length - a.length || (a < b ? -1 : 1))
+      .forEach((name) => {
+        const first = name.charCodeAt(0);
+        const feature = {
+          name,
+          weight: weights[name],
+          left: isWord(first),
+          right: isWord(name.charCodeAt(name.length - 1)),
+        };
+        // Only the first letter matches in either case.
+        const keys = isLetter(first) ? [name[0].toLowerCase(), name[0].toUpperCase()] : [name[0]];
+        keys.forEach((key) => byFirst.set(key, [...(byFirst.get(key) || []), feature]));
+      });
+    const matches = (text, at, name) => {
+      for (let k = 1; k < name.length; k++) {
+        const c = text[at + k];
+        if (c !== name[k] && !(name[k] === "'" && c === "\u2019")) return false;
+      }
+      return true;
+    };
+
+    // One shaping run, text[from, to): every character in it is in the font.
+    // Adds its sentences to `units`. `unsafe`, when given, collects the
+    // offsets HarfBuzz reports as unsafe to break before.
+    const run = (text, from, to, units, unsafe) => {
+      const code = (i) => text.charCodeAt(i);
+      const wordAt = (i) => i >= from && i < to && isWord(code(i));
+      const mark = (a, b) => {
+        if (unsafe) for (let k = a + 1; k < b; k++) unsafe[k] = 1;
+      };
+      let unit = null;
+      const add = (name, weight) => {
+        const sum = unit.sum + weight;
+        unit.sum = Math.max(min, Math.min(max, sum));
+        unit.held ||= unit.sum !== sum;
+        unit.features.push({ name, weight });
+      };
+      // Focus and Filler spread from the glyph that carries them: backward,
+      // and forward too when that glyph is a letter rather than the closing
+      // punctuation, until a glyph with no tier forms stops them.
+      const close = (end, carrier, forward) => {
+        const { first, last } = unit;
+        if (first >= 0) mark(first, (forward ? last : carrier) + 1);
+        unit.end = end;
+        unit.tier = unit.sum >= focus ? 1 : unit.sum <= filler ? -1 : 0;
+        if (unit.tier) {
+          let a = carrier;
+          let b = carrier + 1;
+          while (a > unit.start && isActive(code(a - 1))) a--;
+          while (forward && b < end && isActive(code(b))) b++;
+          unit.paint = [a, b];
+          mark(a, b);
+        }
+        units.push(unit);
+        unit = null;
+      };
+
+      let i = from;
+      while (i < to) {
+        unit ||= { start: i, end: i, features: [], sum: 0, held: false, tier: 0, paint: null, first: -1, last: -1 };
+        const c = text[i];
+        let step = 1;
+        for (const feature of byFirst.get(c) || []) {
+          const length = feature.name.length;
+          if (i + length > to || !matches(text, i, feature.name)) continue;
+          // An "ignore" rule that matches still consumes the phrase, so
+          // nothing shorter gets a second try at this position.
+          step = length;
+          if (feature.left && wordAt(i - 1)) mark(i - 1, i + length);
+          else if (feature.right && wordAt(i + length)) mark(i, i + length + 1);
+          else {
+            mark(i, i + length);
+            add(feature.name, feature.weight);
+            unit.last = i + length - 1;
+            if (unit.first < 0) unit.first = unit.last;
+          }
+          break;
+        }
+        if (c === "?" || c === "!" || c === ".") {
+          // A "." with a letter or digit after it is inside a word: v2.4.
+          if (c === "." && wordAt(i + 1)) mark(i, i + 2);
+          else {
+            if (c in weights) add(c, weights[c]);
+            close(i + 1, i, false);
+          }
+        }
+        i += step;
+      }
+      // Text that stops without punctuation, as it does mid-stream.
+      if (unit) close(to, unit.last, true);
+    };
+
+    // wraps: the offsets where a soft-wrapped line starts. Pass them for a
+    // browser that shapes wrapped text again, with lines = true if it shapes
+    // every line on its own. Returns the sentences as first shaped (units),
+    // and the stretches the browser then shapes again (parts).
+    return (text, wraps = [], lines = false) => {
+      const units = [];
+      const parts = [];
+      const unsafe = new Uint8Array(text.length + 1);
+      const again = (start, end) => {
+        const part = { start, end, units: [] };
+        run(text, start, end, part.units);
+        parts.push(part);
+      };
+      let from = 0;
+      let w = 0;
+      for (let to = 0; to <= text.length; to++) {
+        if (to < text.length && inFont(text.charCodeAt(to))) continue;
+        if (to > from) {
+          run(text, from, to, units, unsafe);
+          while (w < wraps.length && wraps[w] <= from) w++;
+          let start = from;
+          while (start < to) {
+            const end = w < wraps.length && wraps[w] < to ? wraps[w++] : to;
+            if (lines) {
+              // WebKit: each line of a wrapped paragraph is shaped by itself.
+              if (start > from || end < to) again(start, end);
+            } else {
+              // Chromium's ShapingLineBreaker: a line that starts where a
+              // break is unsafe is shaped again up to the next safe offset, or
+              // to its end. The end of a line is left alone when the break
+              // follows a space.
+              let safe = start;
+              while (safe < end && unsafe[safe]) safe++;
+              if (safe > start) again(start, safe);
+              if (end < to && text[end - 1] !== " ") {
+                let last = end;
+                while (last > safe && unsafe[last]) last--;
+                if (last < end) again(last, end);
+              }
+            }
+            start = end;
+          }
+        }
+        from = to + 1;
+      }
+      return { units, parts, unsafe };
+    };
+  };
 </script>
 
 <script>
   // This script never styles the text. It streams a sample reply into the
-  // textarea, the way a chat app would, runs the download menu, and keeps
-  // the CSS snippet in step with the palette.
+  // textarea, the way a chat app would, writes the classifier readout under
+  // it, runs the download menu, and keeps the CSS snippet in step with the
+  // palette.
   (() => {
     const $ = (id) => document.getElementById(id);
     const editor = $("editor");
@@ -470,6 +710,7 @@
         }
         if (text.length > length) {
           editor.value = text;
+          refresh();
           // Where the textarea cannot grow, follow the reply like a chat does.
           if (editor.scrollHeight > editor.clientHeight) editor.scrollTop = editor.scrollHeight;
         }
@@ -480,6 +721,22 @@
     };
 
     $("replay").addEventListener("click", play);
+
+    // Hand the box over: empty and ready for typing, or holding one of the
+    // example sentences.
+    const write = (text) => {
+      stop();
+      $("prompt").textContent = "";
+      editor.value = text;
+      refresh();
+    };
+    $("clear").addEventListener("click", () => {
+      write("");
+      editor.focus();
+    });
+    document.querySelectorAll("[data-try]").forEach((button) => {
+      button.addEventListener("click", () => write(button.dataset.try));
+    });
     // The reply is the visitor's as soon as they reach for it.
     ["pointerdown", "focus", "beforeinput", "drop"].forEach((type) => editor.addEventListener(type, stop));
 
@@ -492,13 +749,164 @@
       void editor.offsetHeight;
       flip = !flip;
       editor.style.fontVariantLigatures = flip ? "contextual" : "";
+      refresh();
     });
 
+    // The readout. For each sentence in the box: the learned words the font
+    // found in it, their sum, and the tier that sum selects.
+    const score = createScorer(JSON.parse($("model").textContent));
+    const mirror = $("mirror");
+    const probe = $("probe");
+    const rows = $("rows");
+    const more = $("more");
+    const range = document.createRange();
+    const TIERS = { "-1": "Filler", 0: "Context", 1: "Focus" };
+    const LIMIT = 14;
+    let expanded = false;
+    let pending = 0;
+
+    // Browsers differ in what they do with a sentence that wraps. Firefox
+    // keeps the tier of the whole sentence on every line ("whole"). Chromium
+    // scores the lines after the first by themselves ("rest"), and WebKit
+    // scores every line by itself ("each"). Nothing tells a page which it is
+    // in, so this measures: a Focus "o" is wider than a Context one.
+    let wrapping = "whole";
+    const detect = () => {
+      const width = (text, from) => {
+        probe.textContent = text;
+        range.setStart(probe.firstChild, from);
+        range.setEnd(probe.firstChild, from + 12);
+        return range.getBoundingClientRect().width;
+      };
+      const plain = width("oooooooooooo", 0);
+      const isPlain = (text, from) => Math.abs(width(text, from) - plain) < 1;
+      if (isPlain("Warning:oooooooooooo", 8)) return "whole"; // The font is not in use.
+      if (!isPlain("Warning: oooooooooooo", 9)) return "whole";
+      return isPlain("oooooooooooo warning", 0) ? "each" : "rest";
+    };
+
+    // The offsets where the reply's lines wrap, read from a hidden copy of it
+    // with the same font and width. Each paragraph reports its lines; a
+    // binary search finds the first character of each.
+    const softWraps = (text) => {
+      const style = getComputedStyle(editor);
+      const bar = editor.offsetWidth - editor.clientWidth;
+      const inner = editor.getBoundingClientRect().width - bar - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      mirror.style.width = inner + "px";
+      mirror.textContent = text;
+      const node = mirror.firstChild;
+      const top = (k) => {
+        range.setStart(node, k);
+        range.setEnd(node, k + 1);
+        const box = range.getClientRects()[0];
+        return box ? box.top : -Infinity;
+      };
+      const wraps = [];
+      let from = 0;
+      for (const paragraph of text.split("\n")) {
+        const to = from + paragraph.length;
+        if (to > from) {
+          range.setStart(node, from);
+          range.setEnd(node, to);
+          const tops = [...new Set(Array.from(range.getClientRects(), (box) => Math.round(box.top)))].sort((a, b) => a - b);
+          let low = from;
+          for (const line of tops.slice(1)) {
+            let high = to - 1;
+            while (low < high) {
+              const middle = (low + high) >> 1;
+              if (top(middle) < line - 2) low = middle + 1;
+              else high = middle;
+            }
+            wraps.push(low);
+          }
+        }
+        from = to + 1;
+      }
+      return wraps;
+    };
+
+    const signed = (n) => (n > 0 ? "+" : n < 0 ? "\u2212" : "") + Math.abs(n);
+    const make = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+    const hasWords = (text) => /[A-Za-z0-9]/.test(text);
+    const row = (said, unit, sub) => {
+      const item = make("li", sub ? "sub" : "");
+      item.dataset.tier = TIERS[unit.tier].toLowerCase();
+      const sum = make("span", "sum mono");
+      for (const { name, weight } of unit.features) {
+        const feature = make("span", "", name + " ");
+        feature.append(make("b", "", signed(weight)));
+        sum.append(feature);
+      }
+      if (unit.note) sum.append(make("span", "none", unit.note));
+      else if (!unit.features.length) sum.append(make("span", "none", "none"));
+      if (unit.held) sum.append(make("span", "none", "kept within \u00B15"));
+      item.append(
+        make("span", "said", said.trim().replace(/\s+/g, " ")),
+        sum,
+        make("span", "total mono", unit.note ? "" : signed(unit.sum)),
+        make("span", "tier", TIERS[unit.tier]),
+      );
+      return item;
+    };
+
+    const readout = () => {
+      pending = 0;
+      const text = editor.value;
+      const { units, parts } = score(text, wrapping === "whole" ? [] : softWraps(text), wrapping === "each");
+      const pieces = parts.flatMap((part) => part.units);
+      const list = [];
+      let wrapped = false;
+      for (const unit of units) {
+        if (!hasWords(text.slice(unit.start, unit.end))) continue;
+        list.push(row(text.slice(unit.start, unit.end), unit));
+        // A wrapped line that the browser scored by itself, into another tier.
+        for (const piece of pieces) {
+          const said = text.slice(piece.start, piece.end);
+          if (piece.start < unit.start || piece.start >= unit.end || piece.tier === unit.tier || !hasWords(said)) continue;
+          list.push(row(said, piece, true));
+          wrapped = true;
+        }
+        // Focus and Filler stop at a glyph that has no such form, like an é.
+        if (unit.paint) {
+          const [a, b] = unit.paint;
+          const stops = [[unit.start, a, text[a - 1]], [b, unit.end, text[b]]];
+          for (const [from, to, glyph] of stops) {
+            const said = text.slice(from, to);
+            if (!hasWords(said)) continue;
+            const note = `stays Context: \u201C${glyph}\u201D has no ${TIERS[unit.tier]} form`;
+            list.push(row(said, { features: [], tier: 0, note }, true));
+          }
+        }
+      }
+      if (!list.length) list.push(make("li", "empty", "Nothing to score yet. Type a sentence in the box."));
+      const hide = !expanded && list.length > LIMIT + 1;
+      rows.replaceChildren(...(hide ? list.slice(0, LIMIT) : list));
+      more.hidden = list.length <= LIMIT + 1;
+      more.firstChild.textContent = hide ? `Show all ${list.length} rows` : "Show fewer";
+      $("wrapped").hidden = !wrapped || hide;
+    };
+    const refresh = () => { pending ||= requestAnimationFrame(readout); };
+
+    more.firstChild.addEventListener("click", () => {
+      expanded = !expanded;
+      readout();
+    });
+    // A new width moves the wraps.
+    new ResizeObserver(refresh).observe(editor);
+    refresh();
+
     // Start once the font is in, so the first words are already set in it.
-    Promise.race([
-      document.fonts.load('17px "Signal Sans"'),
-      new Promise((resolve) => setTimeout(resolve, 1500)),
-    ]).then(play, play);
+    const font = document.fonts.load('17px "Signal Sans"');
+    Promise.race([font, new Promise((resolve) => setTimeout(resolve, 1500))]).then(play, play);
+    font.then(() => {
+      wrapping = detect();
+      refresh();
+    }, () => {});
 
     // The download menu closes on a click outside it, on Escape, when focus
     // leaves it, and once a file is picked. Arrow keys move between the files.
