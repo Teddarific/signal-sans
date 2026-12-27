@@ -1,0 +1,918 @@
+{"id": "s0001", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "Average revenue per paying account increased from $48 to $56 over Q4."}
+{"id": "s0002", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "The scatter plot shows a strong positive correlation (r = 0.81) between exports and retention."}
+{"id": "s0003", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "Support ticket volume per 1,000 active users declined by 22% this quarter."}
+{"id": "s0004", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "Users who connect Figma within 24 hours convert at 2.4x the baseline rate."}
+{"id": "s0005", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "Monthly churn stayed at 2.1% on a logo basis."}
+{"id": "s0006", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "Mobile visits make up 14% of marketing traffic and 3% of app usage."}
+{"id": "s0007", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "Bounce rate on the homepage held steady at 38% across the last 30 days."}
+{"id": "s0008", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "Peak daily usage occurs between 10:00 AM and 2:00 PM Pacific on Tuesdays."}
+{"id": "s0009", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "The warehouse syncs Postgres, Stripe, and Intercom tables every 6 hours."}
+{"id": "s0010", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "The SQL query aggregates Stripe invoices by UTC calendar month."}
+{"id": "s0011", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "The CSV export contains 12,450 rows spanning January through November."}
+{"id": "s0012", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "The median session length is 11 minutes and 15 seconds."}
+{"id": "s0013", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "Most power users run between 15 and 40 generations per week."}
+{"id": "s0014", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "The experiment split traffic 50/50 across 4,200 unique visitors."}
+{"id": "s0015", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "Net dollar retention across the past four quarters averaged 118%."}
+{"id": "s0016", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "The cohort table groups users by the ISO week of their signup date."}
+{"id": "s0017", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "The PostHog dashboard refreshes every hour from the ClickHouse cluster."}
+{"id": "s0018", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "Conversion from free trial to Pro plan averaged 9.4% over the last 60 days."}
+{"id": "s0019", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "Weekly active workspaces grew 14% month-over-month to 1,840."}
+{"id": "s0020", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "Data retention in PostHog is set to 12 months for raw event streams."}
+{"id": "s0021", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "Total MRR reached $94,200 at the end of November."}
+{"id": "s0022", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "Feature adoption for the new export button reached 34% in its first week."}
+{"id": "s0023", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "Day-30 retention for teams with 3 or more members is 68%."}
+{"id": "s0024", "domain": "analytics", "label": "CONTEXT", "split": "train", "text": "The p50 API latency was 140ms and p95 was 410ms over the past week."}
+{"id": "s0025", "domain": "analytics", "label": "CONTEXT", "split": "val", "text": "Click-through rate on the changelog announcement email was 16.5%."}
+{"id": "s0026", "domain": "analytics", "label": "CONTEXT", "split": "val", "text": "The histogram distribution of project sizes is right-skewed with a median of 4 screens."}
+{"id": "s0027", "domain": "analytics", "label": "CONTEXT", "split": "val", "text": "Organic search and direct traffic accounted for 72% of new signups in November."}
+{"id": "s0028", "domain": "analytics", "label": "CONTEXT", "split": "val", "text": "The SQL view filters out test accounts ending in @magicpatterns.com."}
+{"id": "s0029", "domain": "analytics", "label": "CONTEXT", "split": "val", "text": "The funnel tracks four steps: landing view, signup, first project, and paid upgrade."}
+{"id": "s0030", "domain": "analytics", "label": "CONTEXT", "split": "test", "text": "Average payback period for paid acquisition channels is 4.5 months."}
+{"id": "s0031", "domain": "analytics", "label": "CONTEXT", "split": "test", "text": "The chart compares 7-day rolling averages to smooth out weekend dips."}
+{"id": "s0032", "domain": "analytics", "label": "CONTEXT", "split": "test", "text": "Annual plans represent 41% of total paying customers."}
+{"id": "s0033", "domain": "analytics", "label": "CONTEXT", "split": "test", "text": "Median time from signup to first generated component is 2 minutes 40 seconds."}
+{"id": "s0034", "domain": "analytics", "label": "CONTEXT", "split": "test", "text": "Desktop Chrome represents 79% of all active sessions, followed by Arc and Safari."}
+{"id": "s0035", "domain": "analytics", "label": "FILLER", "split": "train", "text": "If you have any other metrics you want to check, just drop them here."}
+{"id": "s0036", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Glad to help — those growth numbers are really encouraging!"}
+{"id": "s0037", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Awesome, glad we got the tracking sorted out!"}
+{"id": "s0038", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Sure, I can definitely export that table to Google Sheets for you."}
+{"id": "s0039", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Don't hesitate to ask if you need the underlying SQL queries too."}
+{"id": "s0040", "domain": "analytics", "label": "FILLER", "split": "train", "text": "No problem at all — love digging into product data."}
+{"id": "s0041", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Great question! Let's slice the numbers and see what stands out."}
+{"id": "s0042", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Overall, the funnel health is trending in a really nice direction."}
+{"id": "s0043", "domain": "analytics", "label": "FILLER", "split": "train", "text": "That makes total sense, happy to filter out the holiday week."}
+{"id": "s0044", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Let me know if you'd like me to chart any of these metrics differently."}
+{"id": "s0045", "domain": "analytics", "label": "FILLER", "split": "train", "text": "With that in mind, here's how the two cohorts compare."}
+{"id": "s0046", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Let me know if you want me to build a quick chart for the deck!"}
+{"id": "s0047", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Certainly! Here's a quick summary of the key trends."}
+{"id": "s0048", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Thank you for the context on when the experiment launched!"}
+{"id": "s0049", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Feel free to ping me if you need anything else for the review."}
+{"id": "s0050", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Hope that answers your question on the conversion funnel!"}
+{"id": "s0051", "domain": "analytics", "label": "FILLER", "split": "train", "text": "In summary, the numbers look healthy across the board."}
+{"id": "s0052", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Thanks for asking — happy to run any follow-up queries."}
+{"id": "s0053", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Absolutely! Let me know if you need a slide-ready summary."}
+{"id": "s0054", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Hope this breakdown is helpful for your board prep!"}
+{"id": "s0055", "domain": "analytics", "label": "FILLER", "split": "train", "text": "You're absolutely right — looking at retention by cohort tells a much clearer story."}
+{"id": "s0056", "domain": "analytics", "label": "FILLER", "split": "train", "text": "I just wanted to highlight a few interesting patterns from the data."}
+{"id": "s0057", "domain": "analytics", "label": "FILLER", "split": "train", "text": "Reach out anytime if you want another cut of the metrics."}
+{"id": "s0058", "domain": "analytics", "label": "FILLER", "split": "train", "text": "I hope this gives you a clear picture of how the quarter is tracking!"}
+{"id": "s0059", "domain": "analytics", "label": "FILLER", "split": "val", "text": "That's a really sharp question to ask before the QBR."}
+{"id": "s0060", "domain": "analytics", "label": "FILLER", "split": "val", "text": "Just let me know if you want me to refresh the numbers next week."}
+{"id": "s0061", "domain": "analytics", "label": "FILLER", "split": "val", "text": "I'd be happy to pull a deeper cohort cut whenever you'd like."}
+{"id": "s0062", "domain": "analytics", "label": "FILLER", "split": "val", "text": "Thanks for sharing the CSV — super clean dataset!"}
+{"id": "s0063", "domain": "analytics", "label": "FILLER", "split": "val", "text": "Sure thing! I can definitely help visualize those numbers."}
+{"id": "s0064", "domain": "analytics", "label": "FILLER", "split": "test", "text": "Good question! Let's check how that metric moved week over week."}
+{"id": "s0065", "domain": "analytics", "label": "FILLER", "split": "test", "text": "Feel free to reach out if you want to dig into any specific segment."}
+{"id": "s0066", "domain": "analytics", "label": "FILLER", "split": "test", "text": "Of course! Happy to slice this by plan tier or geography next."}
+{"id": "s0067", "domain": "analytics", "label": "FILLER", "split": "test", "text": "Please let me know if you'd like me to verify any of the formulas."}
+{"id": "s0068", "domain": "analytics", "label": "FILLER", "split": "test", "text": "Happy to dive deeper into the churn drivers if you're curious."}
+{"id": "s0069", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Would you like me to segment the drop-off by browser and device type?"}
+{"id": "s0070", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Action needed: fix the broken UTM parameter parsing on the landing page."}
+{"id": "s0071", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Important: note that seasonality accounts for part of the holiday traffic dip."}
+{"id": "s0072", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Can you confirm which cohort definition we should use for the investor deck?"}
+{"id": "s0073", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Watch out: Safari ITP resets anonymous visitor IDs after 7 days, inflating new-user counts."}
+{"id": "s0074", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Caveat: this correlation does not prove that the email nudge caused the upgrade."}
+{"id": "s0075", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Action required: investigate why PostHog stopped receiving mobile signup events at 08:00 UTC."}
+{"id": "s0076", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Warning: checkout conversion dropped 18% immediately after Tuesday's deploy."}
+{"id": "s0077", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Please review the KPI definitions before Friday's quarterly business review."}
+{"id": "s0078", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Should we exclude internal team domains from the retention funnel before sharing with the board?"}
+{"id": "s0079", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Deadline: the board metrics packet needs to be finalized by Wednesday noon."}
+{"id": "s0080", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Critical: the revenue dashboard is double-counting annual upgrades as new subscriptions."}
+{"id": "s0081", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Anomaly detected: trial-to-paid conversion spiked to 0% in the EU region overnight."}
+{"id": "s0082", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Regression found: p95 page load time jumped from 1.1s to 2.8s on the pricing page."}
+{"id": "s0083", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "The query timed out on the 180-day events table and needs a partition filter."}
+{"id": "s0084", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Error: the cohort SQL script divides by zero when a week has no new signups."}
+{"id": "s0085", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Needs your decision: should we ship variant B (+6% activation) despite a 2% latency increase?"}
+{"id": "s0086", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Are we ready to deprecate the legacy Mixpanel dashboard now that PostHog is live?"}
+{"id": "s0087", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "High priority: the daily executive digest email sent empty charts this morning."}
+{"id": "s0088", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Caution: the A/B test sample size is still underpowered (n=140), so do not call a winner yet."}
+{"id": "s0089", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Shall I backfill the missing November events from the raw S3 archive?"}
+{"id": "s0090", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Missing data: December 14 is blank in the warehouse because the Fivetran sync failed."}
+{"id": "s0091", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Blocked: I need read access to the production Stripe replica to verify net dollar retention."}
+{"id": "s0092", "domain": "analytics", "label": "FOCUS", "split": "train", "text": "Please confirm if refunds should be netted out of gross bookings in this chart."}
+{"id": "s0093", "domain": "analytics", "label": "FOCUS", "split": "val", "text": "Warning: bot traffic from a single datacenter accounted for 31% of yesterday's visits."}
+{"id": "s0094", "domain": "analytics", "label": "FOCUS", "split": "val", "text": "Did the onboarding redesign actually hurt Day-7 retention on mobile?"}
+{"id": "s0095", "domain": "analytics", "label": "FOCUS", "split": "val", "text": "Please verify the SQL join — it looks like duplicate rows are inflating MRR by 12%."}
+{"id": "s0096", "domain": "analytics", "label": "FOCUS", "split": "val", "text": "Heads up: churn among self-serve teams doubled in the November cohort."}
+{"id": "s0097", "domain": "analytics", "label": "FOCUS", "split": "val", "text": "Please double-check the currency conversion rates for GBP and EUR invoices."}
+{"id": "s0098", "domain": "analytics", "label": "FOCUS", "split": "test", "text": "Can you check whether the pricing page experiment was accidentally exposed to existing users?"}
+{"id": "s0099", "domain": "analytics", "label": "FOCUS", "split": "test", "text": "Do not publish these funnel numbers until we reconcile them with Stripe billing."}
+{"id": "s0100", "domain": "analytics", "label": "FOCUS", "split": "test", "text": "Should we keep the experiment running for another 7 days to reach 95% confidence?"}
+{"id": "s0101", "domain": "analytics", "label": "FOCUS", "split": "test", "text": "Do you want to track activation as first project created or first export downloaded?"}
+{"id": "s0102", "domain": "analytics", "label": "FOCUS", "split": "test", "text": "Risk: relying on last-touch attribution hides the impact of organic referral traffic."}
+{"id": "s0103", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "Error boundaries wrap the dashboard panels so charts isolate render faults."}
+{"id": "s0104", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "Log levels default to info in production and debug in local development."}
+{"id": "s0105", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "Type definitions were moved from types.ts into a dedicated interfaces directory."}
+{"id": "s0106", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "Snapshot fixtures were updated to reflect the new timestamp formatting."}
+{"id": "s0107", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "The helper function is pure and has no external side effects."}
+{"id": "s0108", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "The GraphQL resolver batches organization lookups through DataLoader."}
+{"id": "s0109", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "The middleware logs request duration, route template, and HTTP status code."}
+{"id": "s0110", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "Both light and dark themes share the same semantic border token."}
+{"id": "s0111", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "The Dockerfile switches from Debian bookworm to Alpine to shrink the image."}
+{"id": "s0112", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "The pull request extracts the retry logic into a shared helper module."}
+{"id": "s0113", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "All 42 unit tests in the billing package pass locally on Node 20."}
+{"id": "s0114", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "The PR touches 7 files with 184 additions and 62 deletions."}
+{"id": "s0115", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "Existing endpoints remain untouched and continue serving the v2 schema."}
+{"id": "s0116", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "This commit renames fetchUser to loadUserProfile across 11 components."}
+{"id": "s0117", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "The new pagination cursor encodes the created_at timestamp and row ID in base64."}
+{"id": "s0118", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "Coverage on the new parser file is 94% across branches and statements."}
+{"id": "s0119", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "The webhook listener verifies the HMAC header using timingSafeEqual."}
+{"id": "s0120", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "Route prefetching is enabled for the top-level navigation links."}
+{"id": "s0121", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "The worker processes up to 25 jobs concurrently per container instance."}
+{"id": "s0122", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "The migration adds a nullable metadata JSONB column to the projects table."}
+{"id": "s0123", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "Build times in GitHub Actions stayed around 2 minutes 10 seconds."}
+{"id": "s0124", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "CSS variables for spacing now inherit from the root design tokens file."}
+{"id": "s0125", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "The component now memoizes the filtered list using useMemo on the query string."}
+{"id": "s0126", "domain": "code_review", "label": "CONTEXT", "split": "train", "text": "Static assets are fingerprinted with a content hash during the Vite build."}
+{"id": "s0127", "domain": "code_review", "label": "CONTEXT", "split": "val", "text": "Database queries use the existing read replica pool configured in db.ts."}
+{"id": "s0128", "domain": "code_review", "label": "CONTEXT", "split": "val", "text": "Bundle size decreased by 14 KB gzipped after replacing moment with date-fns."}
+{"id": "s0129", "domain": "code_review", "label": "CONTEXT", "split": "val", "text": "The sidebar navigation reads its items from the static routes manifest."}
+{"id": "s0130", "domain": "code_review", "label": "CONTEXT", "split": "val", "text": "The test suite mocks S3 uploads with an in-memory buffer store."}
+{"id": "s0131", "domain": "code_review", "label": "CONTEXT", "split": "val", "text": "The handler serializes dates in ISO-8601 UTC format before returning JSON."}
+{"id": "s0132", "domain": "code_review", "label": "CONTEXT", "split": "test", "text": "Redis keys use a 15-minute TTL and a workspace-scoped prefix."}
+{"id": "s0133", "domain": "code_review", "label": "CONTEXT", "split": "test", "text": "The state reducer handles reset, append, and reorder actions cleanly."}
+{"id": "s0134", "domain": "code_review", "label": "CONTEXT", "split": "test", "text": "No new third-party dependencies were introduced in this change."}
+{"id": "s0135", "domain": "code_review", "label": "CONTEXT", "split": "test", "text": "The form validates email syntax on blur using the standard regex helper."}
+{"id": "s0136", "domain": "code_review", "label": "CONTEXT", "split": "test", "text": "I added inline comments explaining how the exponential backoff jitter works."}
+{"id": "s0137", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Don't hesitate to ask if you want me to dive deeper into any of these points."}
+{"id": "s0138", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Please let me know if there's anything else I can help with on this PR."}
+{"id": "s0139", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Absolutely! Let me know if you'd like me to draft the follow-up commit."}
+{"id": "s0140", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Totally fair point, thanks for pointing that out!"}
+{"id": "s0141", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Happy to help! Just let me know if you need anything else."}
+{"id": "s0142", "domain": "code_review", "label": "FILLER", "split": "train", "text": "If you need any more examples or alternatives, just say the word."}
+{"id": "s0143", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Good question! Let's break down how that pattern works."}
+{"id": "s0144", "domain": "code_review", "label": "FILLER", "split": "train", "text": "In summary, everything is shaping up nicely!"}
+{"id": "s0145", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Of course! I'm happy to adjust the suggestions if your team has a different style."}
+{"id": "s0146", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Certainly! Here is a quick overview of what I noticed in the code."}
+{"id": "s0147", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Hope this helps! Let me know if you want me to review any other files."}
+{"id": "s0148", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Happy to refine any of these snippets to match your codebase conventions."}
+{"id": "s0149", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Thanks for sharing the pull request — it looks super clean overall!"}
+{"id": "s0150", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Let me know if you have any questions about the feedback above."}
+{"id": "s0151", "domain": "code_review", "label": "FILLER", "split": "train", "text": "I just wanted to share a few quick thoughts on the implementation."}
+{"id": "s0152", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Feel free to ignore any of the nitpicks if you're trying to ship quickly."}
+{"id": "s0153", "domain": "code_review", "label": "FILLER", "split": "train", "text": "I'd be glad to take another pass once you push the next commit."}
+{"id": "s0154", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Overall, this is a solid step forward and feels very thoughtful."}
+{"id": "s0155", "domain": "code_review", "label": "FILLER", "split": "train", "text": "You're absolutely right, that makes total sense."}
+{"id": "s0156", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Awesome work on this PR — really nice structure!"}
+{"id": "s0157", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Sure thing, I'd love to take a look at the updated branch whenever it's ready."}
+{"id": "s0158", "domain": "code_review", "label": "FILLER", "split": "train", "text": "Sure, I can definitely help you clean that up!"}
+{"id": "s0159", "domain": "code_review", "label": "FILLER", "split": "train", "text": "I hope this review is helpful as you wrap up the feature!"}
+{"id": "s0160", "domain": "code_review", "label": "FILLER", "split": "train", "text": "That makes complete sense, happy to go with whichever pattern you prefer."}
+{"id": "s0161", "domain": "code_review", "label": "FILLER", "split": "val", "text": "That's a great catch — I'm glad you brought it up!"}
+{"id": "s0162", "domain": "code_review", "label": "FILLER", "split": "val", "text": "Thank you for flagging that — really appreciate the context."}
+{"id": "s0163", "domain": "code_review", "label": "FILLER", "split": "val", "text": "Glad to help — ping me anytime if you want a second pair of eyes."}
+{"id": "s0164", "domain": "code_review", "label": "FILLER", "split": "val", "text": "What a great question — I'm glad we're looking at this closely."}
+{"id": "s0165", "domain": "code_review", "label": "FILLER", "split": "val", "text": "Feel free to reach out if you'd like me to pair on the refactor."}
+{"id": "s0166", "domain": "code_review", "label": "FILLER", "split": "test", "text": "Just let me know if you'd like me to check the rest of the repo too."}
+{"id": "s0167", "domain": "code_review", "label": "FILLER", "split": "test", "text": "Hope that clarifies things — happy coding!"}
+{"id": "s0168", "domain": "code_review", "label": "FILLER", "split": "test", "text": "Great question! I'd be happy to walk through the diff with you."}
+{"id": "s0169", "domain": "code_review", "label": "FILLER", "split": "test", "text": "Thanks for putting this together so quickly!"}
+{"id": "s0170", "domain": "code_review", "label": "FILLER", "split": "test", "text": "Reach out if anything else pops up during the review."}
+{"id": "s0171", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Action required: please remove the hardcoded API key in auth_client.ts before merging."}
+{"id": "s0172", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "There is a memory leak in the event listener because unsubscribe is never called."}
+{"id": "s0173", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Regression spotted: dark mode borders disappeared on the settings modal."}
+{"id": "s0174", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "The integration suite is failing intermittently on the checkout fixture."}
+{"id": "s0175", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Please verify that the Stripe webhook signature check runs before JSON parsing."}
+{"id": "s0176", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Please review the permission check on line 142 before Friday's release cut."}
+{"id": "s0177", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Blocked: waiting on your sign-off on the new rate-limit thresholds."}
+{"id": "s0178", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Should we keep backward compatibility for v1 payloads, or deprecate them now?"}
+{"id": "s0179", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "This refactor introduces a breaking change for any caller passing a null user ID."}
+{"id": "s0180", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Would you prefer I split the schema migration into a separate pull request?"}
+{"id": "s0181", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Do you want me to delete the deprecated v1 controller or leave it behind a flag?"}
+{"id": "s0182", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Please double-check the edge case where the cart array is empty."}
+{"id": "s0183", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Critical bug: the SQL query interpolates user input directly instead of using a parameter."}
+{"id": "s0184", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Linting failed with 4 unused variable errors across the new hooks folder."}
+{"id": "s0185", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Needs your approval before I force-push the rebased branch to origin."}
+{"id": "s0186", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Security issue: the signed URL never expires if the ttl argument is omitted."}
+{"id": "s0187", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Two unit tests failed in CI because the mock clock drifted by one timezone offset."}
+{"id": "s0188", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Should I revert the CSS grid change so the mobile sidebar stops overlapping?"}
+{"id": "s0189", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Make sure to add an index on organization_id before running this on production."}
+{"id": "s0190", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Caution: the batch job holds a table lock for roughly 45 seconds under load."}
+{"id": "s0191", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Do not merge this PR until the race condition in the webhook worker is resolved."}
+{"id": "s0192", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "This PR has merge conflicts with main in package-lock.json and schema.prisma."}
+{"id": "s0193", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "Risk: if the upstream API times out, this handler returns 200 instead of 502."}
+{"id": "s0194", "domain": "code_review", "label": "FOCUS", "split": "train", "text": "We need a decision on whether to store raw webhooks or only parsed events."}
+{"id": "s0195", "domain": "code_review", "label": "FOCUS", "split": "val", "text": "Watch out: calling setState inside that render path triggers an infinite loop."}
+{"id": "s0196", "domain": "code_review", "label": "FOCUS", "split": "val", "text": "The build failed on TypeScript strict null checks inside BillingSummary.tsx."}
+{"id": "s0197", "domain": "code_review", "label": "FOCUS", "split": "val", "text": "Can you take a quick look at the diff in permissions.py by EOD?"}
+{"id": "s0198", "domain": "code_review", "label": "FOCUS", "split": "val", "text": "Important: remember to update the OpenAPI spec to match the renamed field."}
+{"id": "s0199", "domain": "code_review", "label": "FOCUS", "split": "val", "text": "TODO: replace the temporary polling interval with a WebSocket subscription."}
+{"id": "s0200", "domain": "code_review", "label": "FOCUS", "split": "test", "text": "Heads up: changing the cache key format will invalidate all active sessions on deploy."}
+{"id": "s0201", "domain": "code_review", "label": "FOCUS", "split": "test", "text": "Are you okay with bumping the minimum Node version to 20 in this PR?"}
+{"id": "s0202", "domain": "code_review", "label": "FOCUS", "split": "test", "text": "Can you confirm whether the retry loop should cap at 3 attempts or 5?"}
+{"id": "s0203", "domain": "code_review", "label": "FOCUS", "split": "test", "text": "Warning: this migration drops the legacy_tokens column without a backfill step."}
+{"id": "s0204", "domain": "code_review", "label": "FOCUS", "split": "test", "text": "Don't deploy this branch until the feature flag default is flipped to false."}
+{"id": "s0205", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "Connection pooling is managed by PgBouncer in transaction pooling mode."}
+{"id": "s0206", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "Garbage collection pauses averaged 18ms across the 4-hour trace."}
+{"id": "s0207", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "Staging uses a separate Stripe test account with its own signing secret."}
+{"id": "s0208", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "The circuit breaker opens after 10 consecutive upstream timeouts in 30 seconds."}
+{"id": "s0209", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "Both us-east-1 and us-west-2 clusters are running image tag v3.14.1."}
+{"id": "s0210", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "Container restarts preserve the mounted /var/log volume across crashes."}
+{"id": "s0211", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "The query planner switched from an index scan to a sequential scan above 50k rows."}
+{"id": "s0212", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "The Go runtime version in production is 1.23.4 on Linux amd64."}
+{"id": "s0213", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "Load balancer sticky sessions are disabled for stateless API routes."}
+{"id": "s0214", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "Heap snapshots from worker-01 show 62% of memory held by cached protobuf buffers."}
+{"id": "s0215", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "The worker retries transient network faults with jittered backoff up to 4 times."}
+{"id": "s0216", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "Traffic volume during the incident window peaked at 2,400 requests per second."}
+{"id": "s0217", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "The profiler captured 12,000 samples during the synthetic load test."}
+{"id": "s0218", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "The health check endpoint pings Postgres and Redis every 15 seconds."}
+{"id": "s0219", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "The browser console shows the preflight OPTIONS request returned status 204."}
+{"id": "s0220", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "DNS TTL for the API subdomain is configured to 60 seconds."}
+{"id": "s0221", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "The error rate metric is computed over a rolling 5-minute window in Datadog."}
+{"id": "s0222", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "The cron schedule runs at 02:00 UTC on weekdays using UTC timestamps."}
+{"id": "s0223", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "Latency returned to its normal baseline of 95ms after the traffic spike subsided."}
+{"id": "s0224", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "TLS termination happens at the edge load balancer before reaching the app."}
+{"id": "s0225", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "Metric retention is set to 30 days for high-resolution histograms."}
+{"id": "s0226", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "The request payload was 1.8 MB before gzip compression."}
+{"id": "s0227", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "The fallback cache serves stale responses for up to 5 minutes during outages."}
+{"id": "s0228", "domain": "debugging", "label": "CONTEXT", "split": "train", "text": "The replay script processes archived events from the S3 backup bucket."}
+{"id": "s0229", "domain": "debugging", "label": "CONTEXT", "split": "val", "text": "The trace ID propagates from the frontend fetch call through all microservices."}
+{"id": "s0230", "domain": "debugging", "label": "CONTEXT", "split": "val", "text": "CPU utilization stayed below 35% on the web tier throughout the afternoon."}
+{"id": "s0231", "domain": "debugging", "label": "CONTEXT", "split": "val", "text": "The stack trace points to line 88 inside parseWebhookPayload in server.js."}
+{"id": "s0232", "domain": "debugging", "label": "CONTEXT", "split": "val", "text": "Nginx access logs record upstream response time in the last column."}
+{"id": "s0233", "domain": "debugging", "label": "CONTEXT", "split": "val", "text": "Logs show the request entered the gateway at 09:14:02 and exited 310ms later."}
+{"id": "s0234", "domain": "debugging", "label": "CONTEXT", "split": "test", "text": "Database autovacuum completed on the events table at 03:40 UTC."}
+{"id": "s0235", "domain": "debugging", "label": "CONTEXT", "split": "test", "text": "The synthetic monitor checks the homepage from 6 global regions every minute."}
+{"id": "s0236", "domain": "debugging", "label": "CONTEXT", "split": "test", "text": "The Sentry release tag matches commit 8f2c91a deployed yesterday afternoon."}
+{"id": "s0237", "domain": "debugging", "label": "CONTEXT", "split": "test", "text": "The incident timeline has been exported to the postmortem doc."}
+{"id": "s0238", "domain": "debugging", "label": "CONTEXT", "split": "test", "text": "All three availability zones reported normal packet loss under 0.01%."}
+{"id": "s0239", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Hope that gives you a solid starting point!"}
+{"id": "s0240", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Certainly, let's walk through the most likely culprits step by step."}
+{"id": "s0241", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Of course! Happy to keep troubleshooting until this is completely resolved."}
+{"id": "s0242", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Good question! Let's dig into those logs together."}
+{"id": "s0243", "domain": "debugging", "label": "FILLER", "split": "train", "text": "If you have any other error snippets, feel free to drop them in."}
+{"id": "s0244", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Absolutely — I'm here if you want to brainstorm more debugging steps."}
+{"id": "s0245", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Glad to help! Fingers crossed that clears it up."}
+{"id": "s0246", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Feel free to ping me once you've had a chance to test that hypothesis."}
+{"id": "s0247", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Just wanted to check in and see if the fix worked on your end."}
+{"id": "s0248", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Hope that helps narrow it down! Let me know what you see in the next trace."}
+{"id": "s0249", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Don't hesitate to share more log lines if the issue keeps popping up."}
+{"id": "s0250", "domain": "debugging", "label": "FILLER", "split": "train", "text": "That makes total sense — glad we checked that first!"}
+{"id": "s0251", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Thanks for bearing with me while we untangle this!"}
+{"id": "s0252", "domain": "debugging", "label": "FILLER", "split": "train", "text": "I'd love to help you test the fix once it's on staging."}
+{"id": "s0253", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Just let me know if anything else looks weird in the dashboard."}
+{"id": "s0254", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Here's a quick summary of what we've ruled out so far."}
+{"id": "s0255", "domain": "debugging", "label": "FILLER", "split": "train", "text": "I hope this points you in the right direction!"}
+{"id": "s0256", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Thank you for sharing the metrics screenshot!"}
+{"id": "s0257", "domain": "debugging", "label": "FILLER", "split": "train", "text": "No problem at all! Let's get this sorted out."}
+{"id": "s0258", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Awesome, glad we're making progress on this."}
+{"id": "s0259", "domain": "debugging", "label": "FILLER", "split": "train", "text": "That's a really smart observation — thanks for catching that."}
+{"id": "s0260", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Let me know how that goes!"}
+{"id": "s0261", "domain": "debugging", "label": "FILLER", "split": "train", "text": "I'd be happy to help you track down what's going on here."}
+{"id": "s0262", "domain": "debugging", "label": "FILLER", "split": "train", "text": "Reach out anytime if the alert fires again tonight."}
+{"id": "s0263", "domain": "debugging", "label": "FILLER", "split": "val", "text": "Thanks for the extra details, super helpful context!"}
+{"id": "s0264", "domain": "debugging", "label": "FILLER", "split": "val", "text": "All in all, we should be able to get to the bottom of this quickly."}
+{"id": "s0265", "domain": "debugging", "label": "FILLER", "split": "val", "text": "Sure, happy to look at the Sentry link next if you have it."}
+{"id": "s0266", "domain": "debugging", "label": "FILLER", "split": "val", "text": "Sure thing! I can definitely help analyze the heap dump next."}
+{"id": "s0267", "domain": "debugging", "label": "FILLER", "split": "val", "text": "Happy to dive deeper into the Postgres metrics whenever you're ready."}
+{"id": "s0268", "domain": "debugging", "label": "FILLER", "split": "test", "text": "Please let me know if you want me to write up the postmortem notes too."}
+{"id": "s0269", "domain": "debugging", "label": "FILLER", "split": "test", "text": "Thanks for pasting the full stack trace — that makes it much easier to follow."}
+{"id": "s0270", "domain": "debugging", "label": "FILLER", "split": "test", "text": "Let me know if you'd like me to look at the Nginx config as well."}
+{"id": "s0271", "domain": "debugging", "label": "FILLER", "split": "test", "text": "You're absolutely right to double-check that before making changes."}
+{"id": "s0272", "domain": "debugging", "label": "FILLER", "split": "test", "text": "It's worth noting that debugging distributed systems can be tricky."}
+{"id": "s0273", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Hotfix needed ASAP: password reset links are pointing to localhost:3000."}
+{"id": "s0274", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Urgent: customers in EU-West are seeing 403 denied responses on file downloads."}
+{"id": "s0275", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Sentry reported 1,400 uncaught TypeError exceptions in the last 10 minutes."}
+{"id": "s0276", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Please verify the DNS TXT record before the verification window expires at 5 PM."}
+{"id": "s0277", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Timeout error: Postgres connection pool is exhausted at 100/100 active connections."}
+{"id": "s0278", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Can you check if Cloudflare WAF is blocking the new mobile client user-agent?"}
+{"id": "s0279", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "The Redis failover failed because sentinel quorum was set to 3 on a 2-node cluster."}
+{"id": "s0280", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "The database replica lag spiked to 42 seconds, causing stale reads on dashboards."}
+{"id": "s0281", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Warning: the retry storm is amplifying traffic 6x against the downstream vendor."}
+{"id": "s0282", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Should we disable the recommendation widget temporarily to relieve DB CPU?"}
+{"id": "s0283", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Should I restart the stuck consumer pods now, or capture a heap dump first?"}
+{"id": "s0284", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Critical: S3 bucket policy accidentally denies read access to the CDN origin."}
+{"id": "s0285", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Corrupted cache entries are causing NaN prices to appear on the checkout screen."}
+{"id": "s0286", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "High risk of data loss if the unindexed delete job is killed mid-transaction."}
+{"id": "s0287", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Missing environment variable STRIPE_SIGNING_SECRET caused every webhook to reject."}
+{"id": "s0288", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "The login flow is broken on Safari 18 because third-party cookies are blocked."}
+{"id": "s0289", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Blocked on AWS support: we hit the hard account limit for concurrent Lambdas."}
+{"id": "s0290", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "The GraphQL gateway is rejecting mutations with a 413 payload too large error."}
+{"id": "s0291", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Deadlock detected between the invoice updater and the nightly cleanup cron."}
+{"id": "s0292", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Need your approval to scale the primary RDS instance up to db.r6g.2xlarge."}
+{"id": "s0293", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "The container crashed with an OOMKilled exit code 137 during the nightly export."}
+{"id": "s0294", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Please confirm whether we should enable maintenance mode while we repair the index."}
+{"id": "s0295", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Action required: rotate the leaked staging token immediately in AWS Secrets Manager."}
+{"id": "s0296", "domain": "debugging", "label": "FOCUS", "split": "train", "text": "Memory usage is climbing steadily by 40 MB per minute and will crash within an hour."}
+{"id": "s0297", "domain": "debugging", "label": "FOCUS", "split": "val", "text": "Do you want me to roll back release v3.14.2 to restore checkout immediately?"}
+{"id": "s0298", "domain": "debugging", "label": "FOCUS", "split": "val", "text": "Crash loop detected on the image-resizer service after the sharp library upgrade."}
+{"id": "s0299", "domain": "debugging", "label": "FOCUS", "split": "val", "text": "Please inspect the dead-letter queue before purging failed email notifications."}
+{"id": "s0300", "domain": "debugging", "label": "FOCUS", "split": "val", "text": "Three background queues are backed up with over 18,000 failed jobs."}
+{"id": "s0301", "domain": "debugging", "label": "FOCUS", "split": "val", "text": "The OAuth callback is failing with invalid_grant due to clock skew on node-2."}
+{"id": "s0302", "domain": "debugging", "label": "FOCUS", "split": "test", "text": "The PDF renderer timed out on documents exceeding 120 pages."}
+{"id": "s0303", "domain": "debugging", "label": "FOCUS", "split": "test", "text": "Did anyone push a schema change to staging without running the migration?"}
+{"id": "s0304", "domain": "debugging", "label": "FOCUS", "split": "test", "text": "Root cause found: the TLS certificate for api.example.com expired 20 minutes ago."}
+{"id": "s0305", "domain": "debugging", "label": "FOCUS", "split": "test", "text": "Outage alert: the payment webhook endpoint has been returning 500 errors since 14:12 UTC."}
+{"id": "s0306", "domain": "debugging", "label": "FOCUS", "split": "test", "text": "Warning: disk usage on worker-03 just crossed 96% and logs are failing to flush."}
+{"id": "s0307", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "CSS Grid handles two-dimensional layouts while Flexbox is designed for one-dimensional flows."}
+{"id": "s0308", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "OAuth 2.0 PKCE protects public clients against authorization code interception."}
+{"id": "s0309", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "A bloom filter tests set membership in constant time with zero false negatives."}
+{"id": "s0310", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "TLS 1.3 completes the handshake in a single round trip for faster connections."}
+{"id": "s0311", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "Idempotency guarantees that repeating the same API request produces the same state."}
+{"id": "s0312", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "HarfBuzz is the open-source text shaping engine used by Chrome, Firefox, and Android."}
+{"id": "s0313", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "A write-ahead log records changes sequentially before modifying data pages."}
+{"id": "s0314", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "An L1 penalty drives irrelevant feature weights to exact zero, producing sparse models."}
+{"id": "s0315", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "Cron expressions specify schedules using minute, hour, day, month, and weekday fields."}
+{"id": "s0316", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "HTTP/3 runs over QUIC on top of UDP to eliminate head-of-line blocking."}
+{"id": "s0317", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "WebAssembly compiles C, Rust, or Go into a compact binary format that runs in the browser."}
+{"id": "s0318", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "OpenType GSUB lookups transform glyph sequences during text shaping."}
+{"id": "s0319", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "A dead-letter queue captures messages that repeatedly fail consumer processing."}
+{"id": "s0320", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "Postgres MVCC allows readers to query consistent snapshots without blocking writers."}
+{"id": "s0321", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "Consistent hashing minimizes key movement when cache nodes are added or removed."}
+{"id": "s0322", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "Sharding partitions a large database horizontally across multiple independent servers."}
+{"id": "s0323", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "A reverse proxy sits in front of application servers to handle TLS, caching, and routing."}
+{"id": "s0324", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "CSS font-palette lets web pages switch between embedded CPAL color tables without JavaScript."}
+{"id": "s0325", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "Brotli achieves higher compression ratios than gzip for text and web assets."}
+{"id": "s0326", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "GraphQL lets clients request the exact fields they need in a single round trip."}
+{"id": "s0327", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "JWTs consist of a base64-encoded header, payload, and cryptographic signature."}
+{"id": "s0328", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "Redis stores data in memory and optionally persists snapshots to disk."}
+{"id": "s0329", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "WOFF2 uses Brotli compression to shrink font files by roughly 30% over WOFF."}
+{"id": "s0330", "domain": "general_qa", "label": "CONTEXT", "split": "train", "text": "Exponential backoff doubles the wait interval after each consecutive retry."}
+{"id": "s0331", "domain": "general_qa", "label": "CONTEXT", "split": "val", "text": "A B-tree index keeps keys sorted so range queries run in logarithmic time."}
+{"id": "s0332", "domain": "general_qa", "label": "CONTEXT", "split": "val", "text": "Content-addressable storage identifies each file by the cryptographic hash of its contents."}
+{"id": "s0333", "domain": "general_qa", "label": "CONTEXT", "split": "val", "text": "The browser rendering pipeline runs style calculation, layout, paint, and compositing."}
+{"id": "s0334", "domain": "general_qa", "label": "CONTEXT", "split": "val", "text": "Semantic versioning uses MAJOR.MINOR.PATCH to communicate breaking changes."}
+{"id": "s0335", "domain": "general_qa", "label": "CONTEXT", "split": "val", "text": "A finite-state transducer maps input symbol sequences to output sequences in linear time."}
+{"id": "s0336", "domain": "general_qa", "label": "CONTEXT", "split": "test", "text": "DNS over HTTPS encrypts domain lookups inside standard port 443 traffic."}
+{"id": "s0337", "domain": "general_qa", "label": "CONTEXT", "split": "test", "text": "Tailscale builds a peer-to-peer WireGuard mesh network between your devices."}
+{"id": "s0338", "domain": "general_qa", "label": "CONTEXT", "split": "test", "text": "GDEF tables classify glyphs into base, ligature, mark, and component categories."}
+{"id": "s0339", "domain": "general_qa", "label": "CONTEXT", "split": "test", "text": "Server-Sent Events stream unidirectional updates over a standard HTTP connection."}
+{"id": "s0340", "domain": "general_qa", "label": "CONTEXT", "split": "test", "text": "Columnar databases store each column contiguously on disk for fast analytical scans."}
+{"id": "s0341", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "I hope this makes the architecture click!"}
+{"id": "s0342", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "With that in mind, let's look at how it works in practice."}
+{"id": "s0343", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Hope that gives you a clear mental model!"}
+{"id": "s0344", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Reach out anytime if you want to brainstorm more ideas."}
+{"id": "s0345", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "As an AI, I'm always happy to help you weigh the pros and cons."}
+{"id": "s0346", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "What a great question — glad you brought it up."}
+{"id": "s0347", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Awesome, let me know which path sounds most exciting!"}
+{"id": "s0348", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Don't hesitate to reach out if anything still feels fuzzy."}
+{"id": "s0349", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Happy to refine the approach once you've had a chance to mull it over."}
+{"id": "s0350", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Thanks for the great discussion!"}
+{"id": "s0351", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Glad to help — that's such an interesting problem!"}
+{"id": "s0352", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "In summary, it mostly comes down to what you're optimizing for."}
+{"id": "s0353", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Hope this helps clarify the trade-offs!"}
+{"id": "s0354", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Feel free to ask if you want a concrete code example."}
+{"id": "s0355", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Please let me know if you'd like to test this out together."}
+{"id": "s0356", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Of course! It's actually a really neat mechanism under the hood."}
+{"id": "s0357", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Happy to help! Just let me know where you'd like to go next."}
+{"id": "s0358", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Good question! Let's unpack what happens behind the scenes."}
+{"id": "s0359", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Let me know if you'd like me to dive deeper into any of those concepts."}
+{"id": "s0360", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Thanks for asking — this is one of my favorite topics."}
+{"id": "s0361", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Overall, both approaches are very mature and well supported."}
+{"id": "s0362", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Sure, I can definitely sketch out a quick diagram for you."}
+{"id": "s0363", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "Great question! I'd be happy to explain how that works."}
+{"id": "s0364", "domain": "general_qa", "label": "FILLER", "split": "train", "text": "That's a fantastic question — a lot of engineers run into this exact choice."}
+{"id": "s0365", "domain": "general_qa", "label": "FILLER", "split": "val", "text": "Sure thing! I'd love to walk through how the pieces fit together."}
+{"id": "s0366", "domain": "general_qa", "label": "FILLER", "split": "val", "text": "Absolutely! Happy to explore both options with you."}
+{"id": "s0367", "domain": "general_qa", "label": "FILLER", "split": "val", "text": "You're absolutely right to think about that upfront."}
+{"id": "s0368", "domain": "general_qa", "label": "FILLER", "split": "val", "text": "I hope this helps — let me know if you need anything else!"}
+{"id": "s0369", "domain": "general_qa", "label": "FILLER", "split": "val", "text": "No problem at all — always happy to break these down."}
+{"id": "s0370", "domain": "general_qa", "label": "FILLER", "split": "test", "text": "Certainly! Here's a quick overview to get us started."}
+{"id": "s0371", "domain": "general_qa", "label": "FILLER", "split": "test", "text": "Just let me know if you have any follow-up questions."}
+{"id": "s0372", "domain": "general_qa", "label": "FILLER", "split": "test", "text": "That makes complete sense, happy to tailor the explanation to your stack."}
+{"id": "s0373", "domain": "general_qa", "label": "FILLER", "split": "test", "text": "If you need any more resources or links, just say the word."}
+{"id": "s0374", "domain": "general_qa", "label": "FILLER", "split": "test", "text": "I just wanted to give you the high-level picture first."}
+{"id": "s0375", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Watch out: long-running synchronous tasks will block the Node.js event loop."}
+{"id": "s0376", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Action required: enable two-factor authentication before inviting external collaborators."}
+{"id": "s0377", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Important caveat: vector search alone misses exact keyword matches unless paired with BM25."}
+{"id": "s0378", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Risk: skipping idempotency keys on payment endpoints can cause double charges on retries."}
+{"id": "s0379", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Critical distinction: authentication verifies who you are, while authorization checks what you can do."}
+{"id": "s0380", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Important: never commit .env files or private keys to a public GitHub repository."}
+{"id": "s0381", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Caveat: OpenType GSUB cannot execute floating-point math, so weights must be quantized."}
+{"id": "s0382", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Are you targeting iOS and Android equally, or starting with web first?"}
+{"id": "s0383", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Caution: adding too many indexes slows down write throughput on high-volume tables."}
+{"id": "s0384", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Limitation: browser extensions cannot directly read arbitrary local files without user permission."}
+{"id": "s0385", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Security warning: disabling TLS verification in production allows man-in-the-middle attacks."}
+{"id": "s0386", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Should we optimize for lowest latency or lowest monthly infrastructure cost?"}
+{"id": "s0387", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Warning: storing JWTs in localStorage exposes them to XSS attacks."}
+{"id": "s0388", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Decision needed: pick between WebSockets for bidirectional updates or SSE for simpler streaming."}
+{"id": "s0389", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Heads up: Safari handles COLR v1 differently from Chrome, so COLR v0 is safer for broad support."}
+{"id": "s0390", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Which trade-off matters more to you: bundle size or build speed?"}
+{"id": "s0391", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Don't use MD5 or SHA-1 for password hashing — use Argon2id or bcrypt instead."}
+{"id": "s0392", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Warning: deleting the root encryption key makes all backed-up snapshots permanently unreadable."}
+{"id": "s0393", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Do you already have an existing database, or are we starting from scratch?"}
+{"id": "s0394", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Should I write a working demo script so you can test the approach locally?"}
+{"id": "s0395", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Watch out: floating-point arithmetic can introduce rounding errors in currency calculations."}
+{"id": "s0396", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Be careful: mutating objects in place inside React state prevents components from re-rendering."}
+{"id": "s0397", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Note: enabling strict CORS without credentials will break cookie-based sessions."}
+{"id": "s0398", "domain": "general_qa", "label": "FOCUS", "split": "train", "text": "Would you prefer using TypeScript or Python for the CLI tool?"}
+{"id": "s0399", "domain": "general_qa", "label": "FOCUS", "split": "val", "text": "Can you share the rough budget or latency target you're aiming for?"}
+{"id": "s0400", "domain": "general_qa", "label": "FOCUS", "split": "val", "text": "Do you want a quick prototype today or a production-hardened architecture?"}
+{"id": "s0401", "domain": "general_qa", "label": "FOCUS", "split": "val", "text": "Please verify your license compatibility before bundling GPL code into a closed-source app."}
+{"id": "s0402", "domain": "general_qa", "label": "FOCUS", "split": "val", "text": "Make sure your webhook endpoint responds within 5 seconds so the provider doesn't time out."}
+{"id": "s0403", "domain": "general_qa", "label": "FOCUS", "split": "val", "text": "Need to know your expected request volume before recommending a queue architecture."}
+{"id": "s0404", "domain": "general_qa", "label": "FOCUS", "split": "test", "text": "Would you like me to compare the pricing tiers across all three providers?"}
+{"id": "s0405", "domain": "general_qa", "label": "FOCUS", "split": "test", "text": "Caution: SQLite works great for single-node apps, but will fail under high concurrent writes."}
+{"id": "s0406", "domain": "general_qa", "label": "FOCUS", "split": "test", "text": "Blocked: the free tier API doesn't support webhooks, so you'd need to upgrade or poll."}
+{"id": "s0407", "domain": "general_qa", "label": "FOCUS", "split": "test", "text": "Please make sure to back up your database before testing a major Postgres version upgrade."}
+{"id": "s0408", "domain": "general_qa", "label": "FOCUS", "split": "test", "text": "Can you clarify whether this needs to run offline on mobile or only in the browser?"}
+{"id": "s0409", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "The CDN origin shield is located in Ashburn to reduce origin cache misses."}
+{"id": "s0410", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "The deployment script verifies the /healthz endpoint before marking success."}
+{"id": "s0411", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "Static edge assets are served directly from Cloudflare R2."}
+{"id": "s0412", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "Infrastructure changes are tracked in the infra repository under /terraform."}
+{"id": "s0413", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "Worker pods request 1 vCPU and 2 GB of RAM with a 4 GB memory limit."}
+{"id": "s0414", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "Blue-green switching shifts 100% of traffic via weighted Route53 records."}
+{"id": "s0415", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "The Kubernetes cluster runs version 1.30 on managed EKS nodes."}
+{"id": "s0416", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "Environment variables are synced from Doppler into Render and Vercel."}
+{"id": "s0417", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "Artifact retention in GitHub Actions is configured to 7 days."}
+{"id": "s0418", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "Zero-downtime rolling updates keep at least 75% of pods healthy at all times."}
+{"id": "s0419", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "Prometheus scrapes /metrics from each pod every 30 seconds."}
+{"id": "s0420", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "Auto-scaling triggers when average CPU stays above 70% for 3 consecutive minutes."}
+{"id": "s0421", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "Daily Postgres snapshots are retained for 14 days in us-west-2."}
+{"id": "s0422", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "Cloudflare caches immutable static assets under /_next/static for 1 year."}
+{"id": "s0423", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "The VPC spans three private subnets with a single egress NAT gateway."}
+{"id": "s0424", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "The build cache reduced average deploy duration from 6 minutes to 2 minutes."}
+{"id": "s0425", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "All production services emit structured logs with service name and version."}
+{"id": "s0426", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "Container images are tagged with both the short git SHA and semver release."}
+{"id": "s0427", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "The read replica serves analytics dashboards so reporting queries stay isolated."}
+{"id": "s0428", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "The reverse proxy enforces HTTP/2 and redirects all HTTP requests to HTTPS."}
+{"id": "s0429", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "Log shipping uses Fluent Bit to forward stdout JSON lines to Datadog."}
+{"id": "s0430", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "The rollback command restores the previous container digest in under 20 seconds."}
+{"id": "s0431", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "Rate limiting is enforced at the API gateway at 600 requests per minute per key."}
+{"id": "s0432", "domain": "ops", "label": "CONTEXT", "split": "train", "text": "DNS propagation for the new CNAME record completed across global resolvers."}
+{"id": "s0433", "domain": "ops", "label": "CONTEXT", "split": "val", "text": "The staging database is refreshed weekly from an anonymized production dump."}
+{"id": "s0434", "domain": "ops", "label": "CONTEXT", "split": "val", "text": "Vercel automatically builds preview deployments for every open pull request."}
+{"id": "s0435", "domain": "ops", "label": "CONTEXT", "split": "val", "text": "Monthly AWS infrastructure cost averaged $4,200 over the last quarter."}
+{"id": "s0436", "domain": "ops", "label": "CONTEXT", "split": "val", "text": "The CI pipeline builds the Docker image and pushes it to GHCR in 90 seconds."}
+{"id": "s0437", "domain": "ops", "label": "CONTEXT", "split": "val", "text": "Secrets are injected at container startup rather than baked into image layers."}
+{"id": "s0438", "domain": "ops", "label": "CONTEXT", "split": "test", "text": "TLS certificates renew automatically via Let's Encrypt 30 days before expiry."}
+{"id": "s0439", "domain": "ops", "label": "CONTEXT", "split": "test", "text": "Terraform state is stored in an encrypted S3 bucket with DynamoDB locking."}
+{"id": "s0440", "domain": "ops", "label": "CONTEXT", "split": "test", "text": "The bastion host only accepts SSH connections over Tailscale."}
+{"id": "s0441", "domain": "ops", "label": "CONTEXT", "split": "test", "text": "The production cluster runs 6 replicas behind an Application Load Balancer."}
+{"id": "s0442", "domain": "ops", "label": "CONTEXT", "split": "test", "text": "The failover region maintains a warm standby database with asynchronous replication."}
+{"id": "s0443", "domain": "ops", "label": "FILLER", "split": "train", "text": "Reach out if any alerts pop up after the cutover."}
+{"id": "s0444", "domain": "ops", "label": "FILLER", "split": "train", "text": "Feel free to tweak the thresholds to whatever feels comfortable for your team."}
+{"id": "s0445", "domain": "ops", "label": "FILLER", "split": "train", "text": "Don't hesitate to let me know if you need any help during the deploy window."}
+{"id": "s0446", "domain": "ops", "label": "FILLER", "split": "train", "text": "Great question — here's a quick breakdown of how the pipeline works."}
+{"id": "s0447", "domain": "ops", "label": "FILLER", "split": "train", "text": "No worries at all — happy to help sort out the env vars!"}
+{"id": "s0448", "domain": "ops", "label": "FILLER", "split": "train", "text": "Just wanted to give you a quick rundown of the options."}
+{"id": "s0449", "domain": "ops", "label": "FILLER", "split": "train", "text": "Let me know if you want to explore any other hosting options."}
+{"id": "s0450", "domain": "ops", "label": "FILLER", "split": "train", "text": "Sure thing! I'd be happy to help you plan the deployment."}
+{"id": "s0451", "domain": "ops", "label": "FILLER", "split": "train", "text": "I hope this overview makes the migration feel a bit less daunting!"}
+{"id": "s0452", "domain": "ops", "label": "FILLER", "split": "train", "text": "That makes total sense, happy to adjust the config to fit your workflow."}
+{"id": "s0453", "domain": "ops", "label": "FILLER", "split": "train", "text": "Happy to help with the rollout whenever you're ready!"}
+{"id": "s0454", "domain": "ops", "label": "FILLER", "split": "train", "text": "Good question! Let's look at how Vercel handles that."}
+{"id": "s0455", "domain": "ops", "label": "FILLER", "split": "train", "text": "Thank you for the context on your hosting setup!"}
+{"id": "s0456", "domain": "ops", "label": "FILLER", "split": "train", "text": "Happy to refine the script if anything changes."}
+{"id": "s0457", "domain": "ops", "label": "FILLER", "split": "train", "text": "In conclusion, the infrastructure is in a really solid place."}
+{"id": "s0458", "domain": "ops", "label": "FILLER", "split": "train", "text": "Overall, the rollout plan looks super straightforward."}
+{"id": "s0459", "domain": "ops", "label": "FILLER", "split": "train", "text": "I'd love to help automate that step whenever you have time."}
+{"id": "s0460", "domain": "ops", "label": "FILLER", "split": "train", "text": "That's a fantastic question — glad you asked."}
+{"id": "s0461", "domain": "ops", "label": "FILLER", "split": "train", "text": "Glad to help — good luck with the launch!"}
+{"id": "s0462", "domain": "ops", "label": "FILLER", "split": "train", "text": "Certainly! Feel free to reach out if you'd like me to draft the Terraform config."}
+{"id": "s0463", "domain": "ops", "label": "FILLER", "split": "train", "text": "Thanks for asking — that's a really important thing to think through."}
+{"id": "s0464", "domain": "ops", "label": "FILLER", "split": "train", "text": "Of course! Just let me know if you'd like me to double-check the DNS records."}
+{"id": "s0465", "domain": "ops", "label": "FILLER", "split": "train", "text": "You're absolutely right, keeping the rollback path simple is always best."}
+{"id": "s0466", "domain": "ops", "label": "FILLER", "split": "train", "text": "I hope that helps clarify the caching layers!"}
+{"id": "s0467", "domain": "ops", "label": "FILLER", "split": "val", "text": "Please let me know if you'd like me to walk through the monitoring dashboard."}
+{"id": "s0468", "domain": "ops", "label": "FILLER", "split": "val", "text": "Sure, I can definitely put together a quick checklist for you."}
+{"id": "s0469", "domain": "ops", "label": "FILLER", "split": "val", "text": "If you need anything else for the ops checklist, just ask."}
+{"id": "s0470", "domain": "ops", "label": "FILLER", "split": "val", "text": "Awesome, let me know how the staging deploy looks!"}
+{"id": "s0471", "domain": "ops", "label": "FILLER", "split": "val", "text": "Let me know if you have any questions about the cluster setup."}
+{"id": "s0472", "domain": "ops", "label": "FILLER", "split": "test", "text": "Thanks for sharing the architecture diagram!"}
+{"id": "s0473", "domain": "ops", "label": "FILLER", "split": "test", "text": "Happy to dive deeper into the networking layout if you'd like."}
+{"id": "s0474", "domain": "ops", "label": "FILLER", "split": "test", "text": "Absolutely! I'm happy to stay on standby while you push the release."}
+{"id": "s0475", "domain": "ops", "label": "FILLER", "split": "test", "text": "Hope this helps! Let me know if you want me to check any other infra settings."}
+{"id": "s0476", "domain": "ops", "label": "FILLER", "split": "test", "text": "With that in mind, everything should go smoothly."}
+{"id": "s0477", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Please review the updated firewall rules before I apply them to prod."}
+{"id": "s0478", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Do not deploy to production until the smoke tests pass on staging."}
+{"id": "s0479", "domain": "ops", "label": "FOCUS", "split": "train", "text": "The container registry push failed with an authentication error."}
+{"id": "s0480", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Would you like me to pause the cron workers while the migration runs?"}
+{"id": "s0481", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Critical: automated database backups have been failing silently for 3 days."}
+{"id": "s0482", "domain": "ops", "label": "FOCUS", "split": "train", "text": "The Render service failed its health check on port 8080 and rolled back automatically."}
+{"id": "s0483", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Do you want to keep the old staging environment running over the weekend?"}
+{"id": "s0484", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Shall I enable auto-scaling up to 12 replicas ahead of tomorrow's launch?"}
+{"id": "s0485", "domain": "ops", "label": "FOCUS", "split": "train", "text": "The Vercel deployment failed during the Next.js build step due to a missing env var."}
+{"id": "s0486", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Are you ready for me to trigger the production release pipeline now?"}
+{"id": "s0487", "domain": "ops", "label": "FOCUS", "split": "train", "text": "We must upgrade OpenSSL on the bastion host ASAP to patch the CVE."}
+{"id": "s0488", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Deadline: AWS is retiring Node 18 Lambda runtimes on Monday."}
+{"id": "s0489", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Risk: zero-downtime deploy won't work if the schema drops a column still read by v2.3."}
+{"id": "s0490", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Don't forget to purge the CDN cache after uploading the new static bundle."}
+{"id": "s0491", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Can you confirm the rollout window with the enterprise customer before we deploy?"}
+{"id": "s0492", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Please confirm if we can schedule 5 minutes of downtime at 03:00 UTC Sunday."}
+{"id": "s0493", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Make sure to snapshot the volume before resizing the persistent disk."}
+{"id": "s0494", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Heads up: the Kubernetes node upgrade will drain pods sequentially over 15 minutes."}
+{"id": "s0495", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Caution: increasing the worker concurrency without raising DB max_connections may cause timeouts."}
+{"id": "s0496", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Security alert: port 5432 is publicly reachable on the temporary sandbox VM."}
+{"id": "s0497", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Warning: running terraform apply will destroy and recreate the production NAT gateway."}
+{"id": "s0498", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Overdue: the quarterly secret rotation for the Stripe production key is 2 weeks late."}
+{"id": "s0499", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Important: verify that the S3 lifecycle rule doesn't delete active billing invoices."}
+{"id": "s0500", "domain": "ops", "label": "FOCUS", "split": "train", "text": "Needs your sign-off before we cut over the apex domain DNS to the new CDN."}
+{"id": "s0501", "domain": "ops", "label": "FOCUS", "split": "val", "text": "Please rotate the GitHub deploy key before it expires on Friday."}
+{"id": "s0502", "domain": "ops", "label": "FOCUS", "split": "val", "text": "Should I promote the canary build to 100% traffic, or hold at 10%?"}
+{"id": "s0503", "domain": "ops", "label": "FOCUS", "split": "val", "text": "Action required: approve the Terraform plan before the maintenance window closes."}
+{"id": "s0504", "domain": "ops", "label": "FOCUS", "split": "val", "text": "Blocked: I don't have IAM permissions to update the CloudFront distribution."}
+{"id": "s0505", "domain": "ops", "label": "FOCUS", "split": "val", "text": "The canary deployment showed a 3x jump in 5xx errors and needs a rollback."}
+{"id": "s0506", "domain": "ops", "label": "FOCUS", "split": "test", "text": "Waiting on you to merge the infra PR so the staging cluster can bootstrap."}
+{"id": "s0507", "domain": "ops", "label": "FOCUS", "split": "test", "text": "The SSL renewal job was rejected because port 80 is blocked by the security group."}
+{"id": "s0508", "domain": "ops", "label": "FOCUS", "split": "test", "text": "Warning: billing spend on GPU instances is projected to exceed the monthly cap by Thursday."}
+{"id": "s0509", "domain": "ops", "label": "FOCUS", "split": "test", "text": "Please double-check the production environment variables in Vercel before promoting."}
+{"id": "s0510", "domain": "ops", "label": "FOCUS", "split": "test", "text": "Decision needed: should we provision a dedicated Redis instance or share the staging cluster?"}
+{"id": "s0511", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "The kickoff deck has 12 slides and covers timeline, owners, and scope."}
+{"id": "s0512", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "You have three open 45-minute windows on Thursday afternoon."}
+{"id": "s0513", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "Last week's meeting notes are linked in the event description."}
+{"id": "s0514", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "The conference room on the 4th floor seats up to 14 people with a TV."}
+{"id": "s0515", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "No meetings are currently scheduled before 9:00 AM next week."}
+{"id": "s0516", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "The weekly product sync is scheduled for Mondays at 10:00 AM Pacific."}
+{"id": "s0517", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "All participants are located in US Pacific or US Eastern time zones."}
+{"id": "s0518", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "Three customer discovery calls are booked for next week so far."}
+{"id": "s0519", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "The restaurant is a 10-minute walk from the office on Market Street."}
+{"id": "s0520", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "Your morning standup ends at 9:30 AM."}
+{"id": "s0521", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "The Google Meet link is already attached to the calendar invite."}
+{"id": "s0522", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "Your flight lands at SFO at 6:15 PM local time."}
+{"id": "s0523", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "The calendar invite includes dial-in numbers for US and UK callers."}
+{"id": "s0524", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "Next Monday is a US federal holiday so most offices are closed."}
+{"id": "s0525", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "Travel time between the two meetings is roughly 25 minutes by car."}
+{"id": "s0526", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "The webinar runs for 60 minutes including a live product walkthrough."}
+{"id": "s0527", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "Your calendar is completely clear on Tuesday between 1:00 PM and 4:30 PM."}
+{"id": "s0528", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "Your out-of-office auto-responder is set for December 28 through January 2."}
+{"id": "s0529", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "Granola recorded the transcript from yesterday's architecture review."}
+{"id": "s0530", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "The calendar block is marked as free so teammates can still book over it."}
+{"id": "s0531", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "The workshop agenda allocates 20 minutes for Q&A at the end."}
+{"id": "s0532", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "The recurring design critique happens every other Wednesday."}
+{"id": "s0533", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "Maya's working hours are listed as 8:30 AM to 5:00 PM Eastern."}
+{"id": "s0534", "domain": "scheduling", "label": "CONTEXT", "split": "train", "text": "The team lunch is every Friday at 12:30 PM."}
+{"id": "s0535", "domain": "scheduling", "label": "CONTEXT", "split": "val", "text": "The dinner reservation is under Teddy Ni for a party of 4 at 7:30 PM."}
+{"id": "s0536", "domain": "scheduling", "label": "CONTEXT", "split": "val", "text": "The sprint retrospective is set for 45 minutes on Friday morning."}
+{"id": "s0537", "domain": "scheduling", "label": "CONTEXT", "split": "val", "text": "The interview loop consists of four 45-minute sessions with a 30-minute break."}
+{"id": "s0538", "domain": "scheduling", "label": "CONTEXT", "split": "val", "text": "You have two 1:1s on Wednesday and one on Thursday."}
+{"id": "s0539", "domain": "scheduling", "label": "CONTEXT", "split": "val", "text": "Six attendees have accepted the invitation and two are marked tentative."}
+{"id": "s0540", "domain": "scheduling", "label": "CONTEXT", "split": "test", "text": "Recording is turned off by default for internal 1:1 meetings."}
+{"id": "s0541", "domain": "scheduling", "label": "CONTEXT", "split": "test", "text": "The Zoom room allows participants to join 5 minutes before the host."}
+{"id": "s0542", "domain": "scheduling", "label": "CONTEXT", "split": "test", "text": "The board meeting is scheduled for the third Thursday of each quarter."}
+{"id": "s0543", "domain": "scheduling", "label": "CONTEXT", "split": "test", "text": "All external guests have received the building visitor badge instructions."}
+{"id": "s0544", "domain": "scheduling", "label": "CONTEXT", "split": "test", "text": "The offsite runs from Wednesday morning through Friday at 2:00 PM."}
+{"id": "s0545", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Hope that helps keep your week organized!"}
+{"id": "s0546", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Sure, I can definitely keep an eye on RSVPs for you."}
+{"id": "s0547", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Let me know if you need anything else before tomorrow's meetings."}
+{"id": "s0548", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Let me know if you want me to draft the invite description too."}
+{"id": "s0549", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Don't hesitate to reach out if your travel plans change."}
+{"id": "s0550", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Overall, next week looks much lighter than this one!"}
+{"id": "s0551", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Certainly! Here's a quick snapshot of how your week is looking."}
+{"id": "s0552", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "I'd love to help get the offsite schedule locked in."}
+{"id": "s0553", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "I hope that frees up some breathing room in your schedule!"}
+{"id": "s0554", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "If you have any other meetings to add, just drop them here."}
+{"id": "s0555", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Of course! I'd be happy to help coordinate your calendar for next week."}
+{"id": "s0556", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Thank you for checking in!"}
+{"id": "s0557", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Hope you have a productive week ahead!"}
+{"id": "s0558", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Sounds good! I'm happy to handle the back-and-forth for you."}
+{"id": "s0559", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Happy to help! Just ping me if any other invites come in."}
+{"id": "s0560", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "If you need any changes to the guest list, just say the word."}
+{"id": "s0561", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "No problem at all, I can easily adjust those holds anytime."}
+{"id": "s0562", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Good question! Let's check your availability across both days."}
+{"id": "s0563", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Glad to help! Have a great rest of your week."}
+{"id": "s0564", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Just wanted to give you a quick look at tomorrow's lineup."}
+{"id": "s0565", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "You're absolutely right — back-to-back calls are exhausting."}
+{"id": "s0566", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Sure thing — let me know if you want me to shuffle anything else around."}
+{"id": "s0567", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Certainly, happy to take care of that!"}
+{"id": "s0568", "domain": "scheduling", "label": "FILLER", "split": "train", "text": "Feel free to let me know if you'd like to protect more focus time."}
+{"id": "s0569", "domain": "scheduling", "label": "FILLER", "split": "val", "text": "Happy to adjust the buffer time if 15 minutes feels too tight."}
+{"id": "s0570", "domain": "scheduling", "label": "FILLER", "split": "val", "text": "Reach out anytime if you want to move things around."}
+{"id": "s0571", "domain": "scheduling", "label": "FILLER", "split": "val", "text": "Absolutely! Happy to tweak the times whenever you're ready."}
+{"id": "s0572", "domain": "scheduling", "label": "FILLER", "split": "val", "text": "That makes complete sense — mornings are usually better for deep work."}
+{"id": "s0573", "domain": "scheduling", "label": "FILLER", "split": "val", "text": "Thanks for letting me know your preferences!"}
+{"id": "s0574", "domain": "scheduling", "label": "FILLER", "split": "test", "text": "Great, everything is looking pretty balanced so far."}
+{"id": "s0575", "domain": "scheduling", "label": "FILLER", "split": "test", "text": "Just let me know if you'd like me to send any reminders."}
+{"id": "s0576", "domain": "scheduling", "label": "FILLER", "split": "test", "text": "Awesome, glad we got that sorted!"}
+{"id": "s0577", "domain": "scheduling", "label": "FILLER", "split": "test", "text": "Thanks for the heads up on your timezone!"}
+{"id": "s0578", "domain": "scheduling", "label": "FILLER", "split": "test", "text": "Please let me know if anything else comes up!"}
+{"id": "s0579", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "The client requested an urgent 15-minute call before 5 PM today."}
+{"id": "s0580", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Important: remember to send the pre-read memo at least 24 hours before the meeting."}
+{"id": "s0581", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Please confirm your availability for the product demo on January 14."}
+{"id": "s0582", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Alex asked to push the 1:1 back by 30 minutes — should I update the event?"}
+{"id": "s0583", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Should we cancel the recurring standup on New Year's Eve?"}
+{"id": "s0584", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Do you want me to book the conference room for 12 people or 20?"}
+{"id": "s0585", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Can you approve the agenda before I share it with the external attendees?"}
+{"id": "s0586", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Notice: daylight saving time shifts the Berlin team's slot by one hour next week."}
+{"id": "s0587", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Deadline alert: speaker bio and slides must be submitted by tomorrow at noon."}
+{"id": "s0588", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Needs your decision: should we invite the engineering leads to tomorrow's kick-off?"}
+{"id": "s0589", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Would you prefer a 30-minute coffee chat at 9 AM or a Zoom call at 4 PM?"}
+{"id": "s0590", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "You have a double-booking at 11:00 AM Wednesday — which call takes priority?"}
+{"id": "s0591", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Heads up: the Zoom link is missing from tomorrow's all-hands calendar invite."}
+{"id": "s0592", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Should I reschedule the investor sync to Thursday afternoon, or decline it?"}
+{"id": "s0593", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Please review the Q1 roadmap milestones before the leadership sync."}
+{"id": "s0594", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Caution: the restaurant reservation charges a cancellation fee after 6 PM today."}
+{"id": "s0595", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Overdue: the quarterly OKR check-in was supposed to be scheduled last week."}
+{"id": "s0596", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Action required: please confirm whether you can make Tuesday at 10:30 AM PT."}
+{"id": "s0597", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Blocked: we can't lock the offsite venue until we have a final headcount by Monday."}
+{"id": "s0598", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Urgent: the candidate needs to confirm their onsite interview panel today."}
+{"id": "s0599", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Warning: moving the flight to 4 PM means you'll miss the keynote rehearsal."}
+{"id": "s0600", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Action needed: pick a backup facilitator in case Jordan's flight is delayed."}
+{"id": "s0601", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Please let me know which time slot works best before the room hold expires."}
+{"id": "s0602", "domain": "scheduling", "label": "FOCUS", "split": "train", "text": "Reminder: the board deck draft is due by EOD Friday."}
+{"id": "s0603", "domain": "scheduling", "label": "FOCUS", "split": "val", "text": "Want me to decline the optional vendor webinar so your morning stays clear?"}
+{"id": "s0604", "domain": "scheduling", "label": "FOCUS", "split": "val", "text": "Time-sensitive: the demo slot closes at 3 PM if we don't reply."}
+{"id": "s0605", "domain": "scheduling", "label": "FOCUS", "split": "val", "text": "Conflict detected: your 2:00 PM design review overlaps with the Acme customer call."}
+{"id": "s0606", "domain": "scheduling", "label": "FOCUS", "split": "val", "text": "Can you confirm if the London team should join at 8:00 AM PT?"}
+{"id": "s0607", "domain": "scheduling", "label": "FOCUS", "split": "val", "text": "Shall I send calendar holds to both Maya and Devon for next Wednesday?"}
+{"id": "s0608", "domain": "scheduling", "label": "FOCUS", "split": "test", "text": "Sarah hasn't accepted the invite yet — do you want me to send a quick follow-up?"}
+{"id": "s0609", "domain": "scheduling", "label": "FOCUS", "split": "test", "text": "Your calendar has back-to-back calls from 9 AM to 3 PM with no lunch break."}
+{"id": "s0610", "domain": "scheduling", "label": "FOCUS", "split": "test", "text": "Did you want to keep Friday afternoon blocked for deep work?"}
+{"id": "s0611", "domain": "scheduling", "label": "FOCUS", "split": "test", "text": "Your passport renewal appointment is still unconfirmed — please book it soon."}
+{"id": "s0612", "domain": "scheduling", "label": "FOCUS", "split": "test", "text": "Waiting for your sign-off on the workshop schedule before emailing participants."}
+{"id": "s0613", "domain": "support", "label": "CONTEXT", "split": "train", "text": "The user is running Chrome 131 on macOS Sonoma."}
+{"id": "s0614", "domain": "support", "label": "CONTEXT", "split": "train", "text": "Stripe automatically retries failed card charges three times over 10 days."}
+{"id": "s0615", "domain": "support", "label": "CONTEXT", "split": "train", "text": "The customer is on the annual Team plan with 18 active seats."}
+{"id": "s0616", "domain": "support", "label": "CONTEXT", "split": "train", "text": "The onboarding email sequence sends three tips over the first week."}
+{"id": "s0617", "domain": "support", "label": "CONTEXT", "split": "train", "text": "The exported audit log covers events from the last 30 days."}
+{"id": "s0618", "domain": "support", "label": "CONTEXT", "split": "train", "text": "Support tagged the conversation under billing and enterprise."}
+{"id": "s0619", "domain": "support", "label": "CONTEXT", "split": "train", "text": "The workspace resides in the US data region."}
+{"id": "s0620", "domain": "support", "label": "CONTEXT", "split": "train", "text": "The user signed up on November 12 and has created 27 projects."}
+{"id": "s0621", "domain": "support", "label": "CONTEXT", "split": "train", "text": "Their trial started 9 days ago and has 5 days remaining."}
+{"id": "s0622", "domain": "support", "label": "CONTEXT", "split": "train", "text": "The status page shows 99.98% uptime over the last 90 days."}
+{"id": "s0623", "domain": "support", "label": "CONTEXT", "split": "train", "text": "Intercom ticket volume averaged 34 conversations per day this week."}
+{"id": "s0624", "domain": "support", "label": "CONTEXT", "split": "train", "text": "Attio shows their deal stage is currently in technical evaluation."}
+{"id": "s0625", "domain": "support", "label": "CONTEXT", "split": "train", "text": "No other workspaces reported issues with the same endpoint today."}
+{"id": "s0626", "domain": "support", "label": "CONTEXT", "split": "train", "text": "Their workspace uses Google Workspace SSO for authentication."}
+{"id": "s0627", "domain": "support", "label": "CONTEXT", "split": "train", "text": "The help center article on SAML setup was updated last Thursday."}
+{"id": "s0628", "domain": "support", "label": "CONTEXT", "split": "train", "text": "Most incoming questions today were about the new keyboard shortcuts."}
+{"id": "s0629", "domain": "support", "label": "CONTEXT", "split": "train", "text": "The account owner is listed as Jordan Lee at northstar.io."}
+{"id": "s0630", "domain": "support", "label": "CONTEXT", "split": "train", "text": "Median first-response time over the past 7 days was 14 minutes."}
+{"id": "s0631", "domain": "support", "label": "CONTEXT", "split": "train", "text": "The refund policy covers annual plans within 14 days of purchase."}
+{"id": "s0632", "domain": "support", "label": "CONTEXT", "split": "train", "text": "Customer satisfaction scores held steady at 96% this month."}
+{"id": "s0633", "domain": "support", "label": "CONTEXT", "split": "train", "text": "The Intercom macro for password resets was used 11 times this week."}
+{"id": "s0634", "domain": "support", "label": "CONTEXT", "split": "train", "text": "All automated receipts are sent from billing@example.com."}
+{"id": "s0635", "domain": "support", "label": "CONTEXT", "split": "train", "text": "The prospect downloaded the security whitepaper yesterday afternoon."}
+{"id": "s0636", "domain": "support", "label": "CONTEXT", "split": "train", "text": "Their previous support ticket from October was resolved within an hour."}
+{"id": "s0637", "domain": "support", "label": "CONTEXT", "split": "val", "text": "The user's browser extensions include an ad blocker and 1Password."}
+{"id": "s0638", "domain": "support", "label": "CONTEXT", "split": "val", "text": "Their annual contract value is $14,400."}
+{"id": "s0639", "domain": "support", "label": "CONTEXT", "split": "val", "text": "The user requested an invoice PDF with their EU VAT number included."}
+{"id": "s0640", "domain": "support", "label": "CONTEXT", "split": "val", "text": "The enterprise plan includes dedicated Slack connect support."}
+{"id": "s0641", "domain": "support", "label": "CONTEXT", "split": "val", "text": "The customer attached two screenshots showing the browser network tab."}
+{"id": "s0642", "domain": "support", "label": "CONTEXT", "split": "test", "text": "The feedback call notes from last month are saved in Granola."}
+{"id": "s0643", "domain": "support", "label": "CONTEXT", "split": "test", "text": "Four similar feature requests for dark mode exports were logged in Linear."}
+{"id": "s0644", "domain": "support", "label": "CONTEXT", "split": "test", "text": "The bug report links directly to Linear issue ENG-1420."}
+{"id": "s0645", "domain": "support", "label": "CONTEXT", "split": "test", "text": "They invited 6 new teammates to the workspace earlier this morning."}
+{"id": "s0646", "domain": "support", "label": "CONTEXT", "split": "test", "text": "Their billing cycle renews on the 1st of every month."}
+{"id": "s0647", "domain": "support", "label": "FILLER", "split": "train", "text": "Certainly, here's a quick overview of what they're running into."}
+{"id": "s0648", "domain": "support", "label": "FILLER", "split": "train", "text": "If you need any more help with customer outreach, just say the word."}
+{"id": "s0649", "domain": "support", "label": "FILLER", "split": "train", "text": "Great question! Let's look up their account history."}
+{"id": "s0650", "domain": "support", "label": "FILLER", "split": "train", "text": "Of course! I'd be glad to summarize the rest of the Intercom queue too."}
+{"id": "s0651", "domain": "support", "label": "FILLER", "split": "train", "text": "I hope this makes the customer follow-up effortless!"}
+{"id": "s0652", "domain": "support", "label": "FILLER", "split": "train", "text": "Thanks for sharing the ticket context — super clear."}
+{"id": "s0653", "domain": "support", "label": "FILLER", "split": "train", "text": "In summary, they're a happy customer who just hit a small snag."}
+{"id": "s0654", "domain": "support", "label": "FILLER", "split": "train", "text": "Don't hesitate to ask if you want a softer version of that response."}
+{"id": "s0655", "domain": "support", "label": "FILLER", "split": "train", "text": "Let me know if you'd like me to tweak the tone of the outreach."}
+{"id": "s0656", "domain": "support", "label": "FILLER", "split": "train", "text": "No problem at all — happy to draft the follow-up."}
+{"id": "s0657", "domain": "support", "label": "FILLER", "split": "train", "text": "Please let me know if you want me to log the feedback in Linear too."}
+{"id": "s0658", "domain": "support", "label": "FILLER", "split": "train", "text": "You're absolutely right — getting back to them fast will go a long way."}
+{"id": "s0659", "domain": "support", "label": "FILLER", "split": "train", "text": "Sure, I can definitely check their Stripe logs next."}
+{"id": "s0660", "domain": "support", "label": "FILLER", "split": "train", "text": "That's a really thoughtful way to handle it."}
+{"id": "s0661", "domain": "support", "label": "FILLER", "split": "train", "text": "Thank you for flagging that customer thread!"}
+{"id": "s0662", "domain": "support", "label": "FILLER", "split": "train", "text": "Sure thing! Happy to help keep the inbox moving."}
+{"id": "s0663", "domain": "support", "label": "FILLER", "split": "train", "text": "Just let me know if any other tricky tickets pop up today."}
+{"id": "s0664", "domain": "support", "label": "FILLER", "split": "train", "text": "Thanks for looping me in on this!"}
+{"id": "s0665", "domain": "support", "label": "FILLER", "split": "train", "text": "That makes complete sense, thanks for clarifying their plan tier."}
+{"id": "s0666", "domain": "support", "label": "FILLER", "split": "train", "text": "Just wanted to pass along a quick summary of their history."}
+{"id": "s0667", "domain": "support", "label": "FILLER", "split": "train", "text": "Happy to refine the message if you want to add a personal touch."}
+{"id": "s0668", "domain": "support", "label": "FILLER", "split": "train", "text": "Happy to help you draft a thoughtful reply to this customer!"}
+{"id": "s0669", "domain": "support", "label": "FILLER", "split": "train", "text": "Overall, it sounds like a very solvable issue."}
+{"id": "s0670", "domain": "support", "label": "FILLER", "split": "train", "text": "I'd love to help polish the help center doc whenever you're ready."}
+{"id": "s0671", "domain": "support", "label": "FILLER", "split": "val", "text": "Awesome, let me know how the call goes!"}
+{"id": "s0672", "domain": "support", "label": "FILLER", "split": "val", "text": "Glad to help! Always great to see customers engaged."}
+{"id": "s0673", "domain": "support", "label": "FILLER", "split": "val", "text": "Certainly! Always happy to help take care of your users."}
+{"id": "s0674", "domain": "support", "label": "FILLER", "split": "val", "text": "Feel free to reach out if you'd like to review more tickets."}
+{"id": "s0675", "domain": "support", "label": "FILLER", "split": "val", "text": "Feel free to adjust any of the details before hitting send."}
+{"id": "s0676", "domain": "support", "label": "FILLER", "split": "test", "text": "Hope this helps get them unblocked quickly!"}
+{"id": "s0677", "domain": "support", "label": "FILLER", "split": "test", "text": "Absolutely — I'm here if you want to brainstorm how to position that."}
+{"id": "s0678", "domain": "support", "label": "FILLER", "split": "test", "text": "Let me know if you need anything else on this account!"}
+{"id": "s0679", "domain": "support", "label": "FILLER", "split": "test", "text": "Reach out anytime if they write back with more questions."}
+{"id": "s0680", "domain": "support", "label": "FILLER", "split": "test", "text": "Hope that saves you a few minutes in Intercom!"}
+{"id": "s0681", "domain": "support", "label": "FOCUS", "split": "train", "text": "The user's CSV upload was rejected because of non-UTF8 characters in column 3."}
+{"id": "s0682", "domain": "support", "label": "FOCUS", "split": "train", "text": "Please confirm whether we support Okta SCIM provisioning on the Pro plan."}
+{"id": "s0683", "domain": "support", "label": "FOCUS", "split": "train", "text": "Action required: approve the $450 prorated refund for workspace #8821."}
+{"id": "s0684", "domain": "support", "label": "FOCUS", "split": "train", "text": "Blocked: support cannot reproduce the crash without the user's HAR trace."}
+{"id": "s0685", "domain": "support", "label": "FOCUS", "split": "train", "text": "Waiting on your sign-off to publish the incident update on the status page."}
+{"id": "s0686", "domain": "support", "label": "FOCUS", "split": "train", "text": "We need to respond to the App Store review before the weekend."}
+{"id": "s0687", "domain": "support", "label": "FOCUS", "split": "train", "text": "Security question from prospect: do we train models on customer uploaded assets?"}
+{"id": "s0688", "domain": "support", "label": "FOCUS", "split": "train", "text": "Escalation: legal is asking for our signed DPA before Friday's procurement deadline."}
+{"id": "s0689", "domain": "support", "label": "FOCUS", "split": "train", "text": "Do you want me to loop in engineering on ticket #4192?"}
+{"id": "s0690", "domain": "support", "label": "FOCUS", "split": "train", "text": "The customer's invoice payment failed twice and their subscription expires tonight."}
+{"id": "s0691", "domain": "support", "label": "FOCUS", "split": "train", "text": "Should I offer them a 14-day trial extension while we investigate the billing error?"}
+{"id": "s0692", "domain": "support", "label": "FOCUS", "split": "train", "text": "Missing seat sync: Stripe shows 25 paid seats, but the app caps them at 15."}
+{"id": "s0693", "domain": "support", "label": "FOCUS", "split": "train", "text": "Can you jump on a quick 15-minute call with their VP of Design tomorrow?"}
+{"id": "s0694", "domain": "support", "label": "FOCUS", "split": "train", "text": "Please double-check the discount code before replying to the startup founder."}
+{"id": "s0695", "domain": "support", "label": "FOCUS", "split": "train", "text": "Decision needed: should we grandfather their legacy pricing for another 12 months?"}
+{"id": "s0696", "domain": "support", "label": "FOCUS", "split": "train", "text": "Needs your approval to grant custom rate limits for Acme Corp's migration."}
+{"id": "s0697", "domain": "support", "label": "FOCUS", "split": "train", "text": "High priority: a paying customer cannot export PNGs on Firefox."}
+{"id": "s0698", "domain": "support", "label": "FOCUS", "split": "train", "text": "Did you want me to tag these 5 tickets as a single P1 incident?"}
+{"id": "s0699", "domain": "support", "label": "FOCUS", "split": "train", "text": "Heads up: the customer threatened to cancel unless SOC 2 report access is granted today."}
+{"id": "s0700", "domain": "support", "label": "FOCUS", "split": "train", "text": "Warning: this account is at high risk of churn if the export bug isn't fixed this week."}
+{"id": "s0701", "domain": "support", "label": "FOCUS", "split": "train", "text": "Are we able to restore the accidentally deleted project from yesterday's backup?"}
+{"id": "s0702", "domain": "support", "label": "FOCUS", "split": "train", "text": "Reminder: follow up with the beta tester who promised feedback by Thursday."}
+{"id": "s0703", "domain": "support", "label": "FOCUS", "split": "train", "text": "Shall I schedule a feedback call with the design lead from Northstar?"}
+{"id": "s0704", "domain": "support", "label": "FOCUS", "split": "train", "text": "Caution: resetting their workspace slug will break all existing shared embed links."}
+{"id": "s0705", "domain": "support", "label": "FOCUS", "split": "val", "text": "Critical bug reported: deleted team members still receive daily digest emails."}
+{"id": "s0706", "domain": "support", "label": "FOCUS", "split": "val", "text": "Urgent: an enterprise customer is locked out of SSO right before their team demo."}
+{"id": "s0707", "domain": "support", "label": "FOCUS", "split": "val", "text": "Overdue: this VIP ticket has been waiting for a reply for 19 hours."}
+{"id": "s0708", "domain": "support", "label": "FOCUS", "split": "val", "text": "Can you verify if the bug fix shipped to production before I notify the user?"}
+{"id": "s0709", "domain": "support", "label": "FOCUS", "split": "val", "text": "Three users reported that Figma import fails with a 400 error on frames over 50 layers."}
+{"id": "s0710", "domain": "support", "label": "FOCUS", "split": "test", "text": "Would you like me to send a personalized outreach note to the 12 new signups?"}
+{"id": "s0711", "domain": "support", "label": "FOCUS", "split": "test", "text": "A duplicate charge appeared on their statement and needs an immediate void."}
+{"id": "s0712", "domain": "support", "label": "FOCUS", "split": "test", "text": "Please review the draft response before I send it to the angry Intercom thread."}
+{"id": "s0713", "domain": "support", "label": "FOCUS", "split": "test", "text": "Please check why their activation email never arrived in Postmark."}
+{"id": "s0714", "domain": "support", "label": "FOCUS", "split": "test", "text": "Important: do not promise a specific ship date for the mobile app in this reply."}
+{"id": "s0715", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "Baggage claim for international arrivals is on the lower level past customs."}
+{"id": "s0716", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "The boutique hotel has a 4.7 rating across 620 verified guest reviews."}
+{"id": "s0717", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "Seat 14C is an aisle seat near the front of the main cabin."}
+{"id": "s0718", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "The ferry departs Pier 1 on the hour and arrives in Sausalito in 30 minutes."}
+{"id": "s0719", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "The conference venue is a 6-minute walk from the hotel."}
+{"id": "s0720", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "Parking at the downtown garage costs $38 per day with no in-and-out privileges."}
+{"id": "s0721", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "Total estimated travel budget for the 3-day trip is $1,420 per person."}
+{"id": "s0722", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "The time difference between San Francisco and London is 8 hours."}
+{"id": "s0723", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "Terminal B has an American Express Centurion Lounge near gate B14."}
+{"id": "s0724", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "Local currency is Japanese Yen, and most transit cards work in Apple Wallet."}
+{"id": "s0725", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "The rental car pickup shuttle runs every 5 minutes outside arrivals."}
+{"id": "s0726", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "Average taxi fare from Heathrow to central London is around £75."}
+{"id": "s0727", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "Breakfast is served daily in the lobby cafe from 6:30 AM to 10:00 AM."}
+{"id": "s0728", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "High-speed rail tickets can be scanned directly from the mobile app."}
+{"id": "s0729", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "United Airlines flights to Chicago depart from Terminal 3 at SFO."}
+{"id": "s0730", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "The hotel offers complimentary luggage storage if you arrive before check-in."}
+{"id": "s0731", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "Direct flights operate three times daily on Delta, United, and Alaska."}
+{"id": "s0732", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "The neighborhood has plenty of late-night ramen spots and coffee shops."}
+{"id": "s0733", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "The Shinkansen from Tokyo to Kyoto runs every 10 minutes and takes 2 hours 15 minutes."}
+{"id": "s0734", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "Your return flight lands back in San Francisco on Sunday evening at 8:40 PM."}
+{"id": "s0735", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "The Uber ride from the airport to downtown typically takes 25 to 35 minutes."}
+{"id": "s0736", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "The resort fee is $35 per night and covers gym access and pool towels."}
+{"id": "s0737", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "The nonstop flight from SFO to New York takes approximately 5 hours and 30 minutes."}
+{"id": "s0738", "domain": "travel", "label": "CONTEXT", "split": "train", "text": "The itinerary leaves Tuesday evening completely free for exploring."}
+{"id": "s0739", "domain": "travel", "label": "CONTEXT", "split": "val", "text": "Both hotels are within a 10-minute ride of the client's headquarters."}
+{"id": "s0740", "domain": "travel", "label": "CONTEXT", "split": "val", "text": "The AirTrain connects all four terminals to the BART station."}
+{"id": "s0741", "domain": "travel", "label": "CONTEXT", "split": "val", "text": "The hotel is located two blocks from the subway station and includes free Wi-Fi."}
+{"id": "s0742", "domain": "travel", "label": "CONTEXT", "split": "val", "text": "Standard economy includes one personal item and one overhead carry-on."}
+{"id": "s0743", "domain": "travel", "label": "CONTEXT", "split": "val", "text": "Your confirmation number for the hotel stay is HLT-904821."}
+{"id": "s0744", "domain": "travel", "label": "CONTEXT", "split": "test", "text": "The walking route between the two offices is 0.8 miles and mostly flat."}
+{"id": "s0745", "domain": "travel", "label": "CONTEXT", "split": "test", "text": "All four travelers are booked on the same reservation locator."}
+{"id": "s0746", "domain": "travel", "label": "CONTEXT", "split": "test", "text": "Expected weather in Seattle next week is 54°F with light afternoon rain."}
+{"id": "s0747", "domain": "travel", "label": "CONTEXT", "split": "test", "text": "Hotel check-in begins at 3:00 PM and check-out is at 11:00 AM."}
+{"id": "s0748", "domain": "travel", "label": "CONTEXT", "split": "test", "text": "The museum audio guide is included with general admission."}
+{"id": "s0749", "domain": "travel", "label": "FILLER", "split": "train", "text": "Certainly! Here's a quick rundown of the flight options."}
+{"id": "s0750", "domain": "travel", "label": "FILLER", "split": "train", "text": "What a great destination for a quick getaway!"}
+{"id": "s0751", "domain": "travel", "label": "FILLER", "split": "train", "text": "In summary, everything lines up nicely for a relaxed trip."}
+{"id": "s0752", "domain": "travel", "label": "FILLER", "split": "train", "text": "Reach out anytime if you want last-minute dinner ideas."}
+{"id": "s0753", "domain": "travel", "label": "FILLER", "split": "train", "text": "That makes total sense, staying central saves so much transit time."}
+{"id": "s0754", "domain": "travel", "label": "FILLER", "split": "train", "text": "Thanks for asking — love helping with travel plans!"}
+{"id": "s0755", "domain": "travel", "label": "FILLER", "split": "train", "text": "Happy to refine the plan once your flights are booked."}
+{"id": "s0756", "domain": "travel", "label": "FILLER", "split": "train", "text": "Let me know if you have any questions about getting around town."}
+{"id": "s0757", "domain": "travel", "label": "FILLER", "split": "train", "text": "I'd love to help plan your trip — Kyoto is going to be amazing!"}
+{"id": "s0758", "domain": "travel", "label": "FILLER", "split": "train", "text": "If you need any more travel tips, just say the word."}
+{"id": "s0759", "domain": "travel", "label": "FILLER", "split": "train", "text": "Absolutely — I'm happy to keep an eye on hotel options for you."}
+{"id": "s0760", "domain": "travel", "label": "FILLER", "split": "train", "text": "Of course! I can easily swap in more coffee shops or museums."}
+{"id": "s0761", "domain": "travel", "label": "FILLER", "split": "train", "text": "Please let me know if anything about the schedule changes!"}
+{"id": "s0762", "domain": "travel", "label": "FILLER", "split": "train", "text": "Happy to help — safe travels and have a wonderful time!"}
+{"id": "s0763", "domain": "travel", "label": "FILLER", "split": "train", "text": "Sure thing! Let me know if you'd like a packing list too."}
+{"id": "s0764", "domain": "travel", "label": "FILLER", "split": "train", "text": "Glad to help! You're going to have such a fun weekend."}
+{"id": "s0765", "domain": "travel", "label": "FILLER", "split": "train", "text": "I hope this makes planning the trip way less stressful!"}
+{"id": "s0766", "domain": "travel", "label": "FILLER", "split": "train", "text": "I'd be happy to help you compare neighborhoods whenever you're ready."}
+{"id": "s0767", "domain": "travel", "label": "FILLER", "split": "train", "text": "Sure, I can definitely compare a few more boutique hotels."}
+{"id": "s0768", "domain": "travel", "label": "FILLER", "split": "train", "text": "Hope you have an incredible trip!"}
+{"id": "s0769", "domain": "travel", "label": "FILLER", "split": "train", "text": "Feel free to tweak any of the stops to match your mood."}
+{"id": "s0770", "domain": "travel", "label": "FILLER", "split": "train", "text": "You're absolutely right — nonstop flights are worth every penny."}
+{"id": "s0771", "domain": "travel", "label": "FILLER", "split": "train", "text": "Feel free to let me know if you want more restaurant recommendations."}
+{"id": "s0772", "domain": "travel", "label": "FILLER", "split": "train", "text": "Don't hesitate to ask if you want me to adjust the pace of the trip."}
+{"id": "s0773", "domain": "travel", "label": "FILLER", "split": "val", "text": "No problem at all, happy to look up train schedules too."}
+{"id": "s0774", "domain": "travel", "label": "FILLER", "split": "val", "text": "Certainly, happy to help with the logistics!"}
+{"id": "s0775", "domain": "travel", "label": "FILLER", "split": "val", "text": "Awesome itinerary so far — really nice mix of work and exploring."}
+{"id": "s0776", "domain": "travel", "label": "FILLER", "split": "val", "text": "Great question! Let's compare the best neighborhoods to stay in."}
+{"id": "s0777", "domain": "travel", "label": "FILLER", "split": "val", "text": "Thanks for sharing your dates and budget, that's super helpful."}
+{"id": "s0778", "domain": "travel", "label": "FILLER", "split": "test", "text": "Overall, that's a super smooth route with minimal backtracking."}
+{"id": "s0779", "domain": "travel", "label": "FILLER", "split": "test", "text": "Just let me know if you want to explore any day-trip ideas."}
+{"id": "s0780", "domain": "travel", "label": "FILLER", "split": "test", "text": "Just wanted to share a few favorite spots near your hotel."}
+{"id": "s0781", "domain": "travel", "label": "FILLER", "split": "test", "text": "Thank you for the preferences!"}
+{"id": "s0782", "domain": "travel", "label": "FILLER", "split": "test", "text": "Hope this helps you map out the itinerary!"}
+{"id": "s0783", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Please confirm your passport expiration date — it must be valid for 6 months past return."}
+{"id": "s0784", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Please double-check the terminal — JetBlue departs from Terminal 1, not Terminal 3."}
+{"id": "s0785", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Should we split into two cars or rent a single 7-passenger minivan?"}
+{"id": "s0786", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Action required: check in for flight UA 418 now so you don't lose your aisle seat."}
+{"id": "s0787", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Reminder: visa-free entry to the UK now requires an approved ETA before boarding."}
+{"id": "s0788", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Would you prefer staying near SoHo or closer to Midtown for the meetings?"}
+{"id": "s0789", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Warning: your connecting flight in Denver only has a 35-minute layover."}
+{"id": "s0790", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Do you want a morning departure before 8 AM or an afternoon nonstop?"}
+{"id": "s0791", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Heads up: the train line to the airport is under maintenance this Sunday morning."}
+{"id": "s0792", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Are you okay with a hotel that doesn't include breakfast?"}
+{"id": "s0793", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Need your sign-off on the $1,850 flight itinerary before the fare hold drops."}
+{"id": "s0794", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Did you want to add an extra night in Kyoto or head straight back to Tokyo?"}
+{"id": "s0795", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Alert: the free cancellation window for the Tokyo hotel expires tomorrow at midnight."}
+{"id": "s0796", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Can you confirm if anyone in the group has dietary restrictions?"}
+{"id": "s0797", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Warning: the museum is closed on Mondays, so we need to swap Day 2 and Day 3."}
+{"id": "s0798", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Decision needed: pick between the direct train (2h 15m) or the regional flight."}
+{"id": "s0799", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Should I book the refundable hotel rate ($290/night) or the non-refundable rate ($235/night)?"}
+{"id": "s0800", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Needs your approval before I reserve the rental car with full insurance."}
+{"id": "s0801", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Urgent: the airline just moved your departure 45 minutes earlier to 6:50 AM."}
+{"id": "s0802", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Watch out: surge pricing around the stadium usually doubles rideshare fares after 9 PM."}
+{"id": "s0803", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Shall I book an Uber Black to the airport for 5:15 AM tomorrow?"}
+{"id": "s0804", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Important: remember to bring a Type-G power adapter for the London trip."}
+{"id": "s0805", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Price alert: the nonstop SFO to JFK fare jumped by $140 and only 2 seats remain."}
+{"id": "s0806", "domain": "travel", "label": "FOCUS", "split": "train", "text": "Please confirm the guest names before I lock in the dinner reservation."}
+{"id": "s0807", "domain": "travel", "label": "FOCUS", "split": "val", "text": "Risk: arriving at 10 PM means the car rental counter at the regional airport will be closed."}
+{"id": "s0808", "domain": "travel", "label": "FOCUS", "split": "val", "text": "The hotel rejected the corporate card because of a missing billing zip code."}
+{"id": "s0809", "domain": "travel", "label": "FOCUS", "split": "val", "text": "Missing info: I still need your TSA PreCheck Known Traveler Number."}
+{"id": "s0810", "domain": "travel", "label": "FOCUS", "split": "val", "text": "Caution: heavy snow is forecast in Boston on Thursday and flights may be delayed."}
+{"id": "s0811", "domain": "travel", "label": "FOCUS", "split": "val", "text": "Don't forget to notify your credit card issuer before traveling internationally."}
+{"id": "s0812", "domain": "travel", "label": "FOCUS", "split": "test", "text": "Deadline: conference hotel block pricing ends this Friday at 5 PM."}
+{"id": "s0813", "domain": "travel", "label": "FOCUS", "split": "test", "text": "Please review the itinerary before I send it to the rest of the group."}
+{"id": "s0814", "domain": "travel", "label": "FOCUS", "split": "test", "text": "Blocked: the group Airbnb requires a government ID upload before confirming."}
+{"id": "s0815", "domain": "travel", "label": "FOCUS", "split": "test", "text": "Time-sensitive: the restaurant waitlist spot will expire in 10 minutes."}
+{"id": "s0816", "domain": "travel", "label": "FOCUS", "split": "test", "text": "Can you verify whether you need a checked bag or just a carry-on?"}
+{"id": "s0817", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "Both headline options stay under 60 characters for search snippet display."}
+{"id": "s0818", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "The outreach template includes placeholders for company name and recent launch."}
+{"id": "s0819", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "The doc header lists the author, date, and target audience."}
+{"id": "s0820", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "The follow-up note is concise and references the specific deck slide."}
+{"id": "s0821", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "The email opens with a direct reference to your conversation last Tuesday."}
+{"id": "s0822", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "I kept your original phrasing for the product tagline."}
+{"id": "s0823", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "I moved the background context into an appendix at the end of the memo."}
+{"id": "s0824", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "All passive voice constructions in the second section were rewritten in active voice."}
+{"id": "s0825", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "The blog post follows a problem, approach, and benchmark structure."}
+{"id": "s0826", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "I tightened the opening two sentences and moved the call to action to the end."}
+{"id": "s0827", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "The press quote focuses on developer velocity and team collaboration."}
+{"id": "s0828", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "The FAQ section answers five common questions about pricing and security."}
+{"id": "s0829", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "Sentence length averages 14 words across the revised email."}
+{"id": "s0830", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "I removed duplicate adjectives and trimmed filler transitions throughout."}
+{"id": "s0831", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "Paragraph three now highlights the 40% reduction in onboarding time."}
+{"id": "s0832", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "All product names use consistent title case across the document."}
+{"id": "s0833", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "I merged the overlapping third and fourth bullets into a single point."}
+{"id": "s0834", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "I preserved the exact numbers and dates from your rough notes."}
+{"id": "s0835", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "The memo summarizes the decision in two sentences at the very top."}
+{"id": "s0836", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "The script runs roughly 55 seconds when read at a natural conversational pace."}
+{"id": "s0837", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "Technical jargon was replaced with plain language for non-engineering readers."}
+{"id": "s0838", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "The subject line is 44 characters so it fits cleanly on mobile screens."}
+{"id": "s0839", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "The LinkedIn version uses three short paragraphs with a single closing link."}
+{"id": "s0840", "domain": "writing", "label": "CONTEXT", "split": "train", "text": "All acronyms are spelled out on first mention."}
+{"id": "s0841", "domain": "writing", "label": "CONTEXT", "split": "val", "text": "The revised draft is 145 words long and reads at an 8th-grade reading level."}
+{"id": "s0842", "domain": "writing", "label": "CONTEXT", "split": "val", "text": "The tone matches your previous founder updates from October and November."}
+{"id": "s0843", "domain": "writing", "label": "CONTEXT", "split": "val", "text": "The social thread has 5 posts, each under 260 characters."}
+{"id": "s0844", "domain": "writing", "label": "CONTEXT", "split": "val", "text": "The summary table compares timeline, owner, and deliverable for each track."}
+{"id": "s0845", "domain": "writing", "label": "CONTEXT", "split": "val", "text": "The closing sentence proposes two concrete times for a 15-minute call."}
+{"id": "s0846", "domain": "writing", "label": "CONTEXT", "split": "test", "text": "The subheadings mirror the three sections of the product demo."}
+{"id": "s0847", "domain": "writing", "label": "CONTEXT", "split": "test", "text": "The release notes group updates under New Features, Improvements, and Fixes."}
+{"id": "s0848", "domain": "writing", "label": "CONTEXT", "split": "test", "text": "The changelog entry links directly to the updated API documentation."}
+{"id": "s0849", "domain": "writing", "label": "CONTEXT", "split": "test", "text": "I formatted the key takeaways as a numbered list for quick scanning."}
+{"id": "s0850", "domain": "writing", "label": "CONTEXT", "split": "test", "text": "The draft avoids superlatives and sticks to verifiable customer outcomes."}
+{"id": "s0851", "domain": "writing", "label": "FILLER", "split": "train", "text": "Awesome draft to start from — it only needed a light touch."}
+{"id": "s0852", "domain": "writing", "label": "FILLER", "split": "train", "text": "I'd be happy to help polish this draft for you!"}
+{"id": "s0853", "domain": "writing", "label": "FILLER", "split": "train", "text": "That's a great idea — it'll read much more naturally that way."}
+{"id": "s0854", "domain": "writing", "label": "FILLER", "split": "train", "text": "Absolutely! Here's a cleaner version you can drop straight into Gmail."}
+{"id": "s0855", "domain": "writing", "label": "FILLER", "split": "train", "text": "Great question! Here are a few ways you could phrase that."}
+{"id": "s0856", "domain": "writing", "label": "FILLER", "split": "train", "text": "Let me know if you have any feedback on the flow."}
+{"id": "s0857", "domain": "writing", "label": "FILLER", "split": "train", "text": "Just let me know if you want me to trim it down even further."}
+{"id": "s0858", "domain": "writing", "label": "FILLER", "split": "train", "text": "Hope this hits the right tone — let me know if you want to tweak anything."}
+{"id": "s0859", "domain": "writing", "label": "FILLER", "split": "train", "text": "Glad to help — good luck with the announcement!"}
+{"id": "s0860", "domain": "writing", "label": "FILLER", "split": "train", "text": "Hope this helps you get it out the door quickly!"}
+{"id": "s0861", "domain": "writing", "label": "FILLER", "split": "train", "text": "Glad I could help shape this up."}
+{"id": "s0862", "domain": "writing", "label": "FILLER", "split": "train", "text": "Certainly! I can definitely make it a bit punchier."}
+{"id": "s0863", "domain": "writing", "label": "FILLER", "split": "train", "text": "I just wanted to offer a couple of phrasing alternatives."}
+{"id": "s0864", "domain": "writing", "label": "FILLER", "split": "train", "text": "In summary, I think this version is ready to shine!"}
+{"id": "s0865", "domain": "writing", "label": "FILLER", "split": "train", "text": "Let me know which direction you prefer and I'll polish it up."}
+{"id": "s0866", "domain": "writing", "label": "FILLER", "split": "train", "text": "Please let me know if you'd like me to proofread the final version too."}
+{"id": "s0867", "domain": "writing", "label": "FILLER", "split": "train", "text": "Happy to adjust the voice if you want it warmer or more direct."}
+{"id": "s0868", "domain": "writing", "label": "FILLER", "split": "train", "text": "Overall, the story comes through really clearly now."}
+{"id": "s0869", "domain": "writing", "label": "FILLER", "split": "train", "text": "No problem at all — editing is the fun part."}
+{"id": "s0870", "domain": "writing", "label": "FILLER", "split": "train", "text": "Thanks for sharing the rough notes — you already have a great core message!"}
+{"id": "s0871", "domain": "writing", "label": "FILLER", "split": "train", "text": "Feel free to mix and match lines from both versions."}
+{"id": "s0872", "domain": "writing", "label": "FILLER", "split": "train", "text": "Don't hesitate to let me know if you'd like another pass at the intro."}
+{"id": "s0873", "domain": "writing", "label": "FILLER", "split": "train", "text": "Reach out anytime if you want help with the follow-up email."}
+{"id": "s0874", "domain": "writing", "label": "FILLER", "split": "train", "text": "I hope this saves you some time!"}
+{"id": "s0875", "domain": "writing", "label": "FILLER", "split": "val", "text": "Of course! Let me know what resonates best with you."}
+{"id": "s0876", "domain": "writing", "label": "FILLER", "split": "val", "text": "That makes total sense, happy to rewrite it from that angle."}
+{"id": "s0877", "domain": "writing", "label": "FILLER", "split": "val", "text": "What a great topic to write about!"}
+{"id": "s0878", "domain": "writing", "label": "FILLER", "split": "val", "text": "Sure thing! I'd love to help brainstorm a few more subject lines."}
+{"id": "s0879", "domain": "writing", "label": "FILLER", "split": "val", "text": "You're absolutely right, keeping it short will get way more replies."}
+{"id": "s0880", "domain": "writing", "label": "FILLER", "split": "test", "text": "If you need any variations for different audiences, just say the word."}
+{"id": "s0881", "domain": "writing", "label": "FILLER", "split": "test", "text": "Happy to refine the closing line until it feels just right."}
+{"id": "s0882", "domain": "writing", "label": "FILLER", "split": "test", "text": "Sure, happy to take another crack at the headline!"}
+{"id": "s0883", "domain": "writing", "label": "FILLER", "split": "test", "text": "Thank you for the context on who's reading this!"}
+{"id": "s0884", "domain": "writing", "label": "FILLER", "split": "test", "text": "With that in mind, here's a tightened-up take."}
+{"id": "s0885", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Please confirm if we can share the customer logo in the case study."}
+{"id": "s0886", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Should we lead with the speed benchmark or the developer workflow story?"}
+{"id": "s0887", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Heads up: the CTA link in the newsletter still points to the staging URL."}
+{"id": "s0888", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Do not send the investor update until the Q4 burn number is double-checked."}
+{"id": "s0889", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Please verify the spelling of the founder's name before we hit send."}
+{"id": "s0890", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Blocked: waiting on the final product screenshot from design to finish the post."}
+{"id": "s0891", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Note: the legal disclaimer needs to stay verbatim at the bottom of the email."}
+{"id": "s0892", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Needs your approval before we publish the changelog to the blog."}
+{"id": "s0893", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Can you review the revised apology note before support sends it out?"}
+{"id": "s0894", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Error in draft: the metric says 42x instead of 42%."}
+{"id": "s0895", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Can you confirm the customer quote is approved for public attribution?"}
+{"id": "s0896", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Please check whether we should frame this as a beta or a full release."}
+{"id": "s0897", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Deadline: the newsletter editor needs the final copy by 11 AM tomorrow."}
+{"id": "s0898", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Warning: the current headline promises instant sync, which isn't shipped yet."}
+{"id": "s0899", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Caution: mentioning the unannounced partnership before Tuesday violates the embargo."}
+{"id": "s0900", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Risk: the phrasing in sentence 4 could be misread as a binding SLA guarantee."}
+{"id": "s0901", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Your feedback is needed on the opening hook before we record the voiceover."}
+{"id": "s0902", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Watch out: the second bullet contradicts the refund policy stated in the FAQ."}
+{"id": "s0903", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Want me to soften the decline message so we keep the door open for Q2?"}
+{"id": "s0904", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Missing detail: the press release doesn't list the general availability date."}
+{"id": "s0905", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Don't forget to attach the PDF one-pager before sending."}
+{"id": "s0906", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Action required: fill in the exact ARR figure where the [TBD] placeholder sits."}
+{"id": "s0907", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Can you sign off on the subject line by 4 PM so we can schedule the campaign?"}
+{"id": "s0908", "domain": "writing", "label": "FOCUS", "split": "train", "text": "Shall I draft a shorter version for X/Twitter and a longer one for LinkedIn?"}
+{"id": "s0909", "domain": "writing", "label": "FOCUS", "split": "val", "text": "Do you want me to keep the competitor comparison table or cut it?"}
+{"id": "s0910", "domain": "writing", "label": "FOCUS", "split": "val", "text": "Are you comfortable naming the specific enterprise tier price in this reply?"}
+{"id": "s0911", "domain": "writing", "label": "FOCUS", "split": "val", "text": "Would you prefer I shorten the cold email to under 80 words?"}
+{"id": "s0912", "domain": "writing", "label": "FOCUS", "split": "val", "text": "Did you want to include a link to the careers page at the bottom?"}
+{"id": "s0913", "domain": "writing", "label": "FOCUS", "split": "val", "text": "Should I address the email to both co-founders or just the CTO?"}
+{"id": "s0914", "domain": "writing", "label": "FOCUS", "split": "test", "text": "Please review the pricing paragraph before I send this email to the customer."}
+{"id": "s0915", "domain": "writing", "label": "FOCUS", "split": "test", "text": "Decision needed: pick between option A (direct) and option B (story-driven)."}
+{"id": "s0916", "domain": "writing", "label": "FOCUS", "split": "test", "text": "Important: remove the internal codename from the third paragraph before sending."}
+{"id": "s0917", "domain": "writing", "label": "FOCUS", "split": "test", "text": "Should the tone of this launch post be punchy and casual, or more formal?"}
+{"id": "s0918", "domain": "writing", "label": "FOCUS", "split": "test", "text": "Please double-check the recipient list — an external domain was in the CC field."}

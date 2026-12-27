@@ -23,10 +23,13 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 ROOT = Path(__file__).resolve().parent
 DEFAULT_BASE_FONT_PATH = ROOT / "sources" / "Geist-VariableFont_wght.ttf"
 BASE_FONT_PATH = Path(os.environ.get("GEIST_FONT_PATH", DEFAULT_BASE_FONT_PATH))
-OUT_DIR = ROOT / "fonts"
-OUT_TTF = OUT_DIR / "SignalSans.ttf"
-OUT_WOFF2 = OUT_DIR / "SignalSans.woff2"
-OUT_FEA = OUT_DIR / "SignalSans.fea"
+# fonts/SignalSans.* is compiled from the trained classifier by
+# classifier/build_ml_font.py. This hand-coded build is the baseline
+# that classifier/verify_ml_font.py benchmarks it against.
+OUT_DIR = ROOT / "baseline"
+OUT_TTF = OUT_DIR / "SignalSans-handcoded.ttf"
+OUT_WOFF2 = OUT_DIR / "SignalSans-handcoded.woff2"
+OUT_FEA = OUT_DIR / "SignalSans-handcoded.fea"
 
 ACTIVE_CHARS = (
     [chr(c) for c in range(0x20, 0x7F)]
@@ -539,7 +542,7 @@ def main():
     print(f"  WOFF2 size:    {woff2_size:,} bytes ({woff2_size/1024:.1f} KB)")
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Compile Signal Sans from the Geist variable font.")
+    parser = argparse.ArgumentParser(description="Compile the hand-coded Signal Sans baseline from the Geist variable font.")
     parser.add_argument(
         "--geist",
         type=Path,
