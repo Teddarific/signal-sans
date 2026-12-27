@@ -130,7 +130,7 @@
     cursor: pointer; list-style: none; user-select: none; -webkit-user-select: none;
   }
   .dl summary::-webkit-details-marker { display: none; }
-  .dl summary:hover { opacity: 0.86; }
+  @media (hover: hover) { .dl summary:hover { opacity: 0.86; } }
   .dl summary svg { display: block; opacity: 0.6; }
   .dl[open] summary svg { transform: rotate(180deg); }
   .menu {
