@@ -686,6 +686,9 @@
 
     const play = () => {
       stop();
+      // A reply streams into a box that nobody is typing in, so reaching for
+      // the box later always focuses it, and that is what ends the stream.
+      editor.blur();
       const { prompt, reply } = next();
       const tokens = tokenize(reply);
       $("prompt").textContent = prompt;
@@ -737,8 +740,11 @@
     document.querySelectorAll("[data-try]").forEach((button) => {
       button.addEventListener("click", () => write(button.dataset.try));
     });
-    // The reply is the visitor's as soon as they reach for it.
-    ["pointerdown", "focus", "beforeinput", "drop"].forEach((type) => editor.addEventListener(type, stop));
+    // The reply is the visitor's as soon as they reach for it: a click or a
+    // tap that puts the caret in it, a key, a paste, a drop. Focus is the
+    // signal, not the touch itself. On a phone the reply fills the screen,
+    // and a finger landing on it is how a scroll begins.
+    ["focus", "beforeinput", "drop"].forEach((type) => editor.addEventListener(type, stop));
 
     // Chromium re-shapes only the text around a keystroke, so a phrase that the
     // last key completes can stay unmatched. Once the keystroke is laid out,
@@ -900,9 +906,13 @@
     new ResizeObserver(refresh).observe(editor);
     refresh();
 
-    // Start once the font is in, so the first words are already set in it.
+    // Start once the font is in, so the first words are already set in it,
+    // unless the visitor got to the box first.
+    const start = () => {
+      if (document.activeElement !== editor) play();
+    };
     const font = document.fonts.load('17px "Signal Sans"');
-    Promise.race([font, new Promise((resolve) => setTimeout(resolve, 1500))]).then(play, play);
+    Promise.race([font, new Promise((resolve) => setTimeout(resolve, 1500))]).then(start, start);
     font.then(() => {
       wrapping = detect();
       refresh();
