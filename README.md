@@ -22,7 +22,7 @@ The text is styled by CSS alone. The page's script streams the sample text, runs
 
 The sample replies live in a JSON block near the end of `index.html`. They are written so that no sentence loses its tier at a soft wrap, which is why the reply's text column has a fixed measure on phones and on desktop. If you edit them, check both widths in Chrome.
 
-To deploy, point any static host at the repo root. On Vercel, import the repo with the "Other" preset and no build command. The canonical, `og:url` and `og:image` URLs in `index.html` are absolute and point at `https://signal-sans-beta.vercel.app/`; update those four lines when the site moves to its own domain.
+To deploy, point any static host at the repo root. On Vercel, import the repo with the "Other" preset and no build command. The canonical, `og:url` and `og:image` URLs in `index.html` are absolute and point at `https://signalsans.com/`; update those four lines if the domain changes.
 
 ## Use it
 
