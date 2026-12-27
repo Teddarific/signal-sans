@@ -16,9 +16,9 @@ Built on [Geist](https://vercel.com/font) (SIL Open Font License 1.1), with Geis
 python3 -m http.server 8000
 ```
 
-The demo is a plain `<textarea>` set in Signal Sans, framed as a chat: a one-line question, then a reply that streams in piece by piece, so you can watch the font fade the filler and snap a question into focus as its `?` arrives. Replay streams another of the six sample replies, picked at random and never the same one twice in a row. Clicking into the reply stops the stream so you can edit it or paste your own. A Signal Sans / Plain Geist toggle turns the substitutions off with `font-feature-settings: "calt" 0`, and four dots switch `font-palette` between Muted Clay, Dusty Slate, Quiet Sage and Dark Clay (which also turns the page dark).
+The demo is a plain `<textarea>` set in Signal Sans, framed as a chat: a one-line question, then a reply that streams in piece by piece, so you can watch the font fade the filler and snap a question into focus as its `?` arrives. Replay streams another of the six sample replies, picked at random and never the same one twice in a row. Clicking into the reply stops the stream so you can edit it or paste your own. Four dots under the reply switch `font-palette` between Muted Clay, Dusty Slate, Quiet Sage and Dark Clay (which also turns the page dark). The Download button at the top opens a menu with the `.woff2` (web) and `.ttf` (desktop) files.
 
-The text is styled by CSS alone. The page's script streams the sample text, keeps the copyable CSS snippet in step with the palette, and asks Chromium to re-shape the reply after each keystroke (see the notes under "Use it").
+The text is styled by CSS alone. The page's script streams the sample text, runs the download menu, keeps the copyable CSS snippet in step with the palette, and asks Chromium to re-shape the reply after each keystroke (see the notes under "Use it").
 
 The sample replies live in a JSON block near the end of `index.html`. They are written so that no sentence loses its tier at a soft wrap, which is why the reply's text column has a fixed measure on phones and on desktop. If you edit them, check both widths in Chrome.
 
