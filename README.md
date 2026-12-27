@@ -50,7 +50,7 @@ It is still a bag of words. `not` is worth +2 on its own, and two weak cues such
 python3 -m http.server 8000
 ```
 
-The demo is a plain `<textarea>` set in Signal Sans, framed as a chat: a one-line question, then a reply that streams in piece by piece, so you can watch the font fade the filler and snap a question into focus as its `?` arrives. Replay streams another of the six sample replies, picked at random and never the same one twice in a row. The box is live: clicking into it stops the stream so you can type or paste your own text, and "clear it" empties it. Four dots under the reply switch `font-palette` between Muted Clay, Dusty Slate, Quiet Sage and Dark Clay (which also turns the page dark). The Download button at the top opens a menu with the `.woff2` (web) and `.ttf` (desktop) files.
+The demo is a plain `<textarea>` set in Signal Sans, framed as a chat: a one-line question, then a reply that streams in piece by piece, so you can watch the font fade the filler and snap a question into focus as its `?` arrives. Replay streams another of the six sample replies, picked at random and never the same one twice in a row. The samples read like a coding agent reporting back: a failed deploy, a flaky CI test, a migration review, a production webhook error, a route refactor and a pull request check. The box is live: clicking or tapping into it stops the stream so you can type or paste your own text, and "clear it" empties it. Only focus stops the stream. A touch that lands on the reply and becomes a scroll does not, because on a phone the reply fills most of the screen. Four dots under the reply switch `font-palette` between Muted Clay, Dusty Slate, Quiet Sage and Dark Clay (which also turns the page dark). The Download button at the top opens a menu with the `.woff2` (web) and `.ttf` (desktop) files.
 
 Under the box, a readout shows the classifier at work on whatever the box holds: one row per sentence, with the learned words the font found, their weights, the sum, and the tier. It updates as you type, paste or stream. Two example sentences next to it show weak cues adding up and strong cues cancelling.
 
@@ -66,7 +66,7 @@ The readout cannot ask the font what it did, so the page carries a copy of the w
 python3 classifier/verify_trace.py
 ```
 
-The sample replies live in a JSON block near the end of `index.html`. They are written so that no sentence changes tier at a soft wrap, which is why the reply's text column has a fixed measure on phones and on desktop. If you edit them, load the page at both widths in Chrome and Safari and look for `↳` rows in the readout.
+The sample replies live in a JSON block near the end of `index.html`. They are written so that no sentence changes tier at a soft wrap, which is why the reply's text column has a fixed measure on phones and on desktop. Each one has sentences in all three tiers, at least one where weak cues add up, and at least one where strong cues cancel. If you edit them, load the page at both widths in Chrome and Safari and look for `↳` rows in the readout.
 
 To deploy, point any static host at the repo root. On Vercel, import the repo with the "Other" preset and no build command. The canonical, `og:url` and `og:image` URLs in `index.html` are absolute and point at `https://signal-sans-beta.vercel.app/`; update those four lines when the site moves to its own domain.
 
