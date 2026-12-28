@@ -50,23 +50,27 @@ It is still a bag of words. `not` is worth +2 on its own, and two weak cues such
 python3 -m http.server 8000
 ```
 
-The demo is a plain `<textarea>` set in Signal Sans, framed as a chat: a one-line question, then a reply that streams in piece by piece, so you can watch the font fade the filler and snap a question into focus as its `?` arrives. Replay streams another of the six sample replies, picked at random and never the same one twice in a row. The samples read like a coding agent reporting back: a failed deploy, a flaky CI test, a migration review, a production webhook error, a route refactor and a pull request check. The box is live: clicking or tapping into it stops the stream so you can type or paste your own text, and "clear it" empties it. Only focus stops the stream. A touch that lands on the reply and becomes a scroll does not, because on a phone the reply fills most of the screen. Four dots under the reply switch `font-palette` between Muted Clay, Dusty Slate, Quiet Sage and Dark Clay (which also turns the page dark). The Download button at the top opens a menu with the `.woff2` (web) and `.ttf` (desktop) files.
+The demo is a plain `<textarea>` set in Signal Sans, framed as a chat: a one-line question, then a reply that streams in piece by piece, so you can watch the font fade the filler and snap a question into focus as its `?` arrives. Replay streams another of the six sample replies, picked at random and never the same one twice in a row. The samples read like a coding agent reporting back: a failed deploy, a flaky CI test, a migration review, a production webhook error, a route refactor and a pull request check. The box is live: clicking or tapping into it stops the stream so you can type or paste your own text, and "clear it" empties it. Only focus stops the stream. A touch that lands on the reply and becomes a scroll does not, because on a phone the reply fills most of the screen. A Light / Dark switch under the reply sets `font-palette` to Muted Clay or Dark Clay and turns the page to match. It starts on what your system asks for and remembers your choice. The other five palettes are still in the font. The Download button at the top opens a menu with the `.woff2` (web) and `.ttf` (desktop) files.
 
-Under the box, a readout shows the classifier at work on whatever the box holds: one row per sentence, with the learned words the font found, their weights, the sum, and the tier. It updates as you type, paste or stream. Two example sentences next to it show weak cues adding up and strong cues cancelling.
+Point at a sentence in the reply and a small note shows what the classifier made of it: the tier, the sum, and the learned words the font found with their weights, for example `Focus +3`, `need +1`, `approval +1`, `deadline +1`. A soft backing marks the sentence. The note works on whatever the box holds, while it streams and after you type or paste, and it goes away when the pointer leaves, on a press, and while you type. On a touch screen, a tap that puts the caret in a sentence shows the note for it; a scroll never does.
 
-The text is styled by CSS alone. The page's script streams the sample text, writes the readout, runs the download menu, keeps the copyable CSS snippet in step with the palette, and asks Chromium to re-shape the reply after each keystroke (see the notes under "Use it").
+Below the demo, the page has a short guide: the CSS to load the font and pick a palette for light and dark, with a Copy button, and the three commands that retrain the classifier and recompile the font.
 
-### How the readout stays honest
+The text is styled by CSS alone. The note floats over the page and the backing sits on a layer behind the textarea, so neither touches the text. The page's script streams the sample text, shows the note, runs the theme switch, the download menu and the Copy button, and asks Chromium to re-shape the reply after each keystroke (see the notes under "Use it").
 
-The readout cannot ask the font what it did, so the page carries a copy of the weights (the `model` block) and a short script (the `scorer` block) that repeats the arithmetic of the `GSUB` lookups, quirks included. It also has to know what the browser does with a sentence that wraps, because the three engines differ (see "Use it"). The page measures which way its browser behaves and marks, with a `↳` row, every wrapped line that came out in a different tier from its sentence.
+### How the note stays honest
 
-`classifier/verify_trace.py` checks the page against the font. It compares the weights in the page with `model_weights.json`, then runs the scorer and HarfBuzz over the dataset and 7,500 generated edge cases and requires the same tier for every character, the same unsafe-to-break flags, and the same result after wrapping the way Chromium and WebKit do. It needs `node` on the path.
+The note cannot ask the font what it did, so the page carries a copy of the weights (the `model` block) and a short script (the `scorer` block) that repeats the arithmetic of the `GSUB` lookups, quirks included. It also has to know what the browser does with a sentence that wraps, because the three engines differ (see "Use it"). The page measures which way its browser behaves. Where a wrapped line came out in a different tier from its sentence, that line gets a note of its own, with the sum the browser worked out for it. The same goes for text after a glyph that has no Focus or Filler form, such as an `é`, which stays Context whatever the sum.
+
+A textarea does not say where its text is either. The page keeps a hidden copy of the reply in the same font, at the same width and line height, and reads the position of each sentence from the copy.
+
+`classifier/verify_trace.py` checks the page against the font. It compares the weights in the page with `model_weights.json`, then runs the scorer and HarfBuzz over the dataset and 7,500 generated edge cases and requires the same tier for every character, with a sum behind it that selects that tier, the same unsafe-to-break flags, and the same result after wrapping the way Chromium and WebKit do. It needs `node` on the path.
 
 ```bash
 python3 classifier/verify_trace.py
 ```
 
-The sample replies live in a JSON block near the end of `index.html`. They are written so that no sentence changes tier at a soft wrap, which is why the reply's text column has a fixed measure on phones and on desktop. Each one has sentences in all three tiers, at least one where weak cues add up, and at least one where strong cues cancel. If you edit them, load the page at both widths in Chrome and Safari and look for `↳` rows in the readout.
+The sample replies live in a JSON block near the end of `index.html`. They are written so that no sentence changes tier at a soft wrap, which is why the reply's text column has a fixed measure on phones and on desktop. Each one has sentences in all three tiers, at least one where weak cues add up, and at least one where strong cues cancel. If you edit them, load the page at both widths in Chrome and Safari and hover the sentences that wrap: a note that says "After a line wrap, this browser scored this part on its own." marks one that changes tier.
 
 To deploy, point any static host at the repo root. On Vercel, import the repo with the "Other" preset and no build command. The canonical, `og:url` and `og:image` URLs in `index.html` are absolute and point at `https://signalsans.com/`; update those four lines if the domain changes.
 
@@ -113,7 +117,7 @@ Things to know:
 - `classifier/train_classifier.py` — trains and quantizes the model; writes `model_weights.json` and `eval_report.json`
 - `classifier/build_ml_font.py` — compiles `model_weights.json` and Geist into `fonts/SignalSans.*`
 - `classifier/verify_ml_font.py` — shapes the test split with HarfBuzz and benchmarks the font against the hand-coded one; writes `benchmark_report.json`
-- `classifier/verify_trace.py` — checks the demo page's readout against the font
+- `classifier/verify_trace.py` — checks the demo page's hover note against the font
 - `build_font.py` — compiles the earlier hand-coded font into `baseline/`, for the benchmark
 - `test_shape.py` — shapes sample AI messages with HarfBuzz and prints the tier of each glyph
 
@@ -139,7 +143,7 @@ python3 classifier/train_classifier.py   # writes model_weights.json, eval_repor
 python3 classifier/build_ml_font.py      # writes fonts/SignalSans.{ttf,woff2,fea}
 python3 build_font.py                    # writes the hand-coded baseline into baseline/
 python3 classifier/verify_ml_font.py     # benchmarks both; writes benchmark_report.json
-python3 classifier/verify_trace.py --sync  # copies the weights into index.html and checks the readout
+python3 classifier/verify_trace.py --sync  # copies the weights into index.html and checks the hover note
 ```
 
 To change what the font learns, edit the sentences in `classifier/build_dataset.py` and run the pipeline again. The split is seeded, so the same dataset gives the same weights and the same `.fea`. After a rebuild, update the file sizes and the glyph and lookup counts quoted in `index.html` and in this file, and check the sample replies as described under "Demo site".
