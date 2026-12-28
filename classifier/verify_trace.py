@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Check the demo page's classifier readout against the compiled font.
+"""Check the demo page's hover note against the compiled font.
 
 index.html carries a copy of the model's weights and a short script, the
 scorer, that repeats the arithmetic of the font's GSUB lookups so the page can
-show the sum behind each sentence. This script checks that the page tells the
+show the sum behind the sentence under the pointer. This script checks that the page tells the
 truth:
 
 1. The weights in the page equal classifier/model_weights.json.
    Run with --sync to copy them into the page after retraining.
 2. The scorer agrees with HarfBuzz shaping fonts/SignalSans.ttf, character for
    character, on the dataset and on generated edge cases:
-   - which characters come out in Focus and Filler glyphs,
+   - which characters come out in Focus and Filler glyphs, and that the sum
+     the page would show for each of them selects that tier,
    - which offsets HarfBuzz flags as unsafe to break before,
    - what is on screen once a browser has wrapped the text. Firefox keeps the
      first shaping. Chromium shapes a line again from its start to the next
@@ -53,16 +54,14 @@ HARNESS = """
 const { model, scorer, cases } = JSON.parse(require("fs").readFileSync(0, "utf8"));
 const score = new Function(scorer + "; return createScorer;")()(model);
 const out = cases.map(([text, wraps, lines]) => {
-  const { units, parts, unsafe } = score(text, wraps, lines);
-  const paint = Array(text.length).fill(".");
-  const put = (list) => list.forEach((u) => {
-    if (u.paint) for (let k = u.paint[0]; k < u.paint[1]; k++) paint[k] = u.tier > 0 ? "A" : "F";
+  const { parts, unsafe, shown, by } = score(text, wraps, lines);
+  // The tier the hover names for each character, and the sum it gives as
+  // the reason: a tier must come from a sum on its side of the thresholds.
+  const paint = Array.from(shown, (tier, k) => {
+    const sum = by[k] ? by[k].sum : 0;
+    if (tier > 0 ? sum < model.t_focus : tier < 0 && sum > model.t_filler) throw new Error("tier without its sum: " + JSON.stringify(text));
+    return tier > 0 ? "A" : tier < 0 ? "F" : ".";
   });
-  put(units);
-  for (const part of parts) {
-    for (let k = part.start; k < part.end; k++) paint[k] = ".";
-    put(part.units);
-  }
   return [paint.join(""), Array.from(unsafe.subarray(0, text.length), (u) => (u ? "u" : ".")).join(""), parts.map((part) => [part.start, part.end])];
 });
 process.stdout.write(JSON.stringify(out));
