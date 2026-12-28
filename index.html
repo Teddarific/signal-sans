@@ -6,6 +6,17 @@
 <title>Signal Sans — a reading-focus font for AI output</title>
 <meta name="description" content="Signal Sans is a 27 KB OpenType font that skims AI text for you. A small trained classifier, compiled into the font, fades the filler and steps the sentences that need you into focus. Zero JavaScript." />
 <meta name="theme-color" content="#FAFAFA" />
+<script>
+  // Light or dark, decided before the page is drawn: the visitor's last
+  // choice here, or else what their system asks for.
+  (() => {
+    let theme = null;
+    try { theme = localStorage.getItem("theme"); } catch {}
+    const dark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    if (dark) document.querySelector('meta[name="theme-color"]').content = "#0A0A0B";
+  })();
+</script>
 <link rel="canonical" href="https://signalsans.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Signal Sans" />
@@ -50,38 +61,26 @@
     font-display: swap;
   }
 
-  /* Four of the font's seven CPAL palettes. */
-  @font-palette-values --signal-clay  { font-family: "Signal Sans"; base-palette: 0; }
-  @font-palette-values --signal-slate { font-family: "Signal Sans"; base-palette: 1; }
-  @font-palette-values --signal-sage  { font-family: "Signal Sans"; base-palette: 2; }
+  /* Two of the font's seven CPAL palettes: one for each theme. */
+  @font-palette-values --signal-light { font-family: "Signal Sans"; base-palette: 0; }
   @font-palette-values --signal-dark  { font-family: "Signal Sans"; base-palette: 5; }
 
-  /* The page takes its colors from the selected palette. */
+  /* The page takes its colors from the theme's palette. */
   :root {
     color-scheme: light;
     --bg: #FAFAFA; --surface: #FFFFFF; --line: #EBEBEF; --line-strong: #D4D4DC;
     --text: #1A1614; --context: #57534E; --muted: #71717A; --faint: #A1A1AA;
     --anchor: #8C5A3C; --filler: #A8A29E;
-    --btn-bg: #1A1614; --btn-fg: #FFFFFF; --bubble: #F4F4F5;
+    --btn-bg: #1A1614; --btn-fg: #FFFFFF; --bubble: #F4F4F5; --mark: rgb(26 22 20 / 0.055);
     --menu: #FFFFFF; --menu-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.16);
     --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
-  :root:has(#p-slate:checked) {
-    --bg: #F8F9FB; --line: #E6EAF0; --line-strong: #D0D7E0;
-    --text: #121B28; --context: #525B66; --muted: #6B7380; --faint: #A0A8B0;
-    --anchor: #3D5F7D; --filler: #A0A8B0; --btn-bg: #121B28; --bubble: #F1F3F6;
-  }
-  :root:has(#p-sage:checked) {
-    --bg: #F8F9F8; --line: #E6EAE8; --line-strong: #D0D6D3;
-    --text: #141C19; --context: #525956; --muted: #6B736F; --faint: #A1A8A5;
-    --anchor: #3E6355; --filler: #A1A8A5; --btn-bg: #141C19; --bubble: #F1F4F2;
-  }
-  :root:has(#p-dark:checked) {
+  :root[data-theme="dark"] {
     color-scheme: dark;
     --bg: #0A0A0B; --surface: #0A0A0B; --line: #202024; --line-strong: #35353C;
     --text: #F4F4F5; --context: #94949E; --muted: #8E8E98; --faint: #52525B;
     --anchor: #C89572; --filler: #484852;
-    --btn-bg: #F4F4F5; --btn-fg: #0A0A0B; --bubble: #18181B;
+    --btn-bg: #F4F4F5; --btn-fg: #0A0A0B; --bubble: #18181B; --mark: rgb(244 244 245 / 0.085);
     --menu: #111113; --menu-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.7);
   }
 
@@ -97,7 +96,7 @@
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
   }
-  h1, p, pre { margin: 0; }
+  h1, h2, p, pre, ol, ul { margin: 0; }
   a { color: inherit; }
   button { font: inherit; letter-spacing: inherit; color: inherit; }
   code, pre, .mono { font-family: var(--mono); letter-spacing: 0; }
@@ -113,12 +112,24 @@
 
   /* Header */
   .eyebrow { font-size: 12px; line-height: 1.5; color: var(--muted); margin-bottom: 14px; }
-  .title { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
-  h1 { font-size: 44px; line-height: 1.05; font-weight: 600; letter-spacing: -0.045em; }
+  .title { display: flex; align-items: center; gap: 16px 8px; flex-wrap: wrap; }
+  h1 { margin-right: auto; font-size: 44px; line-height: 1.05; font-weight: 600; letter-spacing: -0.045em; }
   /* The lede doubles as the legend: each clause is set in the tier it names. */
   .lede { margin-top: 12px; font-size: 15.5px; line-height: 1.55; color: var(--context); text-wrap: pretty; }
   .lede .filler { color: var(--filler); font-weight: 350; }
   .lede .focus { color: var(--text); font-weight: 500; }
+
+  /* Light or dark, for the whole page: one button beside Download. It shows
+     the moon on the light page and the sun on the dark one. */
+  #theme {
+    flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0;
+    border: 1px solid var(--line-strong); border-radius: 7px; background: transparent;
+    color: var(--muted); cursor: pointer;
+  }
+  #theme svg { display: block; }
+  #theme .sun, :root[data-theme="dark"] #theme .moon { display: none; }
+  :root[data-theme="dark"] #theme .sun { display: block; }
+  @media (hover: hover) { #theme:hover { border-color: var(--muted); color: var(--text); } }
 
   /* Download: one button that opens a two-row menu. A <details>, so it opens
      without the script; the script adds outside-click and Escape. */
@@ -150,38 +161,31 @@
   .menu a:focus-visible { outline-offset: -2px; }
   .menu .format { font-size: 12.5px; color: var(--text); }
   .menu .size { font-size: 12px; font-variant-numeric: tabular-nums; }
-  @media (prefers-reduced-motion: reduce) { .dl[open] .menu { animation: none; } }
 
-  /* Demo. --measure is the width of the text column: fixed on desktop and
-     tied to the font size on phones, so the examples wrap the same way on
-     every screen in each range. */
+  /* Demo. --pad is the one inset of the card: the question's right edge,
+     both edges of the reply's text and the two ends of the strip sit on it.
+     --rows is how many lines the reply in the card runs to; the script
+     counts them for each reply, so the card fits it before it streams in. */
   .panel {
-    --size: 17px;
-    --measure: 640px;
-    --gutter: max(16px, calc((100% - var(--measure)) / 2));
-    --height: calc(13 * 1.7 * var(--size) + 48px);
+    --size: 15px;
+    --leading: 1.6;
+    --row: calc(var(--leading) * var(--size));
+    --pad: 30px;
+    --rows: 22;
     position: relative; margin-top: 30px;
     border: 1px solid var(--line); border-radius: 12px;
     background: var(--surface); overflow: hidden;
     transition: border-color 0.15s;
   }
   .panel:has(#editor:focus) { border-color: var(--line-strong); }
-  .swatches input {
-    position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none;
+  /* iOS zooms the page when a field with text under 16px takes focus. */
+  @media (pointer: coarse) {
+    .panel { --size: 16px; }
+    #prompt { font-size: 15px; }
   }
 
-  /* Replay, and the question the reply answers. */
-  .top {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px 16px;
-    padding: 20px var(--gutter) 0;
-  }
-  #replay {
-    flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 10px;
-    border: 1px solid var(--line-strong); border-radius: 7px; background: transparent;
-    font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer;
-  }
-  #replay:hover { border-color: var(--muted); }
-  #replay svg { display: block; color: var(--muted); }
+  /* The question the reply answers. */
+  .top { display: flex; justify-content: flex-end; padding: 22px var(--pad) 0; scroll-margin-top: 16px; }
   .prompt { min-width: 0; }
   #prompt {
     display: block; padding: 7px 13px; border-radius: 16px 16px 4px 16px;
@@ -191,126 +195,237 @@
   #prompt:empty::before { content: "\00a0"; }
 
   /* The reply: a native textarea, styled only by font-family and font-palette.
-     Its height fits the longest sample, so the page holds still while a reply
-     streams in. */
+     It is as tall as the reply it is about to hold, so nothing on the page
+     moves while the reply streams in. */
+  .reply { position: relative; --above: 18px; --under: 20px; }
   #editor {
-    display: block; width: 100%; height: var(--height); margin: 0; padding: 18px var(--gutter) 30px;
+    --height: calc(var(--rows) * var(--row) + var(--above) + var(--under));
+    position: relative;
+    display: block; width: 100%; height: var(--height); margin: 0; padding: var(--above) var(--pad) var(--under);
     border: 0; border-radius: 0; outline: 0; resize: none; overflow: auto;
     appearance: none; -webkit-appearance: none;
-    background: var(--surface);
+    background: transparent;
     color: var(--context);
     caret-color: var(--anchor);
     font-family: "Signal Sans", "Geist", sans-serif;
-    font-size: var(--size); line-height: 1.7; letter-spacing: 0;
-    font-palette: --signal-clay;
+    font-size: var(--size); line-height: var(--leading); letter-spacing: 0;
+    font-palette: --signal-light;
+    will-change: transform;
   }
+  :root[data-theme="dark"] #editor { font-palette: --signal-dark; }
   #editor::placeholder { color: var(--filler); opacity: 1; }
+  @supports (field-sizing: content) {
+    #editor { field-sizing: content; height: auto; min-height: var(--height); max-height: 820px; }
+  }
+  /* The reveal. While a reply streams in, its newest words come out of a
+     blur into focus. Three layers show the same text: the textarea, and two
+     blurred copies of it on top, each one run in the same font, so the font
+     shapes and colours all three alike. Every line that is still arriving
+     has a gradient in each layer's mask, --fade ems long and ending at the
+     writing: the blurrier copy shows nearest the writing, the other behind
+     it, and the textarea's own text takes over from there back. The three add
+     up to an ease-out: a word is faint and soft when it arrives, and whole
+     and sharp nine tenths of the way along the fade. One more mask layer
+     keeps the textarea's finished lines whole. The script only moves the
+     gradients: --at is where they are and --done how far down the finished
+     lines go. The hover's backing, behind the textarea, has the textarea's
+     mask, so it fades with the words it backs. None of this takes a click or
+     a touch. The textarea keeps a layer of its own all the time (will-change,
+     above), so the browser draws its text the same way with the mask as
+     without, and nothing shifts when the reveal ends. */
+  .reply { --fade: 44; --far: calc(var(--fade) * var(--size)); }
+  .live #editor, .live .marks, .veil div {
+    --each: calc(100% + var(--far)) var(--row);
+    --images: var(--ease), var(--ease), var(--ease), var(--ease), var(--ease), var(--ease), var(--ease), var(--ease), var(--ease), var(--ease), var(--ease), var(--ease),
+      linear-gradient(#000, #000);
+    --sizes: var(--each), var(--each), var(--each), var(--each), var(--each), var(--each), var(--each), var(--each), var(--each), var(--each), var(--each), var(--each),
+      100% var(--done, 0px);
+    -webkit-mask-image: var(--images); mask-image: var(--images);
+    -webkit-mask-size: var(--sizes); mask-size: var(--sizes);
+    -webkit-mask-position: var(--at, 0 -999px); mask-position: var(--at, 0 -999px);
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  }
+  .live #editor, .live .marks {
+    --ease: linear-gradient(90deg,
+      #000 calc(100% - var(--far) * 0.9),
+      rgb(0 0 0 / 0.99) calc(100% - var(--far) * 0.8),
+      rgb(0 0 0 / 0.98) calc(100% - var(--far) * 0.72),
+      rgb(0 0 0 / 0.94) calc(100% - var(--far) * 0.64),
+      rgb(0 0 0 / 0.87) calc(100% - var(--far) * 0.56),
+      rgb(0 0 0 / 0.74) calc(100% - var(--far) * 0.48),
+      rgb(0 0 0 / 0.53) calc(100% - var(--far) * 0.4),
+      rgb(0 0 0 / 0.28) calc(100% - var(--far) * 0.32),
+      rgb(0 0 0 / 0.12) calc(100% - var(--far) * 0.26),
+      rgb(0 0 0 / 0.03) calc(100% - var(--far) * 0.2),
+      transparent calc(100% - var(--far) * 0.15));
+  }
+  .veil {
+    position: absolute; inset: 0; overflow: hidden;
+    pointer-events: none; user-select: none; -webkit-user-select: none; visibility: hidden;
+  }
+  .live .veil { visibility: visible; }
+  /* A copy is only as tall as the lines that are coming up: the script sets
+     its window on them and slides the text inside to match, so the blur has
+     a few lines to work on and not the whole reply. */
+  .veil div { position: absolute; top: 0; left: 0; overflow: hidden; will-change: transform; --done: 0px; }
+  .veil p {
+    padding: var(--above) var(--pad) var(--under);
+    color: var(--context);
+    font-family: "Signal Sans", "Geist", sans-serif;
+    font-size: var(--size); line-height: var(--leading); letter-spacing: 0;
+    font-palette: --signal-light;
+    white-space: pre-wrap; overflow-wrap: break-word;
+  }
+  :root[data-theme="dark"] .veil p { font-palette: --signal-dark; }
+  .veil .soft {
+    filter: blur(1px);
+    --ease: linear-gradient(90deg,
+      transparent calc(100% - var(--far) * 0.8),
+      rgb(0 0 0 / 0.04) calc(100% - var(--far) * 0.72),
+      rgb(0 0 0 / 0.13) calc(100% - var(--far) * 0.64),
+      rgb(0 0 0 / 0.26) calc(100% - var(--far) * 0.56),
+      rgb(0 0 0 / 0.38) calc(100% - var(--far) * 0.48),
+      rgb(0 0 0 / 0.48) calc(100% - var(--far) * 0.4),
+      rgb(0 0 0 / 0.48) calc(100% - var(--far) * 0.32),
+      rgb(0 0 0 / 0.4) calc(100% - var(--far) * 0.26),
+      rgb(0 0 0 / 0.26) calc(100% - var(--far) * 0.2),
+      rgb(0 0 0 / 0.14) calc(100% - var(--far) * 0.15),
+      rgb(0 0 0 / 0.04) calc(100% - var(--far) * 0.1),
+      rgb(0 0 0 / 0.01) calc(100% - var(--far) * 0.06),
+      transparent calc(100% - var(--far) * 0.03));
+  }
+  .veil .softer {
+    filter: blur(3px);
+    --ease: linear-gradient(90deg,
+      transparent calc(100% - var(--far) * 0.4),
+      rgb(0 0 0 / 0.07) calc(100% - var(--far) * 0.32),
+      rgb(0 0 0 / 0.16) calc(100% - var(--far) * 0.26),
+      rgb(0 0 0 / 0.23) calc(100% - var(--far) * 0.2),
+      rgb(0 0 0 / 0.25) calc(100% - var(--far) * 0.15),
+      rgb(0 0 0 / 0.21) calc(100% - var(--far) * 0.1),
+      rgb(0 0 0 / 0.14) calc(100% - var(--far) * 0.06),
+      rgb(0 0 0 / 0.08) calc(100% - var(--far) * 0.03),
+      transparent);
+  }
+
   /* Never shown. The script reads from these how the browser wraps and shapes
-     the reply's text; they are set in the same font at the same size. */
+     the reply's text, and where each sentence sits; they are set in the same
+     font at the same size. */
   .mirror, .probe {
     position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none;
     font-family: "Signal Sans", "Geist", sans-serif; letter-spacing: 0;
     white-space: pre-wrap; overflow-wrap: break-word;
   }
-  .mirror { font-size: var(--size); }
+  .mirror { font-size: var(--size); line-height: var(--leading); }
   .probe { width: min-content; font-size: 40px; }
-  @supports (field-sizing: content) {
-    #editor { field-sizing: content; height: auto; min-height: var(--height); max-height: 820px; }
-  }
-  :root:has(#p-slate:checked) #editor { font-palette: --signal-slate; }
-  :root:has(#p-sage:checked) #editor  { font-palette: --signal-sage; }
-  :root:has(#p-dark:checked) #editor  { font-palette: --signal-dark; }
 
-  .meta {
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    margin-top: 10px; padding: 0 2px 0 3px; font-size: 12.5px; color: var(--muted);
+  /* The hover. The sentence under the pointer gets a soft backing, drawn on a
+     layer behind the textarea, and a note with the font's sum for it. Neither
+     touches the text. */
+  .marks {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+    opacity: 0; transition: opacity 0.1s;
   }
-  .link {
-    padding: 0; border: 0; border-radius: 2px; background: none; color: var(--context); cursor: pointer;
-    text-align: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px;
+  .marks.on { opacity: 1; }
+  .marks i { position: absolute; border-radius: 5px; background: var(--mark); }
+  .tip {
+    position: absolute; z-index: 20; top: 0; left: 0;
+    width: max-content; max-width: min(340px, calc(100vw - 16px));
+    padding: 7px 11px 8px; border: 1px solid var(--line-strong); border-radius: 9px;
+    background: var(--menu); box-shadow: var(--menu-shadow);
+    font-size: 12px; line-height: 1.5; color: var(--muted);
+    pointer-events: none; user-select: none; -webkit-user-select: none;
+    visibility: hidden; opacity: 0; transition: opacity 0.1s, visibility 0s 0.1s;
   }
-  .link:hover { color: var(--text); text-decoration-color: var(--muted); }
-  .swatches { display: flex; margin-right: -7px; }
-  .swatches label { display: block; padding: 7px; border-radius: 50%; cursor: pointer; }
-  .swatches i {
-    display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--c);
-    box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.3);
+  .tip.on { visibility: visible; opacity: 1; transition: opacity 0.12s 0.06s, visibility 0s; }
+  .tip .verdict { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 500; color: var(--text); }
+  .tip .verdict::before {
+    content: ""; flex: none; align-self: center; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--context);
   }
-  .swatches i.dark { background: #0A0A0B; box-shadow: inset 0 0 0 3.5px var(--c); }
-  .swatches input:checked + label i { outline: 1.5px solid var(--text); outline-offset: 2.5px; }
-  .swatches input:focus-visible + label { outline: 2px solid var(--text); outline-offset: -2px; }
+  .tip[data-tier="focus"] .verdict::before { background: var(--text); }
+  .tip[data-tier="filler"] .verdict::before { background: var(--filler); }
+  .tip .total { font-size: 11.5px; font-weight: 400; color: var(--context); }
+  .tip .why { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 2px; font-size: 11.5px; line-height: 1.6; }
+  .tip .why span { white-space: nowrap; }
+  .tip .why b { font-weight: 400; color: var(--text); }
+  .tip .why .none { font-family: "Geist", ui-sans-serif, system-ui, sans-serif; font-size: 12px; letter-spacing: -0.005em; }
+  .tip .aside { margin-top: 3px; text-wrap: pretty; }
+  .tip p:empty { display: none; }
 
-  /* The classifier readout: the sum the font works out for each sentence of
-     the reply, repeated by the script so that it can be read. */
-  .trace { margin-top: 24px; padding: 0 2px 0 3px; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
-  .trace p { text-wrap: pretty; }
-  .trace p + p { margin-top: 6px; }
-  .trace b { font-weight: 500; color: var(--text); }
-  .rows { margin: 14px 0 10px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .rows li {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto 2.5em 4.25em; align-items: baseline; column-gap: 14px;
-    padding: 6px 0; border-bottom: 1px solid var(--line); line-height: 1.5;
+  /* The strip under the reply: the demo's two controls, where a chat keeps
+     a reply's actions, and a hint. Replay's icon and the hint's end sit on
+     the reply's two text edges. */
+  .bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 7px var(--pad) 7px calc(var(--pad) - 9px); border-top: 1px solid var(--line);
   }
-  .rows .said { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--context); }
-  .rows [data-tier="focus"] .said { color: var(--text); font-weight: 500; }
-  .rows [data-tier="filler"] .said { color: var(--filler); font-weight: 350; }
-  .rows .sum { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 12px; max-width: 30em; font-size: 11.5px; white-space: nowrap; }
-  .rows .sum b { font-weight: 400; color: var(--context); }
-  .rows .sum .none { color: var(--faint); }
-  .rows .total { font-size: 11.5px; text-align: right; color: var(--context); }
-  .rows [data-tier="focus"] :is(.total, .tier) { color: var(--text); }
-  .rows [data-tier="focus"] .tier { font-weight: 500; }
-  /* A line or stretch of a sentence that the browser set apart from the rest. */
-  .rows li:has(+ .sub) { border-bottom-color: transparent; }
-  .rows .sub { padding-top: 0; margin-top: -3px; }
-  .rows .sub .said { padding-left: 1.5em; font-size: 12.5px; }
-  .rows .sub .said::before { content: "\21B3"; display: inline-block; width: 1.5em; margin-left: -1.5em; color: var(--faint); font-weight: 400; }
-  .rows .empty { display: block; color: var(--faint); }
-  .trace .more { margin-bottom: 10px; }
-  .trace .aside { color: var(--faint); }
+  .acts { flex: none; display: flex; gap: 2px; }
+  .bar button {
+    display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 9px;
+    border: 0; border-radius: 7px; background: transparent;
+    font-size: 13px; font-weight: 500; line-height: 1; color: var(--context); white-space: nowrap; cursor: pointer;
+  }
+  .bar button svg { display: block; color: var(--muted); }
+  .bar button:active { background: var(--bubble); color: var(--text); }
+  @media (hover: hover) { .bar button:hover { background: var(--bubble); color: var(--text); } }
+  .hint { min-width: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); text-align: right; text-wrap: balance; }
+  .on-touch { display: none; }
+  @media (hover: none) {
+    .on-hover { display: none; }
+    .on-touch { display: inline; }
+  }
 
-  /* CSS snippet */
-  .use {
-    position: relative; margin-top: 22px;
-    border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+  /* The guide: two rows, each a short note beside what to copy or run. */
+  .guide { margin-top: 44px; }
+  .guide section {
+    display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 14px 40px;
+    padding: 28px 2px 32px 3px; border-top: 1px solid var(--line);
   }
-  .use summary {
-    display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 110px 0 16px; border-radius: 11px;
-    font-size: 13px; font-weight: 500; cursor: pointer; list-style: none;
-    user-select: none; -webkit-user-select: none;
+  .guide h2 { font-size: 14px; line-height: 1.45; font-weight: 500; letter-spacing: -0.01em; }
+  .guide p { font-size: 12.5px; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
+  .guide h2 + p { margin-top: 6px; }
+  .guide b { font-weight: 500; color: var(--text); }
+  .guide code { font-size: 0.94em; color: var(--context); }
+  .guide a { text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  .guide a:hover { color: var(--text); text-decoration-color: var(--muted); }
+  .card { position: relative; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .card + p, .guide p + .card { margin-top: 14px; }
+  .guide p + p { margin-top: 8px; }
+  #snippet {
+    padding: 15px 18px 17px; overflow-x: auto;
+    font-size: 12.5px; line-height: 1.7; color: var(--context); tab-size: 2;
   }
-  .use summary::-webkit-details-marker { display: none; }
-  .use summary svg { flex: none; color: var(--muted); }
-  .use summary b { flex: none; font-weight: 500; white-space: nowrap; }
-  .use details[open] summary svg { transform: rotate(90deg); }
-  .use summary .with { min-width: 0; font-weight: 400; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #snippet .c { color: var(--faint); }
   #copy {
-    position: absolute; top: 8px; right: 9px; height: 30px; min-width: 78px; padding: 0 11px;
+    position: absolute; top: 9px; right: 9px; height: 28px; min-width: 66px; padding: 0 10px;
     border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface);
     font-size: 12.5px; font-weight: 500; cursor: pointer;
   }
   #copy:hover { border-color: var(--muted); }
-  #snippet {
-    padding: 18px 20px 20px; border-top: 1px solid var(--line); overflow-x: auto;
-    font-size: 12.5px; line-height: 1.75; color: var(--context); tab-size: 2;
+  .steps { padding: 0; list-style: none; counter-reset: step; }
+  .steps li {
+    display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: baseline;
+    padding: 11px 16px 12px; counter-increment: step;
   }
-  #snippet .c { color: var(--faint); }
+  .steps li + li { border-top: 1px solid var(--line); }
+  .steps li::before { content: counter(step); font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
+  .steps li > code { display: block; overflow-x: auto; font-size: 12.5px; line-height: 1.6; color: var(--text); white-space: nowrap; }
+  .steps p { grid-column: 2; margin-top: 2px; }
 
-  /* Footer note */
-  .note {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 14px 36px;
-    margin-top: 26px; padding: 0 2px; font-size: 12.5px; line-height: 1.65; color: var(--muted);
+  footer {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px;
+    padding: 18px 2px 0 3px; border-top: 1px solid var(--line);
+    font-size: 11.5px; line-height: 1.65; color: var(--faint);
   }
-  .note b { font-weight: 500; color: var(--text); }
-  .note a { text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
-  .note a:hover { color: var(--text); }
-  .note .mono {
-    grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px;
-    font-size: 11.5px; color: var(--faint);
+  footer a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+  footer svg { display: block; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dl[open] .menu { animation: none; }
+    .marks, .tip, .tip.on { transition: none; }
   }
-  .note .mono a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; }
-  .note .mono a:hover { color: var(--text); }
-  .note .mono svg { display: block; }
 
   @media (max-width: 723px) {
     .wrap { padding-top: 30px; padding-bottom: 40px; }
@@ -319,45 +434,38 @@
     h1 { font-size: 38px; }
     .lede { margin-top: 10px; font-size: 15px; }
     .dl summary { height: 38px; }
+    #theme { width: 38px; height: 38px; }
     .menu a { padding: 13px 10px; }
 
-    .panel { --gutter: 24px; --height: calc(17 * 1.65 * var(--size) + 40px); margin-top: 24px; }
+    .panel { --pad: 20px; --rows: 31; margin-top: 24px; }
     .top { padding-top: 16px; }
-    #replay { height: 34px; }
-    #editor { padding-top: 16px; padding-bottom: 24px; line-height: 1.65; }
+    .reply { --above: 16px; --under: 18px; }
+    .bar { padding-top: 6px; padding-bottom: 6px; }
+    .bar button { height: 34px; }
+    .hint .wide { display: none; }
     @supports (field-sizing: content) {
       #editor { max-height: none; }
     }
-    .swatches { margin-right: -9px; }
-    .swatches label { padding: 9px; }
-    .trace { margin-top: 18px; }
-    .use { margin-top: 20px; }
-    #snippet { padding: 16px; font-size: 12px; }
-    .note { grid-template-columns: 1fr; margin-top: 22px; }
+    .guide { margin-top: 34px; }
+    .guide section { grid-template-columns: minmax(0, 1fr); padding: 22px 2px 26px 3px; }
+    #snippet { padding: 14px 16px 16px; font-size: clamp(11px, 3.05vw, 12px); }
+    .steps li { grid-template-columns: 18px minmax(0, 1fr); padding: 11px 14px 12px; }
+    .steps li > code { font-size: clamp(11px, 3.05vw, 12px); }
   }
-  /* Phones: the text grows with the screen so that a line always holds the
-     same words, from 360px to 444px wide. */
   @media (max-width: 444px) {
-    .panel {
-      --size: clamp(16px, calc((100vw - 72px) / 19.0625), 18px);
-      --measure: calc(var(--size) * 19.0625);
-      --gutter: max(10px, calc((100% - var(--measure)) / 2));
-    }
+    .bar { gap: 8px; padding-left: calc(var(--pad) - 8px); }
+    .bar button { padding: 0 8px; }
+    .hint { font-size: 12px; }
   }
-  /* Narrow screens: the button drops below the lede, and Replay sits on its
-     own line above the question, so a long question still fits on one line. */
+  /* Narrow screens: the theme button stays beside the title and Download
+     drops below the lede. */
   @media (max-width: 520px) {
-    header { display: flex; flex-direction: column; }
+    header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
     .title { display: contents; }
-    .links { order: 1; margin-top: 18px; }
+    .eyebrow, .lede, .links { grid-column: 1 / -1; }
+    .lede { order: 1; }
+    .links { order: 2; justify-self: start; margin-top: 18px; }
     .menu { left: 0; right: auto; }
-    .top { flex-direction: column; align-items: flex-end; }
-    #replay { align-self: flex-start; }
-    /* The readout stacks: the sentence and its tier, then the sum under them. */
-    .rows li { grid-template-columns: minmax(0, 1fr) auto; gap: 1px 14px; }
-    .rows .tier { grid-area: 1 / 2; text-align: right; }
-    .rows .sum { grid-area: 2 / 1; justify-content: flex-start; max-width: none; }
-    .rows .total { grid-area: 2 / 2; }
   }
 </style>
 </head>
@@ -367,6 +475,10 @@
     <p class="eyebrow mono">Pure OpenType · GSUB + COLR/CPAL · Zero JavaScript</p>
     <div class="title">
       <h1>Signal Sans</h1>
+      <button id="theme" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg class="moon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>
+        <svg class="sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+      </button>
       <nav class="links" aria-label="Get the font">
         <details class="dl" id="download">
           <summary>Download<svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.75 5 6.75 8 3.75"/></svg></summary>
@@ -382,82 +494,108 @@
 
   <section class="panel" aria-label="Demo">
     <div class="top">
-      <button id="replay" type="button" title="Stream another reply">
-        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>Replay</button>
       <p class="prompt"><span class="sr">You asked: </span><span id="prompt"></span></p>
     </div>
-    <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Type or paste any AI response to see the font classify it live…" aria-label="AI reply, set in Signal Sans. Type in it or paste your own."></textarea>
-    <div class="mirror" id="mirror" aria-hidden="true"></div>
+    <div class="reply">
+      <div class="marks" id="marks" aria-hidden="true"></div>
+      <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Type or paste any AI response to see the font classify it live…" aria-label="AI reply, set in Signal Sans. Type in it or paste your own."></textarea>
+      <div class="veil" id="veil" aria-hidden="true"><div class="soft"><p></p></div><div class="softer"><p></p></div></div>
+      <div class="mirror" id="mirror" aria-hidden="true"></div>
+    </div>
+    <div class="bar">
+      <div class="acts">
+        <button id="replay" type="button" title="Stream another reply">
+          <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>Replay</button>
+        <button id="clear" type="button" title="Empty the reply and type your own">Clear</button>
+      </div>
+      <p class="hint"><span class="on-hover">Hover</span><span class="on-touch">Tap</span> a sentence for its score<span class="wide">, or type your own</span>.</p>
+    </div>
     <div class="probe" id="probe" aria-hidden="true"></div>
   </section>
 
-  <div class="meta">
-    <p>This is a live text box. Type in it, paste your own, or <button class="link" id="clear" type="button">clear it</button>.</p>
-    <div class="swatches" role="radiogroup" aria-label="Palette">
-      <input type="radio" name="palette" id="p-clay" value="clay" checked /><label for="p-clay" title="Muted Clay"><i style="--c:#8C5A3C"></i><span class="sr">Muted Clay</span></label>
-      <input type="radio" name="palette" id="p-slate" value="slate" /><label for="p-slate" title="Dusty Slate"><i style="--c:#3D5F7D"></i><span class="sr">Dusty Slate</span></label>
-      <input type="radio" name="palette" id="p-sage" value="sage" /><label for="p-sage" title="Quiet Sage"><i style="--c:#3E6355"></i><span class="sr">Quiet Sage</span></label>
-      <input type="radio" name="palette" id="p-dark" value="dark" /><label for="p-dark" title="Dark Clay"><i class="dark" style="--c:#C89572"></i><span class="sr">Dark Clay</span></label>
-    </div>
-  </div>
-
-  <section class="trace" aria-label="The classifier at work">
-    <p><b>The font is running a classifier.</b> A Lasso model with 71 learned words and phrases, each quantized to a weight from −3 to +3, is compiled into its OpenType <code>GSUB</code> table. As the browser shapes a sentence, the font adds up the weights it finds: +2 or more sets the sentence in Focus, −2 or less in Filler. No JavaScript styles the text.</p>
-    <p>Here is that sum for each sentence in the box. Try one where small cues add up: <button class="link" type="button" data-try="We need your approval by the deadline.">We need your approval by the deadline.</button> Or one where they cancel: <button class="link" type="button" data-try="Warning: glad this worked smoothly.">Warning: glad this worked smoothly.</button></p>
-    <ol class="rows" id="rows"></ol>
-    <p class="more" id="more" hidden><button class="link" type="button"></button></p>
-    <p class="aside" id="wrapped" hidden>↳ A wrapped line that this browser shaped on its own, so the font scored it without the rest of its sentence.</p>
-    <p class="aside">This readout is a script repeating the font's sum so you can see it. It only reads the text. The reply is styled by the font alone.</p>
-  </section>
-
-  <section class="use" aria-label="Use it with CSS">
-    <details>
-      <summary>
-        <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 1.5 7 5 3.5 8.5"/></svg>
-        <b>Use it with CSS</b><span class="with" id="with">· Muted Clay</span>
-      </summary>
-      <pre id="snippet" tabindex="0" translate="no">@font-face {
+  <div class="guide">
+    <section aria-labelledby="use-css">
+      <div>
+        <h2 id="use-css">Use it with CSS</h2>
+        <p>Load the font, pick a palette, and set your AI output in it. No script, no extra markup.</p>
+      </div>
+      <div>
+        <div class="card">
+          <pre id="snippet" tabindex="0" translate="no">@font-face {
   font-family: "Signal Sans";
   src: url("/fonts/SignalSans.woff2")
        format("woff2");
 }
 
-@font-palette-values --signal {
+@font-palette-values --signal-light {
   font-family: "Signal Sans";
   base-palette: 0; <span class="c">/* Muted Clay */</span>
-  <span class="c">/* Optional: your own anchor tint
-     override-colors: 2 #5B6BC0; */</span>
+}
+@font-palette-values --signal-dark {
+  font-family: "Signal Sans";
+  base-palette: 5; <span class="c">/* Dark Clay */</span>
 }
 
 .ai-output {
   font-family: "Signal Sans", sans-serif;
-  font-palette: --signal;
+  font-palette: --signal-light;
   color: #57534E; <span class="c">/* Context tier */</span>
-  letter-spacing: 0; <span class="c">/* tracking turns calt off */</span>
-}</pre>
-    </details>
-    <button id="copy" type="button" aria-live="polite">Copy CSS</button>
-  </section>
+  letter-spacing: 0;
+}
 
-  <footer class="note">
-    <p><b>How it works.</b> One 27 KB <code>.woff2</code> holds three <a href="https://vercel.com/font" target="_blank" rel="noopener">Geist</a> weights: Filler 350, Context 400, Focus 500. As the browser shapes the text, 35 GSUB lookups tag the learned words, keep a running sum in the glyphs themselves, and carry the result across the sentence. Seven CPAL palettes supply the ink.</p>
-    <p><b>Honest limits.</b> The model learned from 918 labelled English sentences and counts words, not meaning, so it will sometimes miss or misfire. Browsers also shape text in pieces: a long sentence can change tier after a soft wrap, and a phrase typed one key at a time can be missed until the text is shaped again, which this page asks for as you type.</p>
-    <p class="mono">
-      <span>Geist 350 / 400 / 500 · 837 glyphs · 35 lookups · 7 palettes · SIL OFL 1.1</span>
-      <a href="https://github.com/Teddarific/signal-sans" target="_blank" rel="noopener"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
-    </p>
+@media (prefers-color-scheme: dark) {
+  .ai-output {
+    font-palette: --signal-dark;
+    color: #94949E;
+  }
+}</pre>
+          <button id="copy" type="button" aria-live="polite">Copy</button>
+        </div>
+        <p><b>Palettes.</b> Focus, Filler and the anchor tint come from the palette; Context takes your <code>color</code>. Seven ship in the font: 0&nbsp;Muted Clay, 1&nbsp;Dusty Slate, 2&nbsp;Quiet Sage, 3&nbsp;Pure Ink, 4&nbsp;Whisper, 5&nbsp;Dark Clay, 6&nbsp;Dark Slate. For your own ink, add <code>override-colors</code> to a palette.</p>
+        <p><b>Tracking.</b> Keep <code>letter-spacing</code> at <code>0</code>. In Chromium any other value turns contextual alternates off, and the tiers with them.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="tune">
+      <div>
+        <h2 id="tune">Tune the classifier</h2>
+        <p>The tiers come from a small trained model inside the font. To change what fades and what stands out, retrain it and recompile.</p>
+      </div>
+      <div>
+        <p>A Lasso regression learns 71 words and phrases from 918 labelled sentences and gives each a whole-number weight from −3 to +3. Those weights are compiled into the font's OpenType <code>GSUB</code> table, so the browser adds them up as it shapes each sentence: <b>+2 or more is Focus, −2 or less is Filler</b>, and the rest stays Context. It counts words, not meaning, so it will sometimes misfire.</p>
+        <ol class="card steps">
+          <li><code>python3 classifier/build_dataset.py</code><p>Edit the labelled sentences in this script first: your own filler, your own warnings.</p></li>
+          <li><code>python3 classifier/train_classifier.py</code><p>Fits the model, rounds the weights, tunes both thresholds, and writes <code>model_weights.json</code>.</p></li>
+          <li><code>python3 classifier/build_ml_font.py</code><p>Compiles the weights into <code>GSUB</code> lookups on top of Geist and writes <code>fonts/SignalSans.woff2</code>.</p></li>
+        </ol>
+        <p>Setup, the Geist source and the checks are in the <a href="https://github.com/Teddarific/signal-sans#retraining-and-recompiling" target="_blank" rel="noopener">README</a>.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="mono">
+    <span>Geist 350 / 400 / 500 · 837 glyphs · 35 lookups · 7 palettes · SIL OFL 1.1</span>
+    <a href="https://github.com/Teddarific/signal-sans" target="_blank" rel="noopener"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
   </footer>
 </main>
+
+<!-- The note the hover shows. The script fills it and moves it; it sits
+     outside the demo, so the panel cannot clip it. -->
+<div class="tip" id="tip" aria-hidden="true">
+  <p class="verdict"></p>
+  <p class="why mono"></p>
+  <p class="aside"></p>
+</div>
 
 <!-- The sample replies. Replay streams one of them at random. -->
 <script type="application/json" id="replies">
 [
-  {"prompt": "Why did the deploy fail?", "reply": "Found it! The build is fine, and the crash happens at boot.\n\nI can see why the retry failed too: `DATABASE_URL` is set for Preview but never for Production, so Prisma throws as soon as the server starts. The last green deploy was `a41f9c2`, a day before the env vars were split.\n\nIt will fail on the next deploy as well. Please add the variable first.\n\nWant me to redeploy once it's set?"},
-  {"prompt": "The checkout test is flaky in CI.", "reply": "You're absolutely right! The spec was racing the `/cart` response.\n\nHere's what I changed:\n- `checkout.spec.ts` awaits `/cart`\n- `useCart.ts` cancels stale requests\n- 4 new tests for rapid add and remove\n\nGood news: the spec ran 50 times and nothing failed!\n\nBut `billing.spec.ts` failed twice in CI. Please check it before you merge.\n\nWant me to look into that one next?"},
-  {"prompt": "Can you review this migration?", "reply": "Happy to! I read `0042_order_status.sql` line by line.\n\nOverall it's solid, with one warning. It adds a `status` column to `orders`, backfills it from `shipped_at` in batches of 10k, and drops `shipped_at` in the same step. The down migration reverses all three.\n\nWarning: the drop breaks the live API. Requests will fail on the next deploy.\n\nShould I move the drop to a later PR?\n\nFeel free to send the next one over."},
-  {"prompt": "Stripe webhooks are 500ing in prod.", "reply": "Thanks for flagging this. I pulled the last 200 Sentry events.\n\nHere's the line that failed:\n`webhook.ts:41  org = meta.orgId.trim()`\n\n`orgId` is undefined for customers created before March. The handler adds the credits first and throws after, so Stripe keeps retrying.\n\nImportant: retries keep adding credits. Please pause the endpoint first.\n\nShould I make it idempotent?\n\nHappy to walk through any of it."},
-  {"prompt": "Move /api/orders to the app router.", "reply": "Done! `/api/orders` now lives in the app router.\n\nThe handler moved from `pages/api/orders.ts` to `app/api/orders/route.ts`, and a Zod schema validates the query. The old route got its session check from `withAuth`, which the app router skips. All 48 route tests pass, nothing failed!\n\nBut auth is missing on the new route. Please don't merge until it's back.\n\nWant me to add the session check?"},
-  {"prompt": "Is this PR safe to merge?", "reply": "Short answer: not yet.\n\nI read all 14 files (+312, -97). Most of the diff is the rename from `Account` to `Workspace`, which is mechanical, and CI is green. One nit in `utils.ts`: a stray `console.log`. That's not a blocker, just noise.\n\nCritical: `refund.ts` can refund twice. Line 88 retries with no idempotency key.\n\nWant me to push a fix to this branch?\n\nLet me know if you'd like more detail!"}
+  {"prompt": "Fix the failing production deploy.", "reply": "Found it, and it's not the build! The crash came at boot, after a green build.\n\n`DATABASE_URL` was set for Preview but never for Production, so Prisma threw as soon as the server started. Preview kept working, which is why CI stayed green. The last good deploy was `a41f9c2`, a day before the env vars were split.\n\nHere's what I changed:\n- `src/env.ts` validates every variable at startup with Zod\n- `prisma/client.ts` reads its URL from `env.ts`\n- `.env.example` lists all 9 variables\n- `health.ts` reports which ones are unset, never their values\n- `deploy.yml` runs `pnpm check:env` as its first step\n\n`pnpm typecheck` is clean and all 212 tests pass, 5 of them new in `env.test.ts`. A Preview deploy of this branch booted in 4.1s, and `/api/health` returns 200.\n\nPlease add the variable in Vercel.\nProduction cannot boot without it.\n\nWant me to redeploy once it's set?\n\nHappy to walk through any of it."},
+  {"prompt": "The checkout test is flaky in CI.", "reply": "You're absolutely right! The spec was racing the `/cart` response.\n\nThe test clicked Pay while `useCart` was still fetching, so the total was sometimes stale. Throttled to Slow 3G, it broke locally in 7 of 20 runs, always at the same assertion on the order total.\n\nHere's what I changed:\n- `checkout.spec.ts` awaits the `/cart` response, then clicks Pay\n- `useCart.ts` cancels stale requests with an `AbortController`\n- `cart.test.ts` has 4 new tests for rapid add and remove\n- `playwright.config.ts` keeps retries at 0, so flakes stay visible\n- `ci.yml` uploads the Playwright trace when a spec breaks\n\nGood news: the spec ran 50 times in a row and nothing failed! The full suite is green too, with 318 tests in 2m 41s.\n\nNo new dependencies, and the lockfile is untouched.\n\nBut `billing.spec.ts` failed twice.\nPlease check it before you merge.\n\nWant me to look into that next?"},
+  {"prompt": "Add a status column to orders.", "reply": "Done! The migration is written and tested against a copy of staging.\n\nHere's what I changed:\n- `0042_order_status.sql` adds `orders.status` as a nullable enum\n- `backfill_status.ts` fills it from `shipped_at` in batches of 10k\n- `order.model.ts` and 6 queries read `status` now\n- `api/orders.ts` returns `status` in its payload\n- `0043_drop_shipped_at.sql` drops the old column\n- `orders.test.ts` covers the enum and the backfill\n\nThe backfill took 3m 12s for 2.4M rows, and the down migrations restore all three steps. `pnpm test` passes with 184 tests, 9 of them new. The deploy order is `0042`, the backfill, then `0043`, and each step is safe to rerun.\n\nOverall it's solid, with one warning.\n\nWarning: `0043` breaks the live API.\nReads will fail on the next deploy.\n\nShould I drop it in a later PR?\n\nFeel free to send the next one over."},
+  {"prompt": "Stripe webhooks are 500ing in prod.", "reply": "Thanks for flagging this. I pulled the last 200 Sentry events.\n\nHere's the line that failed:\n`webhook.ts:41  org = meta.orgId.trim()`\n\n`orgId` is undefined for customers created before March. The handler added the credits first and threw after, so Stripe kept retrying and 37 accounts were credited twice.\n\nWhat I changed:\n- `webhook.ts` looks the org up by `stripeCustomerId` when `orgId` is absent\n- `credits.ts` writes in one transaction, keyed by the Stripe event\n- `scripts/refund-doubles.ts` lists the 37 accounts, dry run only\n\nAll 96 tests pass, 6 of them new, and a replayed event from Tuesday returns 200. The fix is in PR #482, unmerged.\n\nImportant: retries still add credits.\nPlease pause the endpoint first.\n\nShould I run the refund script?\n\nNo problem if you'd rather wait."},
+  {"prompt": "Move /api/orders to the app router.", "reply": "Done! `/api/orders` now lives in the app router.\n\nThe handler moved from `pages/api/orders.ts` to `app/api/orders/route.ts`, and a Zod schema validates the query. `GET` and `POST` keep their response shapes, so the mobile client is unaffected.\n\nFiles touched:\n- `app/api/orders/route.ts`, new\n- `lib/orders/schema.ts`, new\n- `pages/api/orders.ts`, deleted\n- `next.config.js`, one rewrite removed\n- `orders.test.ts`, 48 tests ported\n\nAll 48 route tests pass, nothing failed! `pnpm build` is clean, and p95 latency in Preview is 41ms, down from 58ms.\n\nThe old route got its session check from `withAuth`, which the app router skips.\n\nAuth is missing on the new route.\nPlease don't merge until it's back.\n\nShould I add the session check?"},
+  {"prompt": "Is PR #214 safe to merge?", "reply": "Short answer: not yet.\n\nI read all 14 files (+312, -97) and ran the branch locally. Most of the diff is the rename from `Account` to `Workspace`, which is mechanical: 11 files and no logic changes.\n\nChecks:\n- `pnpm typecheck` and `pnpm lint` are clean\n- all 204 tests pass, and CI is green\n- `0051_workspaces.sql` runs up and down on a staging copy\n\nTwo nits, both fixed in `c3e91f0`:\n- `utils.ts` had a stray `console.log`\n- `workspace.test.ts` still imported the old `Account` fixture\n\nGlad to say those are not blockers.\n\nCritical: `refund.ts` can run twice. Line 88 retries with no idempotency key, so one click can refund a customer two times.\n\nWant me to push the fix here?\n\nLet me know if you'd like details!"}
 ]
 </script>
 
@@ -481,7 +619,7 @@
 
 <script id="scorer">
   // A plain-script copy of the arithmetic in the font's GSUB lookups, so the
-  // page can show its working. It follows fonts/SignalSans.fea step by step,
+  // hover can show the font's working. It follows fonts/SignalSans.fea step by step,
   // quirks included, and classifier/verify_trace.py checks it against HarfBuzz.
   const createScorer = (model) => {
     const { weights, state_min: min, state_max: max, t_focus: focus, t_filler: filler } = model;
@@ -591,7 +729,9 @@
     // wraps: the offsets where a soft-wrapped line starts. Pass them for a
     // browser that shapes wrapped text again, with lines = true if it shapes
     // every line on its own. Returns the sentences as first shaped (units),
-    // and the stretches the browser then shapes again (parts).
+    // the stretches the browser then shapes again (parts), and what is on
+    // screen after both: the tier of each character (shown) and the sentence
+    // or stretch whose sum set it (by).
     return (text, wraps = [], lines = false) => {
       const units = [];
       const parts = [];
@@ -633,33 +773,41 @@
         }
         from = to + 1;
       }
-      return { units, parts, unsafe };
+      const shown = new Int8Array(text.length);
+      const by = new Array(text.length).fill(null);
+      const put = (unit) => {
+        for (let k = unit.start; k < unit.end; k++) {
+          by[k] = unit;
+          shown[k] = unit.paint && k >= unit.paint[0] && k < unit.paint[1] ? unit.tier : 0;
+        }
+      };
+      units.forEach(put);
+      parts.forEach((part) => part.units.forEach(put));
+      return { units, parts, unsafe, shown, by };
     };
   };
 </script>
 
 <script>
   // This script never styles the text. It streams a sample reply into the
-  // textarea, the way a chat app would, writes the classifier readout under
-  // it, runs the download menu, and keeps the CSS snippet in step with the
-  // palette.
+  // textarea, the way a chat app would, shows the font's sum for the sentence
+  // under the pointer, and runs the theme switch, the download menu and the
+  // Copy button.
   (() => {
     const $ = (id) => document.getElementById(id);
     const editor = $("editor");
-    const copy = $("copy");
-
-    const PALETTES = {
-      clay:  { index: 0, name: "Muted Clay",  context: "#57534E" },
-      slate: { index: 1, name: "Dusty Slate", context: "#525B66" },
-      sage:  { index: 2, name: "Quiet Sage",  context: "#525956" },
-      dark:  { index: 5, name: "Dark Clay",   context: "#94949E" },
-    };
 
     const replies = JSON.parse($("replies").textContent);
     const placeholder = editor.placeholder;
+    const panel = document.querySelector(".panel");
+    const box = document.querySelector(".reply");
+    const veil = $("veil");
+    const copies = [...veil.children];
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
     let queue = [];
     let last = -1;
     let frame = 0;
+    let sample = null;
 
     // A shuffled run through all the samples, never the same one twice in a row.
     const next = () => {
@@ -678,10 +826,55 @@
     // Words arrive whole and long words in pieces, roughly like model tokens.
     const tokenize = (text) => text.match(/\s*\S+/g).flatMap((word) => word.match(/^\s*\S{1,7}$|\s*\S{1,4}/g));
 
+    // The card is as tall as the reply it is about to hold: count the lines
+    // the whole reply runs to at this width before its first word shows.
+    const fit = () => {
+      if (!sample) return;
+      copyOut(sample.reply);
+      panel.style.setProperty("--rows", Math.max(1, Math.round(mirror.getBoundingClientRect().height / leading)));
+      model = null;
+    };
+
+    // The end of a stream, or the visitor taking the reply over: the reveal
+    // goes at once and every word that has arrived is on show, sharp.
     const stop = () => {
       cancelAnimationFrame(frame);
       frame = 0;
       editor.placeholder = placeholder;
+      box.classList.remove("live");
+      for (const copy of copies) copy.firstChild.textContent = "";
+    };
+
+    // The most lines that can be coming up at once: the masks have a gradient
+    // for each.
+    const MOST = 12;
+
+    // Where a character sits in the copy of the reply: its line, and how far
+    // along the line the given part of it reaches.
+    const locate = (node, k, part) => {
+      range.setStart(node, k);
+      range.setEnd(node, k + 1);
+      const letter = range.getClientRects()[0];
+      if (!letter) return null;
+      const origin = mirror.getBoundingClientRect();
+      return {
+        row: Math.round(((letter.top + letter.bottom) / 2 - origin.top) / leading - 0.5),
+        x: letter.left - origin.left + letter.width * part,
+      };
+    };
+
+    // Where the writing has got to: the line it is on, and how far along
+    // that line. `head` counts characters, and its fraction is how much of
+    // the last one is in.
+    const spot = (node, text, head) => {
+      let k = Math.ceil(head) - 1;
+      if (k < 0 || !node) return { row: 0, x: 0 };
+      // On a line break, the writing is at the start of the line after it.
+      let breaks = 0;
+      while (k >= 0 && text[k] === "\n") { k--; breaks++; }
+      if (k < 0) return { row: breaks, x: 0 };
+      const place = locate(node, k, breaks ? 1 : head - k) || { row: 0, x: 0 };
+      return breaks ? { row: place.row + breaks, x: 0 } : place;
     };
 
     const play = () => {
@@ -689,56 +882,142 @@
       // A reply streams into a box that nobody is typing in, so reaching for
       // the box later always focuses it, and that is what ends the stream.
       editor.blur();
-      const { prompt, reply } = next();
+      sample = next();
+      const { prompt, reply } = sample;
       const tokens = tokenize(reply);
       $("prompt").textContent = prompt;
       editor.placeholder = "";
       editor.value = "";
       editor.scrollTop = 0;
+      fit();
+      changed();
 
+      // With reduced motion the words just arrive, with no reveal.
+      const smooth = !still.matches;
+      const fade = parseFloat(getComputedStyle(box).getPropertyValue("--fade")) * parseFloat(getComputedStyle(editor).fontSize);
+      // The lines that are still coming up, top to bottom, each with the
+      // edge its gradients end at: where the writing is, or was.
+      const strips = [];
+      // How far the text on each line reaches, for the lines the head has been on.
+      const ends = [];
+      let seen = 0;
+      let active = null;
+      let pace = 2;
+      box.style.removeProperty("--at");
+      box.style.removeProperty("--done");
+      veil.style.removeProperty("--at");
+      if (smooth) box.classList.add("live");
+
+      // Tokens arrive in small bursts, the way a model sends them. The head
+      // of the reveal runs after them at an even pace, so the words come up
+      // in one smooth motion however unevenly they came in.
       let shown = 0;
-      let text = "";
+      let arrived = 0;
+      let head = 0;
       let clock = 0;
-      let due = 500;
+      let due = 350;
       let before = performance.now();
       const tick = (now) => {
         // Count only time on screen, so a background tab picks up where it left off.
-        clock += Math.min(now - before, 100);
+        const elapsed = Math.min(now - before, 100);
+        clock += elapsed;
         before = now;
-        const length = text.length;
         while (shown < tokens.length && clock >= due) {
           const token = tokens[shown++];
-          text += token;
-          due += 20 + Math.random() * 24 + (token.startsWith("\n\n") ? 160 : 0);
+          arrived += token.length;
+          due += 9 + Math.random() * 9 + (token.startsWith("\n\n") ? 70 : 0);
         }
-        if (text.length > length) {
-          editor.value = text;
-          refresh();
-          // Where the textarea cannot grow, follow the reply like a chat does.
-          if (editor.scrollHeight > editor.clientHeight) editor.scrollTop = editor.scrollHeight;
+        head = smooth ? Math.min(arrived, head + Math.max(0.1, (arrived - head) / 100) * elapsed) : arrived;
+
+        // The textarea holds the reply up to the end of the word the head is
+        // in. The font shapes a word once, whole, before any of it shows, and
+        // never sees text that is not on its way in.
+        if (head > 0) {
+          let to = Math.ceil(head);
+          if (/\S/.test(reply[to - 1])) while (to < reply.length && /\S/.test(reply[to])) to++;
+          if (to > editor.value.length) {
+            editor.value = reply.slice(0, to);
+            if (smooth) for (const copy of copies) copy.firstChild.textContent = editor.value;
+            changed();
+            // Where the textarea cannot grow, follow the reply like a chat does.
+            if (editor.scrollHeight > editor.clientHeight) editor.scrollTop = editor.scrollHeight;
+          }
         }
-        if (shown < tokens.length) frame = requestAnimationFrame(tick);
+        const ended = head >= reply.length;
+        if (!smooth) {
+          if (ended) stop();
+          else frame = requestAnimationFrame(tick);
+          return;
+        }
+
+        const text = editor.value;
+        const node = mirror.textContent === text && wide === editor.clientWidth ? mirror.firstChild : copyOut(text);
+        for (const to = Math.ceil(head); seen < to; seen++) {
+          const place = /\s/.test(text[seen]) ? null : locate(node, seen, 1);
+          if (place) ends[place.row] = Math.max(ends[place.row] || 0, place.x);
+        }
+        const { row, x } = spot(node, text, head);
+        if (ended) {
+          active = null;
+        } else if (!active || active.row !== row) {
+          // A short line the head crossed in one frame comes up from its start.
+          for (let line = active ? active.row + 1 : 0; line < row; line++) if (ends[line]) strips.push({ row: line, edge: 0 });
+          strips.push(active = { row, edge: x });
+        }
+        // The edge eases after the head, so it moves evenly over wide letters
+        // and narrow ones alike.
+        if (active) {
+          const next = active.edge + (x - active.edge) * (1 - Math.exp(-elapsed / 70));
+          if (next > active.edge && elapsed > 0) pace += (Math.min((next - active.edge) / elapsed, 4) - pace) * 0.2;
+          active.edge = next;
+        }
+        // A line the head has left keeps coming into focus at the pace the
+        // head had. Lines finish from the top, once the fade is clear of
+        // their last word.
+        for (const strip of strips) if (strip !== active) strip.edge += Math.max(pace, 1.6) * elapsed;
+        while (strips.length && strips[0] !== active && (strips[0].edge - fade >= (ends[strips[0].row] || 0) || strips.length > MOST)) strips.shift();
+
+        // The textarea's mask, and the window of each copy: the lines from
+        // the first that is still coming up down to the one being written.
+        const scrolled = editor.scrollTop;
+        const first = strips.length ? strips[0].row : row;
+        const at = (span, up) => {
+          const list = strips.map((strip) => `${(inset.left + strip.edge - span).toFixed(2)}px ${strip.row * leading - up}px`);
+          while (list.length < MOST) list.push("0 -999px");
+          return list.join(",") + ",0 0";
+        };
+        box.style.setProperty("--at", at(editor.offsetWidth + fade, scrolled - inset.top));
+        box.style.setProperty("--done", `${strips.length ? inset.top + first * leading - scrolled : editor.offsetHeight}px`);
+        veil.style.setProperty("--at", at(editor.clientWidth + fade, first * leading));
+        const down = inset.top + first * leading;
+        for (const copy of copies) {
+          copy.style.width = `${editor.clientWidth}px`;
+          copy.style.height = `${(row - first + 1) * leading}px`;
+          copy.style.transform = `translate3d(0,${down - scrolled}px,0)`;
+          copy.firstChild.style.transform = `translateY(${-down}px)`;
+        }
+
+        if (!ended || strips.length) frame = requestAnimationFrame(tick);
         else stop();
       };
       frame = requestAnimationFrame(tick);
     };
 
-    $("replay").addEventListener("click", play);
+    // Replay sits at the foot of the card, and on a phone that is more than a
+    // screen below the question. Go back to where the new reply starts.
+    $("replay").addEventListener("click", () => {
+      play();
+      document.querySelector(".top").scrollIntoView({ block: "nearest", behavior: still.matches ? "auto" : "smooth" });
+    });
 
-    // Hand the box over: empty and ready for typing, or holding one of the
-    // example sentences.
-    const write = (text) => {
+    // Hand the box over, empty and ready for typing.
+    $("clear").addEventListener("click", () => {
       stop();
       $("prompt").textContent = "";
-      editor.value = text;
-      refresh();
-    };
-    $("clear").addEventListener("click", () => {
-      write("");
+      editor.value = "";
+      sample = null;
+      changed();
       editor.focus();
-    });
-    document.querySelectorAll("[data-try]").forEach((button) => {
-      button.addEventListener("click", () => write(button.dataset.try));
     });
     // The reply is the visitor's as soon as they reach for it: a click or a
     // tap that puts the caret in it, a key, a paste, a drop. Focus is the
@@ -755,21 +1034,23 @@
       void editor.offsetHeight;
       flip = !flip;
       editor.style.fontVariantLigatures = flip ? "contextual" : "";
-      refresh();
+      quiet();
+      changed();
     });
 
-    // The readout. For each sentence in the box: the learned words the font
-    // found in it, their sum, and the tier that sum selects.
+    // The hover. Point at a sentence, or tap it on a touch screen, and a note
+    // shows the sum the font worked out for it: the learned words it found,
+    // their weights, and the tier the total selects. The note floats over the
+    // page and the soft backing sits on a layer behind the textarea, so the
+    // reply itself is still styled by the font alone.
     const score = createScorer(JSON.parse($("model").textContent));
     const mirror = $("mirror");
     const probe = $("probe");
-    const rows = $("rows");
-    const more = $("more");
+    const marks = $("marks");
+    const tip = $("tip");
+    const [verdict, why, aside] = tip.children;
     const range = document.createRange();
     const TIERS = { "-1": "Filler", 0: "Context", 1: "Focus" };
-    const LIMIT = 14;
-    let expanded = false;
-    let pending = 0;
 
     // Browsers differ in what they do with a sentence that wraps. Firefox
     // keeps the tier of the whole sentence on every line ("whole"). Chromium
@@ -791,16 +1072,26 @@
       return isPlain("oooooooooooo warning", 0) ? "each" : "rest";
     };
 
-    // The offsets where the reply's lines wrap, read from a hidden copy of it
-    // with the same font and width. Each paragraph reports its lines; a
-    // binary search finds the first character of each.
-    const softWraps = (text) => {
+    // A textarea does not say where its text is. A hidden copy of the reply,
+    // in the same font, at the same width and line height, does: the copy's
+    // top left corner stands for the top left corner of the reply's text.
+    let inset = { left: 0, top: 0 };
+    let leading = 0;
+    let wide = 0;
+    const copyOut = (text) => {
       const style = getComputedStyle(editor);
       const bar = editor.offsetWidth - editor.clientWidth;
-      const inner = editor.getBoundingClientRect().width - bar - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-      mirror.style.width = inner + "px";
+      wide = editor.clientWidth;
+      inset = { left: parseFloat(style.paddingLeft), top: parseFloat(style.paddingTop) };
+      leading = parseFloat(style.lineHeight);
+      mirror.style.width = editor.getBoundingClientRect().width - bar - inset.left - parseFloat(style.paddingRight) + "px";
       mirror.textContent = text;
-      const node = mirror.firstChild;
+      return mirror.firstChild;
+    };
+
+    // The offsets where the reply's lines wrap. Each paragraph of the copy
+    // reports its lines; a binary search finds the first character of each.
+    const softWraps = (node, text) => {
       const top = (k) => {
         range.setStart(node, k);
         range.setEnd(node, k + 1);
@@ -831,6 +1122,86 @@
       return wraps;
     };
 
+    // The boxes of a stretch of the copy, one for each line it is on.
+    const boxes = (node, from, to) => {
+      const origin = mirror.getBoundingClientRect();
+      range.setStart(node, from);
+      range.setEnd(node, to);
+      const lines = [];
+      for (const box of range.getClientRects()) {
+        if (!box.width) continue;
+        const left = box.left - origin.left;
+        const top = box.top - origin.top;
+        const line = lines[lines.length - 1];
+        if (line && Math.abs(line.top - top) < 3) {
+          line.left = Math.min(line.left, left);
+          line.right = Math.max(line.right, left + box.width);
+        } else {
+          lines.push({ left, top, right: left + box.width, bottom: top + box.height });
+        }
+      }
+      return lines;
+    };
+
+    // What the reply holds, worked out when the pointer first asks and kept
+    // until the text or its width changes. A segment is what one note
+    // describes: a sentence, or a stretch of one that came out in a tier of
+    // its own, with the sum (source) that set its tier.
+    const hasWords = (text) => /[A-Za-z0-9]/.test(text);
+    const tierIn = (unit, k) => (unit.paint && k >= unit.paint[0] && k < unit.paint[1] ? unit.tier : 0);
+    let model = null;
+    const read = () => {
+      if (model) return model;
+      const text = editor.value;
+      const node = copyOut(text);
+      const wraps = node ? softWraps(node, text) : [];
+      const { units, shown, by } = score(text, wrapping === "whole" ? [] : wraps, wrapping === "each");
+      const segments = [];
+      for (const unit of units) {
+        // Where the tier on screen is the sentence's own, the sentence's sum
+        // explains it. Where a wrapped line was shaped again into another
+        // tier, that line's sum does.
+        const sourceAt = (k) => (shown[k] === tierIn(unit, k) ? unit : by[k]);
+        const mine = [];
+        let from = unit.start;
+        while (from < unit.end) {
+          const tier = shown[from];
+          const source = sourceAt(from);
+          let to = from + 1;
+          while (to < unit.end && shown[to] === tier && sourceAt(to) === source) to++;
+          const segment = mine.find((other) => other.tier === tier && other.source === source);
+          if (segment) segment.ranges.push([from, to]);
+          else mine.push({ unit, tier, source, ranges: [[from, to]] });
+          from = to;
+        }
+        segments.push(...mine.filter((segment) => segment.ranges.some(([a, b]) => hasWords(text.slice(a, b)))));
+      }
+      return (model = { text, node, wraps, segments });
+    };
+
+    // The segment under a point on the screen, if the point is on its text.
+    const at = ({ x, y }) => {
+      const { node, segments } = read();
+      if (!node) return null;
+      const frame = editor.getBoundingClientRect();
+      const px = x - frame.left - inset.left;
+      const py = y - frame.top - inset.top + editor.scrollTop;
+      for (const segment of segments) {
+        const lines = (segment.lines ||= segment.ranges.flatMap(([a, b]) => boxes(node, a, b)));
+        if (!lines.length) continue;
+        if (lines[0].top - leading > py) break;
+        const on = (line) => px >= line.left && px < line.right && Math.abs(py - (line.top + line.bottom) / 2) <= leading / 2;
+        if (lines.some(on)) return segment;
+      }
+      return null;
+    };
+    // The segment the caret is in, or just after.
+    const holding = (offset) => {
+      const { segments } = read();
+      const has = (k) => segments.find((segment) => segment.ranges.some(([a, b]) => k >= a && k < b));
+      return has(offset) || (offset > 0 && has(offset - 1)) || null;
+    };
+
     const signed = (n) => (n > 0 ? "+" : n < 0 ? "\u2212" : "") + Math.abs(n);
     const make = (tag, className, text) => {
       const node = document.createElement(tag);
@@ -838,73 +1209,173 @@
       if (text !== undefined) node.textContent = text;
       return node;
     };
-    const hasWords = (text) => /[A-Za-z0-9]/.test(text);
-    const row = (said, unit, sub) => {
-      const item = make("li", sub ? "sub" : "");
-      item.dataset.tier = TIERS[unit.tier].toLowerCase();
-      const sum = make("span", "sum mono");
-      for (const { name, weight } of unit.features) {
-        const feature = make("span", "", name + " ");
-        feature.append(make("b", "", signed(weight)));
-        sum.append(feature);
+
+    let current = null;
+    let written = "";
+    let drawn = "";
+    const hide = () => {
+      current = null;
+      tip.classList.remove("on");
+      marks.classList.remove("on");
+    };
+    const show = (segment) => {
+      const { text, node, wraps } = model;
+      const { unit, tier, source } = segment;
+      const scroll = editor.scrollTop;
+      // Line by line, so that the space a line ends on is left out.
+      const lines = (segment.drawn ||= segment.ranges.flatMap(([from, to]) => {
+        const cuts = [from, ...wraps.filter((wrap) => wrap > from && wrap < to), to];
+        return cuts.slice(1).flatMap((b, i) => {
+          let a = cuts[i];
+          while (a < b && /\s/.test(text[a])) a++;
+          while (b > a && /\s/.test(text[b - 1])) b--;
+          return a < b ? boxes(node, a, b) : [];
+        });
+      }));
+      // Only the lines in view, where the textarea scrolls.
+      const seen = lines.filter((line) => inset.top + line.bottom > scroll && inset.top + line.top < scroll + editor.clientHeight);
+      if (!seen.length) return hide();
+      current = segment;
+
+      // The note: the tier, the sum that selects it, and the learned words
+      // in the sum. Focus and Filler stop at a glyph that has no such form,
+      // like an é, and the text beyond it stays Context whatever the sum.
+      const stopped = tier !== source.tier;
+      const notes = [];
+      if (stopped) {
+        const [a, b] = source.paint;
+        const glyph = segment.ranges[0][0] < a ? text[a - 1] : text[b];
+        notes.push(`\u201C${glyph}\u201D has no ${TIERS[source.tier]} form, so this part stays Context.`);
       }
-      if (unit.note) sum.append(make("span", "none", unit.note));
-      else if (!unit.features.length) sum.append(make("span", "none", "none"));
-      if (unit.held) sum.append(make("span", "none", "kept within \u00B15"));
-      item.append(
-        make("span", "said", said.trim().replace(/\s+/g, " ")),
-        sum,
-        make("span", "total mono", unit.note ? "" : signed(unit.sum)),
-        make("span", "tier", TIERS[unit.tier]),
-      );
-      return item;
+      if (source !== unit) notes.push("After a line wrap, this browser scored this part on its own.");
+      if (source.held && !stopped) notes.push("The sum is kept within \u00B15.");
+      const words = stopped ? [] : source.features.map(({ name, weight }) => [name, signed(weight)]);
+      const content = JSON.stringify([tier, stopped || source.sum, words, notes]);
+      if (content !== written) {
+        written = content;
+        tip.dataset.tier = TIERS[tier].toLowerCase();
+        verdict.replaceChildren(TIERS[tier], ...(stopped ? [] : [make("span", "total mono", signed(source.sum))]));
+        why.replaceChildren(...words.map(([name, weight]) => {
+          const word = make("span", "", name + " ");
+          word.append(make("b", "", weight));
+          return word;
+        }));
+        if (!stopped && !words.length) why.append(make("span", "none", "No learned words"));
+        aside.textContent = notes.join(" ");
+      }
+
+      // The backing: one rounded box behind each line of the segment, the
+      // same height in every browser whatever height it gives a line of text.
+      const tall = Math.round(leading * 0.82);
+      const css = lines.map((line) => {
+        const left = Math.round(inset.left + line.left) - 3;
+        const top = Math.round(inset.top + (line.top + line.bottom - tall) / 2 - scroll);
+        return `left:${left}px;top:${top}px;width:${Math.round(line.right - line.left) + 6}px;height:${tall}px`;
+      });
+      if (css.join() !== drawn) {
+        drawn = css.join();
+        marks.replaceChildren(...css.map((box) => {
+          const mark = document.createElement("i");
+          mark.style.cssText = box;
+          return mark;
+        }));
+      }
+      marks.classList.add("on");
+
+      // The note sits above the segment's first line, its text in line with
+      // the segment's. It stays put while the pointer moves within the
+      // segment. Near the top of the window it goes below the last line, and
+      // it never leaves the window sideways.
+      const frame = editor.getBoundingClientRect();
+      const x = frame.left + inset.left;
+      const y = frame.top + inset.top - scroll;
+      const first = seen[0];
+      const bottom = seen[seen.length - 1].bottom;
+      const width = tip.offsetWidth;
+      const height = tip.offsetHeight;
+      const left = Math.max(8, Math.min(x + first.left - 12, document.documentElement.clientWidth - width - 8));
+      let top = y + first.top - height - 5;
+      if (top < 8) top = y + bottom + 5;
+      tip.style.left = Math.round(left + window.scrollX) + "px";
+      tip.style.top = Math.round(top + window.scrollY) + "px";
+      tip.classList.add("on");
     };
 
-    const readout = () => {
+    // A mouse or pen shows the note for what it points at. A touch has no
+    // hover, so a tap that puts the caret in a sentence shows the note for it.
+    let pointer = null;
+    let caret = -1;
+    let touch = false;
+    let tapped = 0;
+    let pending = 0;
+    const update = () => {
       pending = 0;
-      const text = editor.value;
-      const { units, parts } = score(text, wrapping === "whole" ? [] : softWraps(text), wrapping === "each");
-      const pieces = parts.flatMap((part) => part.units);
-      const list = [];
-      let wrapped = false;
-      for (const unit of units) {
-        if (!hasWords(text.slice(unit.start, unit.end))) continue;
-        list.push(row(text.slice(unit.start, unit.end), unit));
-        // A wrapped line that the browser scored by itself, into another tier.
-        for (const piece of pieces) {
-          const said = text.slice(piece.start, piece.end);
-          if (piece.start < unit.start || piece.start >= unit.end || piece.tier === unit.tier || !hasWords(said)) continue;
-          list.push(row(said, piece, true));
-          wrapped = true;
-        }
-        // Focus and Filler stop at a glyph that has no such form, like an é.
-        if (unit.paint) {
-          const [a, b] = unit.paint;
-          const stops = [[unit.start, a, text[a - 1]], [b, unit.end, text[b]]];
-          for (const [from, to, glyph] of stops) {
-            const said = text.slice(from, to);
-            if (!hasWords(said)) continue;
-            const note = `stays Context: \u201C${glyph}\u201D has no ${TIERS[unit.tier]} form`;
-            list.push(row(said, { features: [], tier: 0, note }, true));
-          }
-        }
-      }
-      if (!list.length) list.push(make("li", "empty", "Nothing to score yet. Type a sentence in the box."));
-      const hide = !expanded && list.length > LIMIT + 1;
-      rows.replaceChildren(...(hide ? list.slice(0, LIMIT) : list));
-      more.hidden = list.length <= LIMIT + 1;
-      more.firstChild.textContent = hide ? `Show all ${list.length} rows` : "Show fewer";
-      $("wrapped").hidden = !wrapped || hide;
+      let segment = null;
+      if (pointer) segment = document.elementFromPoint(pointer.x, pointer.y) === editor ? at(pointer) : null;
+      else if (caret >= 0) segment = holding(caret);
+      if (!segment) hide();
+      else if (segment !== current) show(segment);
     };
-    const refresh = () => { pending ||= requestAnimationFrame(readout); };
+    const look = () => { pending ||= requestAnimationFrame(update); };
+    // The text or its layout is different: read it again at the next look.
+    const changed = () => {
+      model = null;
+      current = null;
+      look();
+    };
+    // Typing, a press, or a touch that may be a scroll: put the note away.
+    const quiet = () => {
+      pointer = null;
+      caret = -1;
+      tapped = 0;
+      hide();
+    };
 
-    more.firstChild.addEventListener("click", () => {
-      expanded = !expanded;
-      readout();
+    editor.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      // A held button is a selection being dragged out.
+      pointer = event.buttons ? null : { x: event.clientX, y: event.clientY };
+      caret = -1;
+      look();
     });
-    // A new width moves the wraps.
-    new ResizeObserver(refresh).observe(editor);
-    refresh();
+    editor.addEventListener("pointerdown", (event) => {
+      touch = event.pointerType === "touch";
+      quiet();
+    });
+    ["pointerleave", "pointercancel", "blur"].forEach((type) => editor.addEventListener(type, quiet));
+    window.addEventListener("blur", quiet);
+    document.addEventListener("pointerdown", (event) => {
+      if (event.target !== editor) quiet();
+    });
+    // No touch handler, and nothing here cancels an event: a touch that
+    // becomes a scroll never clicks, so it only ever puts the note away.
+    const fromCaret = () => {
+      caret = editor.selectionStart === editor.selectionEnd ? editor.selectionStart : -1;
+      look();
+    };
+    editor.addEventListener("click", () => {
+      if (!touch) return;
+      tapped = performance.now();
+      fromCaret();
+    });
+    // Some browsers place the caret a moment after the tap.
+    document.addEventListener("selectionchange", () => {
+      if (tapped && performance.now() - tapped < 600 && document.activeElement === editor) fromCaret();
+    });
+    // Scrolling moves the text under a pointer that is holding still.
+    editor.addEventListener("scroll", () => {
+      current = null;
+      look();
+    }, { passive: true });
+    window.addEventListener("scroll", look, { passive: true });
+    // A new width moves the wraps, and the reply may run to more or fewer lines.
+    let fitted = 0;
+    new ResizeObserver(() => {
+      changed();
+      if (editor.clientWidth === fitted) return;
+      fitted = editor.clientWidth;
+      requestAnimationFrame(fit);
+    }).observe(editor);
 
     // Start once the font is in, so the first words are already set in it,
     // unless the visitor got to the box first.
@@ -915,8 +1386,36 @@
     Promise.race([font, new Promise((resolve) => setTimeout(resolve, 1500))]).then(start, start);
     font.then(() => {
       wrapping = detect();
-      refresh();
+      fit();
+      changed();
     }, () => {});
+
+    // Light or dark. The script in the <head> made the first choice before
+    // the page was drawn; this keeps the button in step and remembers a
+    // choice the visitor makes.
+    const root = document.documentElement;
+    const themeButton = $("theme");
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    const saved = () => {
+      try { return localStorage.getItem("theme"); } catch { return null; }
+    };
+    const setTheme = (theme) => {
+      const dark = theme === "dark";
+      root.dataset.theme = theme;
+      themeButton.setAttribute("aria-pressed", String(dark));
+      themeButton.title = dark ? "Switch to light" : "Switch to dark";
+      const bg = getComputedStyle(root).getPropertyValue("--bg").trim();
+      document.querySelector('meta[name="theme-color"]').content = bg;
+    };
+    themeButton.addEventListener("click", () => {
+      const theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", theme); } catch {}
+      setTheme(theme);
+    });
+    system.addEventListener("change", () => {
+      if (!saved()) setTheme(system.matches ? "dark" : "light");
+    });
+    setTheme(root.dataset.theme === "dark" ? "dark" : "light");
 
     // The download menu closes on a click outside it, on Escape, when focus
     // leaves it, and once a file is picked. Arrow keys move between the files.
@@ -945,59 +1444,23 @@
     });
     files.forEach((file) => file.addEventListener("click", close));
 
-    let snippet = $("snippet").textContent;
-    const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-
-    const render = () => {
-      const palette = PALETTES[document.querySelector('input[name="palette"]:checked').value];
-      snippet = [
-        "@font-face {",
-        '  font-family: "Signal Sans";',
-        '  src: url("/fonts/SignalSans.woff2")',
-        '       format("woff2");',
-        "}",
-        "",
-        "@font-palette-values --signal {",
-        '  font-family: "Signal Sans";',
-        `  base-palette: ${palette.index}; /* ${palette.name} */`,
-        "  /* Optional: your own anchor tint\n     override-colors: 2 #5B6BC0; */",
-        "}",
-        "",
-        ".ai-output {",
-        '  font-family: "Signal Sans", sans-serif;',
-        "  font-palette: --signal;",
-        `  color: ${palette.context}; /* Context tier */`,
-        "  letter-spacing: 0; /* tracking turns calt off */",
-        "}",
-      ].join("\n");
-      $("snippet").innerHTML = escapeHtml(snippet).replace(/\/\*[\s\S]*?\*\//g, '<span class="c">$&</span>');
-      $("with").textContent = "· " + palette.name;
-
-      const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
-      document.querySelector('meta[name="theme-color"]').content = bg;
-    };
-
-    document.querySelectorAll('input[name="palette"]').forEach((input) => input.addEventListener("change", render));
-    // Browsers can restore the checked radios after a reload or Back.
-    window.addEventListener("pageshow", render);
-    render();
-
+    const copy = $("copy");
+    const snippet = $("snippet");
     let resetCopy;
     const copied = (ok) => {
       copy.textContent = ok ? "Copied" : "Selected";
       clearTimeout(resetCopy);
-      resetCopy = setTimeout(() => { copy.textContent = "Copy CSS"; }, 1600);
+      resetCopy = setTimeout(() => { copy.textContent = "Copy"; }, 1600);
     };
     copy.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(snippet);
+        await navigator.clipboard.writeText(snippet.textContent);
         copied(true);
       } catch {
         // No async clipboard (older browser or insecure origin): select the
         // snippet so a manual copy works.
-        copy.previousElementSibling.open = true;
         const range = document.createRange();
-        range.selectNodeContents($("snippet"));
+        range.selectNodeContents(snippet);
         const selection = getSelection();
         selection.removeAllRanges();
         selection.addRange(range);
