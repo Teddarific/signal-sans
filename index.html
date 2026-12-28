@@ -111,7 +111,6 @@
   }
 
   /* Header */
-  .eyebrow { font-size: 12px; line-height: 1.5; color: var(--muted); margin-bottom: 14px; }
   .title { display: flex; align-items: center; gap: 16px 8px; flex-wrap: wrap; }
   h1 { margin-right: auto; font-size: 44px; line-height: 1.05; font-weight: 600; letter-spacing: -0.045em; }
   /* The lede doubles as the legend: each clause is set in the tier it names. */
@@ -430,7 +429,6 @@
   @media (max-width: 723px) {
     .wrap { padding-top: 30px; padding-bottom: 40px; }
     .wrap { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
-    .eyebrow { font-size: clamp(9px, 2.9vw, 12px); margin-bottom: 12px; }
     h1 { font-size: 38px; }
     .lede { margin-top: 10px; font-size: 15px; }
     .dl summary { height: 38px; }
@@ -462,7 +460,7 @@
   @media (max-width: 520px) {
     header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
     .title { display: contents; }
-    .eyebrow, .lede, .links { grid-column: 1 / -1; }
+    .lede, .links { grid-column: 1 / -1; }
     .lede { order: 1; }
     .links { order: 2; justify-self: start; margin-top: 18px; }
     .menu { left: 0; right: auto; }
@@ -472,7 +470,6 @@
 <body>
 <main class="wrap">
   <header>
-    <p class="eyebrow mono">Pure OpenType · GSUB + COLR/CPAL · Zero JavaScript</p>
     <div class="title">
       <h1>Signal Sans</h1>
       <button id="theme" type="button" aria-label="Dark theme" aria-pressed="false">
