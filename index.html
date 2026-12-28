@@ -185,7 +185,7 @@
   }
 
   /* The question the reply answers. */
-  .top { display: flex; justify-content: flex-end; padding: 20px var(--gutter) 0; }
+  .top { display: flex; justify-content: flex-end; padding: 20px var(--gutter) 0; scroll-margin-top: 16px; }
   .prompt { min-width: 0; }
   #prompt {
     display: block; padding: 7px 13px; border-radius: 16px 16px 4px 16px;
@@ -761,7 +761,7 @@
       let shown = 0;
       let text = "";
       let clock = 0;
-      let due = 500;
+      let due = 350;
       let before = performance.now();
       const tick = (now) => {
         // Count only time on screen, so a background tab picks up where it left off.
@@ -771,7 +771,7 @@
         while (shown < tokens.length && clock >= due) {
           const token = tokens[shown++];
           text += token;
-          due += 20 + Math.random() * 24 + (token.startsWith("\n\n") ? 160 : 0);
+          due += 10 + Math.random() * 10 + (token.startsWith("\n\n") ? 70 : 0);
         }
         if (text.length > length) {
           editor.value = text;
@@ -785,7 +785,13 @@
       frame = requestAnimationFrame(tick);
     };
 
-    $("replay").addEventListener("click", play);
+    // Replay sits at the foot of the card, and on a phone that is more than a
+    // screen below the question. Go back to where the new reply starts.
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    $("replay").addEventListener("click", () => {
+      play();
+      document.querySelector(".top").scrollIntoView({ block: "nearest", behavior: still.matches ? "auto" : "smooth" });
+    });
 
     // Hand the box over, empty and ready for typing.
     $("clear").addEventListener("click", () => {
