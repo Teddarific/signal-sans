@@ -68,7 +68,7 @@ python3 classifier/verify_trace.py
 
 The sample replies live in a JSON block near the end of `index.html`. They are written so that no sentence changes tier at a soft wrap, which is why the reply's text column has a fixed measure on phones and on desktop. If you edit them, load the page at both widths in Chrome and Safari and look for `↳` rows in the readout.
 
-To deploy, point any static host at the repo root. On Vercel, import the repo with the "Other" preset and no build command. The canonical, `og:url` and `og:image` URLs in `index.html` are absolute and point at `https://signal-sans-beta.vercel.app/`; update those four lines when the site moves to its own domain.
+To deploy, point any static host at the repo root. On Vercel, import the repo with the "Other" preset and no build command. The canonical, `og:url` and `og:image` URLs in `index.html` are absolute and point at `https://signalsans.com/`; update those four lines if the domain changes.
 
 ## Use it
 
