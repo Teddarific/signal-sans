@@ -162,16 +162,16 @@
   .menu .format { font-size: 12.5px; color: var(--text); }
   .menu .size { font-size: 12px; font-variant-numeric: tabular-nums; }
 
-  /* Demo. --measure is the width of the text column. It is tied to the
-     font size, on desktop and on phones, so the examples wrap the same way on
-     every screen in each range. */
+  /* Demo. --pad is the one inset of the card: the question's right edge,
+     both edges of the reply's text and the two ends of the strip sit on it.
+     --rows is how many lines the reply in the card runs to; the script
+     counts them for each reply, so the card fits it before it streams in. */
   .panel {
     --size: 15px;
     --leading: 1.6;
     --row: calc(var(--leading) * var(--size));
-    --measure: calc(var(--size) * 40);
-    --gutter: max(16px, calc((100% - var(--measure)) / 2));
-    --height: calc(21 * var(--row) + 44px);
+    --pad: 30px;
+    --rows: 22;
     position: relative; margin-top: 30px;
     border: 1px solid var(--line); border-radius: 12px;
     background: var(--surface); overflow: hidden;
@@ -185,7 +185,7 @@
   }
 
   /* The question the reply answers. */
-  .top { display: flex; justify-content: flex-end; padding: 20px var(--gutter) 0; scroll-margin-top: 16px; }
+  .top { display: flex; justify-content: flex-end; padding: 22px var(--pad) 0; scroll-margin-top: 16px; }
   .prompt { min-width: 0; }
   #prompt {
     display: block; padding: 7px 13px; border-radius: 16px 16px 4px 16px;
@@ -195,12 +195,13 @@
   #prompt:empty::before { content: "\00a0"; }
 
   /* The reply: a native textarea, styled only by font-family and font-palette.
-     Its height fits the longest sample, so the page holds still while a reply
-     streams in. */
-  .reply { position: relative; }
+     It is as tall as the reply it is about to hold, so nothing on the page
+     moves while the reply streams in. */
+  .reply { position: relative; --above: 18px; --under: 20px; }
   #editor {
+    --height: calc(var(--rows) * var(--row) + var(--above) + var(--under));
     position: relative;
-    display: block; width: 100%; height: var(--height); margin: 0; padding: 18px var(--gutter) 26px;
+    display: block; width: 100%; height: var(--height); margin: 0; padding: var(--above) var(--pad) var(--under);
     border: 0; border-radius: 0; outline: 0; resize: none; overflow: auto;
     appearance: none; -webkit-appearance: none;
     background: transparent;
@@ -215,6 +216,46 @@
   @supports (field-sizing: content) {
     #editor { field-sizing: content; height: auto; min-height: var(--height); max-height: 820px; }
   }
+  /* The reveal. While a reply streams in, strips in the card's own colour lie
+     over the lines that are still arriving and slide off them, each with a
+     feathered edge, so the words come up softly instead of popping in. The
+     text under them is the textarea's: one run, shaped and coloured by the
+     font alone. A dot marks where the reply is being written and fades out
+     when it ends. None of it takes a click or a touch. */
+  .veil {
+    --feather: 11em;
+    position: absolute; top: 0; bottom: 0; left: var(--pad); right: var(--pad);
+    overflow: hidden; pointer-events: none; visibility: hidden;
+    font-size: var(--size);
+  }
+  .live .veil { visibility: visible; }
+  .veil i, .veil b { position: absolute; top: 0; left: 0; width: 100%; background: var(--surface); will-change: transform; }
+  .veil b { height: 100%; }
+  .veil i {
+    box-sizing: content-box; height: var(--row); padding-left: var(--feather);
+    background: linear-gradient(90deg, transparent, var(--surface) var(--feather));
+    background: linear-gradient(90deg,
+      transparent,
+      color-mix(in srgb, var(--surface) 10%, transparent) calc(var(--feather) * 0.2),
+      color-mix(in srgb, var(--surface) 35%, transparent) calc(var(--feather) * 0.4),
+      color-mix(in srgb, var(--surface) 65%, transparent) calc(var(--feather) * 0.6),
+      color-mix(in srgb, var(--surface) 90%, transparent) calc(var(--feather) * 0.8),
+      var(--surface) var(--feather));
+  }
+  .dot {
+    position: absolute; top: 0; left: var(--pad); width: 0; height: 0;
+    pointer-events: none; opacity: 0; transition: opacity 0.32s ease-out;
+    will-change: transform;
+  }
+  .dot::before {
+    content: ""; position: absolute; top: -4px; left: 3px; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--text); transform: scale(0.4); transition: transform 0.32s ease-out;
+  }
+  .dot.on { opacity: 1; transition: opacity 0.12s; }
+  .dot.on::before { transform: none; transition: none; animation: pulse 1s ease-in-out infinite; }
+  .dot.cut, .dot.cut::before { transition: none; }
+  @keyframes pulse { 50% { transform: scale(0.72); opacity: 0.55; } }
+
   /* Never shown. The script reads from these how the browser wraps and shapes
      the reply's text, and where each sentence sits; they are set in the same
      font at the same size. */
@@ -261,11 +302,11 @@
   .tip p:empty { display: none; }
 
   /* The strip under the reply: the demo's two controls, where a chat keeps
-     a reply's actions, and a hint. The buttons' labels line up with the
-     reply's text. */
+     a reply's actions, and a hint. Replay's icon and the hint's end sit on
+     the reply's two text edges. */
   .bar {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 7px var(--gutter) 7px calc(var(--gutter) - 9px); border-top: 1px solid var(--line);
+    padding: 7px var(--pad) 7px calc(var(--pad) - 9px); border-top: 1px solid var(--line);
   }
   .acts { flex: none; display: flex; gap: 2px; }
   .bar button {
@@ -344,18 +385,12 @@
     #theme { width: 38px; height: 38px; }
     .menu a { padding: 13px 10px; }
 
-    .panel {
-      --gutter: max(24px, calc((100% - var(--measure)) / 2));
-      /* Between a phone and the full measure the column is as wide as the
-         window, and the longest example runs from 30 lines down to 21. */
-      --height: calc(clamp(21 * var(--row), 30 * var(--row) - (100vw - 445px) * 0.78, 30 * var(--row)) + 40px);
-      margin-top: 24px;
-    }
+    .panel { --pad: 20px; --rows: 31; margin-top: 24px; }
     .top { padding-top: 16px; }
+    .reply { --above: 16px; --under: 18px; }
     .bar { padding-top: 6px; padding-bottom: 6px; }
     .bar button { height: 34px; }
     .hint .wide { display: none; }
-    #editor { padding-top: 16px; padding-bottom: 24px; }
     @supports (field-sizing: content) {
       #editor { max-height: none; }
     }
@@ -365,16 +400,8 @@
     .steps li { grid-template-columns: 18px minmax(0, 1fr); padding: 11px 14px 12px; }
     .steps li > code { font-size: clamp(11px, 3.05vw, 12px); }
   }
-  /* Phones: the text grows with the screen so that a line always holds the
-     same words, from 360px to 444px wide. */
   @media (max-width: 444px) {
-    .panel {
-      --size: clamp(16px, calc((100vw - 96px) / 19.0625), 17px);
-      --measure: calc(var(--size) * 19.0625);
-      --gutter: max(10px, calc((100% - var(--measure)) / 2));
-      --height: calc(30 * var(--row) + 40px);
-    }
-    .bar { gap: 8px; padding-left: calc(var(--gutter) - 8px); }
+    .bar { gap: 8px; padding-left: calc(var(--pad) - 8px); }
     .bar button { padding: 0 8px; }
     .hint { font-size: 12px; }
   }
@@ -420,6 +447,8 @@
     <div class="reply">
       <div class="marks" id="marks" aria-hidden="true"></div>
       <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Type or paste any AI response to see the font classify it live…" aria-label="AI reply, set in Signal Sans. Type in it or paste your own."></textarea>
+      <div class="veil" id="veil" aria-hidden="true"><b></b></div>
+      <i class="dot" id="dot" aria-hidden="true"></i>
       <div class="mirror" id="mirror" aria-hidden="true"></div>
     </div>
     <div class="bar">
@@ -428,7 +457,7 @@
           <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>Replay</button>
         <button id="clear" type="button" title="Empty the reply and type your own">Clear</button>
       </div>
-      <p class="hint"><span class="on-hover">Hover</span><span class="on-touch">Tap</span> a sentence to see its score<span class="wide">, or type your own</span>.</p>
+      <p class="hint"><span class="on-hover">Hover</span><span class="on-touch">Tap</span> a sentence for its score<span class="wide">, or type your own</span>.</p>
     </div>
     <div class="probe" id="probe" aria-hidden="true"></div>
   </section>
@@ -719,9 +748,16 @@
 
     const replies = JSON.parse($("replies").textContent);
     const placeholder = editor.placeholder;
+    const panel = document.querySelector(".panel");
+    const box = document.querySelector(".reply");
+    const veil = $("veil");
+    const under = veil.firstElementChild;
+    const dot = $("dot");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
     let queue = [];
     let last = -1;
     let frame = 0;
+    let sample = null;
 
     // A shuffled run through all the samples, never the same one twice in a row.
     const next = () => {
@@ -740,10 +776,60 @@
     // Words arrive whole and long words in pieces, roughly like model tokens.
     const tokenize = (text) => text.match(/\s*\S+/g).flatMap((word) => word.match(/^\s*\S{1,7}$|\s*\S{1,4}/g));
 
-    const stop = () => {
+    // The card is as tall as the reply it is about to hold: count the lines
+    // the whole reply runs to at this width before its first word shows.
+    const fit = () => {
+      if (!sample) return;
+      copyOut(sample.reply);
+      panel.style.setProperty("--rows", Math.max(1, Math.round(mirror.getBoundingClientRect().height / leading)));
+      model = null;
+    };
+
+    // The end of a stream, or the visitor taking the reply over: the strips
+    // go at once and every word that has arrived is on show. The dot fades
+    // out if the reply ran to its end and just goes if it was cut short.
+    const stop = (ended) => {
       cancelAnimationFrame(frame);
       frame = 0;
       editor.placeholder = placeholder;
+      box.classList.remove("live");
+      dot.className = ended === true ? "dot" : "dot cut";
+    };
+
+    // The strips of the reveal, one for each line that is still coming up.
+    // A strip hides its line from its edge rightwards; text further left than
+    // the feather's width is clear of it.
+    const strips = [];
+    const take = (row, edge) => {
+      let strip = strips.find((other) => !other.on);
+      if (!strip) strips.push(strip = { node: veil.appendChild(document.createElement("i")) });
+      strip.node.hidden = false;
+      return Object.assign(strip, { row, edge, end: edge, on: true });
+    };
+
+    // Where the writing has got to in the copy of the reply: the line it is
+    // on, and how far along that line. `head` counts characters, and its
+    // fraction is how much of the last one is in.
+    const spot = (node, text, head) => {
+      const origin = mirror.getBoundingClientRect();
+      const measure = (k, part) => {
+        range.setStart(node, k);
+        range.setEnd(node, k + 1);
+        const letter = range.getClientRects()[0];
+        if (!letter) return null;
+        return {
+          row: Math.round(((letter.top + letter.bottom) / 2 - origin.top) / leading - 0.5),
+          x: letter.left - origin.left + letter.width * part,
+        };
+      };
+      let k = Math.ceil(head) - 1;
+      if (k < 0 || !node) return { row: 0, x: 0 };
+      // On a line break, the writing is at the start of the line after it.
+      let breaks = 0;
+      while (k >= 0 && text[k] === "\n") { k--; breaks++; }
+      if (k < 0) return { row: breaks, x: 0 };
+      const place = measure(k, breaks ? 1 : head - k) || { row: 0, x: 0 };
+      return breaks ? { row: place.row + breaks, x: 0 } : place;
     };
 
     const play = () => {
@@ -751,43 +837,111 @@
       // A reply streams into a box that nobody is typing in, so reaching for
       // the box later always focuses it, and that is what ends the stream.
       editor.blur();
-      const { prompt, reply } = next();
+      sample = next();
+      const { prompt, reply } = sample;
       const tokens = tokenize(reply);
       $("prompt").textContent = prompt;
       editor.placeholder = "";
       editor.value = "";
       editor.scrollTop = 0;
+      fit();
+      changed();
 
+      // With reduced motion the words just arrive: no reveal, no dot.
+      const smooth = !still.matches;
+      const feather = parseFloat(getComputedStyle((strips[0] || take(0, 0)).node).paddingLeft);
+      for (const strip of strips) strip.on = false;
+      let active = null;
+      let pace = 1.2;
+      if (smooth) {
+        box.classList.add("live");
+        dot.className = "dot on";
+      }
+
+      // Tokens arrive in small bursts, the way a model sends them. The head
+      // of the reveal runs after them at an even pace, so the words come up
+      // in one smooth motion however unevenly they came in.
       let shown = 0;
-      let text = "";
+      let arrived = 0;
+      let head = 0;
       let clock = 0;
       let due = 350;
       let before = performance.now();
       const tick = (now) => {
         // Count only time on screen, so a background tab picks up where it left off.
-        clock += Math.min(now - before, 100);
+        const elapsed = Math.min(now - before, 100);
+        clock += elapsed;
         before = now;
-        const length = text.length;
         while (shown < tokens.length && clock >= due) {
           const token = tokens[shown++];
-          text += token;
-          due += 10 + Math.random() * 10 + (token.startsWith("\n\n") ? 70 : 0);
+          arrived += token.length;
+          due += 9 + Math.random() * 9 + (token.startsWith("\n\n") ? 70 : 0);
         }
-        if (text.length > length) {
-          editor.value = text;
-          changed();
-          // Where the textarea cannot grow, follow the reply like a chat does.
-          if (editor.scrollHeight > editor.clientHeight) editor.scrollTop = editor.scrollHeight;
+        head = smooth ? Math.min(arrived, head + Math.max(0.1, (arrived - head) / 100) * elapsed) : arrived;
+
+        // The textarea holds the reply up to the end of the word the head is
+        // in. The font shapes a word once, whole, before any of it shows, and
+        // never sees text that is not on its way in.
+        if (head > 0) {
+          let to = Math.ceil(head);
+          if (/\S/.test(reply[to - 1])) while (to < reply.length && /\S/.test(reply[to])) to++;
+          if (to > editor.value.length) {
+            editor.value = reply.slice(0, to);
+            changed();
+            // Where the textarea cannot grow, follow the reply like a chat does.
+            if (editor.scrollHeight > editor.clientHeight) editor.scrollTop = editor.scrollHeight;
+          }
         }
-        if (shown < tokens.length) frame = requestAnimationFrame(tick);
-        else stop();
+        const ended = head >= reply.length;
+        if (!smooth) {
+          if (ended) stop(true);
+          else frame = requestAnimationFrame(tick);
+          return;
+        }
+
+        const text = editor.value;
+        const node = mirror.textContent === text && wide === editor.clientWidth ? mirror.firstChild : copyOut(text);
+        const { row, x } = spot(node, text, head);
+        const top = (line) => inset.top + line * leading - editor.scrollTop;
+        if (ended) {
+          active = null;
+          dot.className = "dot";
+        } else if (!active || active.row !== row) {
+          active = take(row, x);
+        }
+        if (active) {
+          if (x > active.edge && elapsed > 0) pace += (Math.min((x - active.edge) / elapsed, 4) - pace) * 0.2;
+          active.edge = x;
+          active.end = Math.max(active.end, x);
+        }
+        // A line the head has left keeps clearing at the pace the head had.
+        let busy = false;
+        for (const strip of strips) {
+          if (strip.on && strip !== active) {
+            strip.edge += Math.max(pace, 1.1) * elapsed;
+            if (strip.edge - feather >= strip.end) strip.on = false;
+          }
+          strip.node.hidden = !strip.on;
+          if (strip.on) strip.node.style.transform = `translate3d(${strip.edge - feather}px,${top(strip.row)}px,0)`;
+          busy ||= strip.on;
+        }
+        // Nothing shows below the line being written.
+        under.hidden = ended;
+        under.style.transform = `translate3d(0,${top(row + 1)}px,0)`;
+        dot.style.transform = `translate3d(${x}px,${top(row) + leading / 2}px,0)`;
+
+        if (!ended || busy) frame = requestAnimationFrame(tick);
+        else stop(true);
       };
+      dot.style.transform = `translate3d(0,${inset.top + leading / 2}px,0)`;
+      under.hidden = false;
+      under.style.transform = "none";
+      for (const strip of strips) strip.node.hidden = true;
       frame = requestAnimationFrame(tick);
     };
 
     // Replay sits at the foot of the card, and on a phone that is more than a
     // screen below the question. Go back to where the new reply starts.
-    const still = matchMedia("(prefers-reduced-motion: reduce)");
     $("replay").addEventListener("click", () => {
       play();
       document.querySelector(".top").scrollIntoView({ block: "nearest", behavior: still.matches ? "auto" : "smooth" });
@@ -798,6 +952,7 @@
       stop();
       $("prompt").textContent = "";
       editor.value = "";
+      sample = null;
       changed();
       editor.focus();
     });
@@ -859,9 +1014,11 @@
     // top left corner stands for the top left corner of the reply's text.
     let inset = { left: 0, top: 0 };
     let leading = 0;
+    let wide = 0;
     const copyOut = (text) => {
       const style = getComputedStyle(editor);
       const bar = editor.offsetWidth - editor.clientWidth;
+      wide = editor.clientWidth;
       inset = { left: parseFloat(style.paddingLeft), top: parseFloat(style.paddingTop) };
       leading = parseFloat(style.lineHeight);
       mirror.style.width = editor.getBoundingClientRect().width - bar - inset.left - parseFloat(style.paddingRight) + "px";
@@ -1148,8 +1305,14 @@
       look();
     }, { passive: true });
     window.addEventListener("scroll", look, { passive: true });
-    // A new width moves the wraps.
-    new ResizeObserver(changed).observe(editor);
+    // A new width moves the wraps, and the reply may run to more or fewer lines.
+    let fitted = 0;
+    new ResizeObserver(() => {
+      changed();
+      if (editor.clientWidth === fitted) return;
+      fitted = editor.clientWidth;
+      requestAnimationFrame(fit);
+    }).observe(editor);
 
     // Start once the font is in, so the first words are already set in it,
     // unless the visitor got to the box first.
@@ -1160,6 +1323,7 @@
     Promise.race([font, new Promise((resolve) => setTimeout(resolve, 1500))]).then(start, start);
     font.then(() => {
       wrapping = detect();
+      fit();
       changed();
     }, () => {});
 
