@@ -452,12 +452,12 @@
 <!-- The sample replies. Replay streams one of them at random. -->
 <script type="application/json" id="replies">
 [
-  {"prompt": "How do I index a huge Postgres table?", "reply": "Great question! I'd be happy to help.\n\nFor a table that size, use `CREATE INDEX CONCURRENTLY`. It builds the index in the background without locking the table, so your app keeps reading and writing the whole time. It takes about twice as long as a normal build, so run it when traffic is low.\n\nWarning: the build can fail halfway. Please drop the broken index it leaves.\n\nWant me to write the migration for you?"},
-  {"prompt": "The checkout test is still flaky.", "reply": "You're absolutely right! The test was still racing the cart API.\n\nHere's a summary of what I changed:\n- `useCart.ts` cancels stale requests\n- `checkout.spec.ts` waits for the total\n- Added 4 tests for rapid add and remove\n\nGlad to say no unit test failed: all 132 pass, and the checkout spec ran 50 times in a row without a flake.\n\nHeads up: CI failed on 2 billing tests. Please check them before you merge.\n\nWant me to look into those too?"},
-  {"prompt": "Catch me up on the Acme thread.", "reply": "Of course! Here's a quick overview.\n\nOverall, things are in good shape. Maya sent you the revised contract on Tuesday, and finance has signed off on the new pricing. Acme agreed to the 12% discount and to the 30-day payment terms you wanted.\n\nOne open item: legal needs your approval before the Friday deadline.\n\nWould you like me to draft a reply?\n\nLet me know if you need anything else!"},
-  {"prompt": "Can baking soda replace baking powder?", "reply": "Good question! Yes, it can, with one extra ingredient.\n\nFor every teaspoon of baking powder in the recipe, use a quarter teaspoon of baking soda plus half a teaspoon of cream of tartar. Baking soda is about three times stronger, and it wants an acid to react with. Lemon juice or buttermilk can stand in for the cream of tartar.\n\nCaution: it starts fizzing right away. Please add it just before you bake.\n\nWould you like me to adjust the recipe?\n\nI hope this helps, and happy baking!"},
-  {"prompt": "Add rate limiting to the login route.", "reply": "Sure thing! I've added rate limiting to the login route.\n\nEach IP address now gets 5 login attempts per minute, and anything past that returns a 429 with a `Retry-After` header. The counts are kept in Redis, so the limit holds across every one of your servers.\n\nImportant: prod is missing `REDIS_URL`. Please don't deploy until it's set.\n\nShould I add it to the deploy checklist?\n\nLet me know if you'd like any changes!"},
-  {"prompt": "How do I remove duplicates in Sheets?", "reply": "Happy to help! Sheets has this built in.\n\nSelect your data, then go to Data > Data cleanup > Remove duplicates. Tick the columns you want to compare and click the button. Sheets tells you how many rows it removed and how many are left.\n\nHeads up: this deletes rows for good and cannot be undone.\n\nWould you prefer a formula instead?\n\nLet me know if you get stuck!"}
+  {"prompt": "Why did the deploy fail?", "reply": "Found it! The build is fine, and the crash happens at boot.\n\nI can see why the retry failed too: `DATABASE_URL` is set for Preview but never for Production, so Prisma throws as soon as the server starts. The last green deploy was `a41f9c2`, a day before the env vars were split.\n\nIt will fail on the next deploy as well. Please add the variable first.\n\nWant me to redeploy once it's set?"},
+  {"prompt": "The checkout test is flaky in CI.", "reply": "You're absolutely right! The spec was racing the `/cart` response.\n\nHere's what I changed:\n- `checkout.spec.ts` awaits `/cart`\n- `useCart.ts` cancels stale requests\n- 4 new tests for rapid add and remove\n\nGood news: the spec ran 50 times and nothing failed!\n\nBut `billing.spec.ts` failed twice in CI. Please check it before you merge.\n\nWant me to look into that one next?"},
+  {"prompt": "Can you review this migration?", "reply": "Happy to! I read `0042_order_status.sql` line by line.\n\nOverall it's solid, with one warning. It adds a `status` column to `orders`, backfills it from `shipped_at` in batches of 10k, and drops `shipped_at` in the same step. The down migration reverses all three.\n\nWarning: the drop breaks the live API. Requests will fail on the next deploy.\n\nShould I move the drop to a later PR?\n\nFeel free to send the next one over."},
+  {"prompt": "Stripe webhooks are 500ing in prod.", "reply": "Thanks for flagging this. I pulled the last 200 Sentry events.\n\nHere's the line that failed:\n`webhook.ts:41  org = meta.orgId.trim()`\n\n`orgId` is undefined for customers created before March. The handler adds the credits first and throws after, so Stripe keeps retrying.\n\nImportant: retries keep adding credits. Please pause the endpoint first.\n\nShould I make it idempotent?\n\nHappy to walk through any of it."},
+  {"prompt": "Move /api/orders to the app router.", "reply": "Done! `/api/orders` now lives in the app router.\n\nThe handler moved from `pages/api/orders.ts` to `app/api/orders/route.ts`, and a Zod schema validates the query. The old route got its session check from `withAuth`, which the app router skips. All 48 route tests pass, nothing failed!\n\nBut auth is missing on the new route. Please don't merge until it's back.\n\nWant me to add the session check?"},
+  {"prompt": "Is this PR safe to merge?", "reply": "Short answer: not yet.\n\nI read all 14 files (+312, -97). Most of the diff is the rename from `Account` to `Workspace`, which is mechanical, and CI is green. One nit in `utils.ts`: a stray `console.log`. That's not a blocker, just noise.\n\nCritical: `refund.ts` can refund twice. Line 88 retries with no idempotency key.\n\nWant me to push a fix to this branch?\n\nLet me know if you'd like more detail!"}
 ]
 </script>
 
@@ -686,6 +686,9 @@
 
     const play = () => {
       stop();
+      // A reply streams into a box that nobody is typing in, so reaching for
+      // the box later always focuses it, and that is what ends the stream.
+      editor.blur();
       const { prompt, reply } = next();
       const tokens = tokenize(reply);
       $("prompt").textContent = prompt;
@@ -737,8 +740,11 @@
     document.querySelectorAll("[data-try]").forEach((button) => {
       button.addEventListener("click", () => write(button.dataset.try));
     });
-    // The reply is the visitor's as soon as they reach for it.
-    ["pointerdown", "focus", "beforeinput", "drop"].forEach((type) => editor.addEventListener(type, stop));
+    // The reply is the visitor's as soon as they reach for it: a click or a
+    // tap that puts the caret in it, a key, a paste, a drop. Focus is the
+    // signal, not the touch itself. On a phone the reply fills the screen,
+    // and a finger landing on it is how a scroll begins.
+    ["focus", "beforeinput", "drop"].forEach((type) => editor.addEventListener(type, stop));
 
     // Chromium re-shapes only the text around a keystroke, so a phrase that the
     // last key completes can stay unmatched. Once the keystroke is laid out,
@@ -900,9 +906,13 @@
     new ResizeObserver(refresh).observe(editor);
     refresh();
 
-    // Start once the font is in, so the first words are already set in it.
+    // Start once the font is in, so the first words are already set in it,
+    // unless the visitor got to the box first.
+    const start = () => {
+      if (document.activeElement !== editor) play();
+    };
     const font = document.fonts.load('17px "Signal Sans"');
-    Promise.race([font, new Promise((resolve) => setTimeout(resolve, 1500))]).then(play, play);
+    Promise.race([font, new Promise((resolve) => setTimeout(resolve, 1500))]).then(start, start);
     font.then(() => {
       wrapping = detect();
       refresh();
