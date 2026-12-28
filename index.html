@@ -210,51 +210,103 @@
     font-family: "Signal Sans", "Geist", sans-serif;
     font-size: var(--size); line-height: var(--leading); letter-spacing: 0;
     font-palette: --signal-light;
+    will-change: transform;
   }
   :root[data-theme="dark"] #editor { font-palette: --signal-dark; }
   #editor::placeholder { color: var(--filler); opacity: 1; }
   @supports (field-sizing: content) {
     #editor { field-sizing: content; height: auto; min-height: var(--height); max-height: 820px; }
   }
-  /* The reveal. While a reply streams in, strips in the card's own colour lie
-     over the lines that are still arriving and slide off them, each with a
-     feathered edge, so the words come up softly instead of popping in. The
-     text under them is the textarea's: one run, shaped and coloured by the
-     font alone. A dot marks where the reply is being written and fades out
-     when it ends. None of it takes a click or a touch. */
+  /* The reveal. While a reply streams in, its newest words come out of a
+     blur into focus. Three layers show the same text: the textarea, and two
+     blurred copies of it on top, each one run in the same font, so the font
+     shapes and colours all three alike. Every line that is still arriving
+     has a gradient in each layer's mask, --fade ems long and ending at the
+     writing: the blurrier copy shows nearest the writing, the other behind
+     it, and the textarea's own text takes over from there back. The three add
+     up to an ease-out: a word is faint and soft when it arrives, and whole
+     and sharp nine tenths of the way along the fade. One more mask layer
+     keeps the textarea's finished lines whole. The script only moves the
+     gradients: --at is where they are and --done how far down the finished
+     lines go. The hover's backing, behind the textarea, has the textarea's
+     mask, so it fades with the words it backs. None of this takes a click or
+     a touch. The textarea keeps a layer of its own all the time (will-change,
+     above), so the browser draws its text the same way with the mask as
+     without, and nothing shifts when the reveal ends. */
+  .reply { --fade: 44; --far: calc(var(--fade) * var(--size)); }
+  .live #editor, .live .marks, .veil div {
+    --each: calc(100% + var(--far)) var(--row);
+    --images: var(--ease), var(--ease), var(--ease), var(--ease), var(--ease), var(--ease), var(--ease), var(--ease), var(--ease), var(--ease), var(--ease), var(--ease),
+      linear-gradient(#000, #000);
+    --sizes: var(--each), var(--each), var(--each), var(--each), var(--each), var(--each), var(--each), var(--each), var(--each), var(--each), var(--each), var(--each),
+      100% var(--done, 0px);
+    -webkit-mask-image: var(--images); mask-image: var(--images);
+    -webkit-mask-size: var(--sizes); mask-size: var(--sizes);
+    -webkit-mask-position: var(--at, 0 -999px); mask-position: var(--at, 0 -999px);
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  }
+  .live #editor, .live .marks {
+    --ease: linear-gradient(90deg,
+      #000 calc(100% - var(--far) * 0.9),
+      rgb(0 0 0 / 0.99) calc(100% - var(--far) * 0.8),
+      rgb(0 0 0 / 0.98) calc(100% - var(--far) * 0.72),
+      rgb(0 0 0 / 0.94) calc(100% - var(--far) * 0.64),
+      rgb(0 0 0 / 0.87) calc(100% - var(--far) * 0.56),
+      rgb(0 0 0 / 0.74) calc(100% - var(--far) * 0.48),
+      rgb(0 0 0 / 0.53) calc(100% - var(--far) * 0.4),
+      rgb(0 0 0 / 0.28) calc(100% - var(--far) * 0.32),
+      rgb(0 0 0 / 0.12) calc(100% - var(--far) * 0.26),
+      rgb(0 0 0 / 0.03) calc(100% - var(--far) * 0.2),
+      transparent calc(100% - var(--far) * 0.15));
+  }
   .veil {
-    --feather: 11em;
-    position: absolute; top: 0; bottom: 0; left: var(--pad); right: var(--pad);
-    overflow: hidden; pointer-events: none; visibility: hidden;
-    font-size: var(--size);
+    position: absolute; inset: 0; overflow: hidden;
+    pointer-events: none; user-select: none; -webkit-user-select: none; visibility: hidden;
   }
   .live .veil { visibility: visible; }
-  .veil i, .veil b { position: absolute; top: 0; left: 0; width: 100%; background: var(--surface); will-change: transform; }
-  .veil b { height: 100%; }
-  .veil i {
-    box-sizing: content-box; height: var(--row); padding-left: var(--feather);
-    background: linear-gradient(90deg, transparent, var(--surface) var(--feather));
-    background: linear-gradient(90deg,
-      transparent,
-      color-mix(in srgb, var(--surface) 10%, transparent) calc(var(--feather) * 0.2),
-      color-mix(in srgb, var(--surface) 35%, transparent) calc(var(--feather) * 0.4),
-      color-mix(in srgb, var(--surface) 65%, transparent) calc(var(--feather) * 0.6),
-      color-mix(in srgb, var(--surface) 90%, transparent) calc(var(--feather) * 0.8),
-      var(--surface) var(--feather));
+  /* A copy is only as tall as the lines that are coming up: the script sets
+     its window on them and slides the text inside to match, so the blur has
+     a few lines to work on and not the whole reply. */
+  .veil div { position: absolute; top: 0; left: 0; overflow: hidden; will-change: transform; --done: 0px; }
+  .veil p {
+    padding: var(--above) var(--pad) var(--under);
+    color: var(--context);
+    font-family: "Signal Sans", "Geist", sans-serif;
+    font-size: var(--size); line-height: var(--leading); letter-spacing: 0;
+    font-palette: --signal-light;
+    white-space: pre-wrap; overflow-wrap: break-word;
   }
-  .dot {
-    position: absolute; top: 0; left: var(--pad); width: 0; height: 0;
-    pointer-events: none; opacity: 0; transition: opacity 0.32s ease-out;
-    will-change: transform;
+  :root[data-theme="dark"] .veil p { font-palette: --signal-dark; }
+  .veil .soft {
+    filter: blur(1px);
+    --ease: linear-gradient(90deg,
+      transparent calc(100% - var(--far) * 0.8),
+      rgb(0 0 0 / 0.04) calc(100% - var(--far) * 0.72),
+      rgb(0 0 0 / 0.13) calc(100% - var(--far) * 0.64),
+      rgb(0 0 0 / 0.26) calc(100% - var(--far) * 0.56),
+      rgb(0 0 0 / 0.38) calc(100% - var(--far) * 0.48),
+      rgb(0 0 0 / 0.48) calc(100% - var(--far) * 0.4),
+      rgb(0 0 0 / 0.48) calc(100% - var(--far) * 0.32),
+      rgb(0 0 0 / 0.4) calc(100% - var(--far) * 0.26),
+      rgb(0 0 0 / 0.26) calc(100% - var(--far) * 0.2),
+      rgb(0 0 0 / 0.14) calc(100% - var(--far) * 0.15),
+      rgb(0 0 0 / 0.04) calc(100% - var(--far) * 0.1),
+      rgb(0 0 0 / 0.01) calc(100% - var(--far) * 0.06),
+      transparent calc(100% - var(--far) * 0.03));
   }
-  .dot::before {
-    content: ""; position: absolute; top: -4px; left: 3px; width: 8px; height: 8px; border-radius: 50%;
-    background: var(--text); transform: scale(0.4); transition: transform 0.32s ease-out;
+  .veil .softer {
+    filter: blur(3px);
+    --ease: linear-gradient(90deg,
+      transparent calc(100% - var(--far) * 0.4),
+      rgb(0 0 0 / 0.07) calc(100% - var(--far) * 0.32),
+      rgb(0 0 0 / 0.16) calc(100% - var(--far) * 0.26),
+      rgb(0 0 0 / 0.23) calc(100% - var(--far) * 0.2),
+      rgb(0 0 0 / 0.25) calc(100% - var(--far) * 0.15),
+      rgb(0 0 0 / 0.21) calc(100% - var(--far) * 0.1),
+      rgb(0 0 0 / 0.14) calc(100% - var(--far) * 0.06),
+      rgb(0 0 0 / 0.08) calc(100% - var(--far) * 0.03),
+      transparent);
   }
-  .dot.on { opacity: 1; transition: opacity 0.12s; }
-  .dot.on::before { transform: none; transition: none; animation: pulse 1s ease-in-out infinite; }
-  .dot.cut, .dot.cut::before { transition: none; }
-  @keyframes pulse { 50% { transform: scale(0.72); opacity: 0.55; } }
 
   /* Never shown. The script reads from these how the browser wraps and shapes
      the reply's text, and where each sentence sits; they are set in the same
@@ -447,8 +499,7 @@
     <div class="reply">
       <div class="marks" id="marks" aria-hidden="true"></div>
       <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Type or paste any AI response to see the font classify it live…" aria-label="AI reply, set in Signal Sans. Type in it or paste your own."></textarea>
-      <div class="veil" id="veil" aria-hidden="true"><b></b></div>
-      <i class="dot" id="dot" aria-hidden="true"></i>
+      <div class="veil" id="veil" aria-hidden="true"><div class="soft"><p></p></div><div class="softer"><p></p></div></div>
       <div class="mirror" id="mirror" aria-hidden="true"></div>
     </div>
     <div class="bar">
@@ -751,8 +802,7 @@
     const panel = document.querySelector(".panel");
     const box = document.querySelector(".reply");
     const veil = $("veil");
-    const under = veil.firstElementChild;
-    const dot = $("dot");
+    const copies = [...veil.children];
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     let queue = [];
     let last = -1;
@@ -785,50 +835,45 @@
       model = null;
     };
 
-    // The end of a stream, or the visitor taking the reply over: the strips
-    // go at once and every word that has arrived is on show. The dot fades
-    // out if the reply ran to its end and just goes if it was cut short.
-    const stop = (ended) => {
+    // The end of a stream, or the visitor taking the reply over: the reveal
+    // goes at once and every word that has arrived is on show, sharp.
+    const stop = () => {
       cancelAnimationFrame(frame);
       frame = 0;
       editor.placeholder = placeholder;
       box.classList.remove("live");
-      dot.className = ended === true ? "dot" : "dot cut";
+      for (const copy of copies) copy.firstChild.textContent = "";
     };
 
-    // The strips of the reveal, one for each line that is still coming up.
-    // A strip hides its line from its edge rightwards; text further left than
-    // the feather's width is clear of it.
-    const strips = [];
-    const take = (row, edge) => {
-      let strip = strips.find((other) => !other.on);
-      if (!strip) strips.push(strip = { node: veil.appendChild(document.createElement("i")) });
-      strip.node.hidden = false;
-      return Object.assign(strip, { row, edge, end: edge, on: true });
-    };
+    // The most lines that can be coming up at once: the masks have a gradient
+    // for each.
+    const MOST = 12;
 
-    // Where the writing has got to in the copy of the reply: the line it is
-    // on, and how far along that line. `head` counts characters, and its
-    // fraction is how much of the last one is in.
-    const spot = (node, text, head) => {
+    // Where a character sits in the copy of the reply: its line, and how far
+    // along the line the given part of it reaches.
+    const locate = (node, k, part) => {
+      range.setStart(node, k);
+      range.setEnd(node, k + 1);
+      const letter = range.getClientRects()[0];
+      if (!letter) return null;
       const origin = mirror.getBoundingClientRect();
-      const measure = (k, part) => {
-        range.setStart(node, k);
-        range.setEnd(node, k + 1);
-        const letter = range.getClientRects()[0];
-        if (!letter) return null;
-        return {
-          row: Math.round(((letter.top + letter.bottom) / 2 - origin.top) / leading - 0.5),
-          x: letter.left - origin.left + letter.width * part,
-        };
+      return {
+        row: Math.round(((letter.top + letter.bottom) / 2 - origin.top) / leading - 0.5),
+        x: letter.left - origin.left + letter.width * part,
       };
+    };
+
+    // Where the writing has got to: the line it is on, and how far along
+    // that line. `head` counts characters, and its fraction is how much of
+    // the last one is in.
+    const spot = (node, text, head) => {
       let k = Math.ceil(head) - 1;
       if (k < 0 || !node) return { row: 0, x: 0 };
       // On a line break, the writing is at the start of the line after it.
       let breaks = 0;
       while (k >= 0 && text[k] === "\n") { k--; breaks++; }
       if (k < 0) return { row: breaks, x: 0 };
-      const place = measure(k, breaks ? 1 : head - k) || { row: 0, x: 0 };
+      const place = locate(node, k, breaks ? 1 : head - k) || { row: 0, x: 0 };
       return breaks ? { row: place.row + breaks, x: 0 } : place;
     };
 
@@ -847,16 +892,21 @@
       fit();
       changed();
 
-      // With reduced motion the words just arrive: no reveal, no dot.
+      // With reduced motion the words just arrive, with no reveal.
       const smooth = !still.matches;
-      const feather = parseFloat(getComputedStyle((strips[0] || take(0, 0)).node).paddingLeft);
-      for (const strip of strips) strip.on = false;
+      const fade = parseFloat(getComputedStyle(box).getPropertyValue("--fade")) * parseFloat(getComputedStyle(editor).fontSize);
+      // The lines that are still coming up, top to bottom, each with the
+      // edge its gradients end at: where the writing is, or was.
+      const strips = [];
+      // How far the text on each line reaches, for the lines the head has been on.
+      const ends = [];
+      let seen = 0;
       let active = null;
-      let pace = 1.2;
-      if (smooth) {
-        box.classList.add("live");
-        dot.className = "dot on";
-      }
+      let pace = 2;
+      box.style.removeProperty("--at");
+      box.style.removeProperty("--done");
+      veil.style.removeProperty("--at");
+      if (smooth) box.classList.add("live");
 
       // Tokens arrive in small bursts, the way a model sends them. The head
       // of the reveal runs after them at an even pace, so the words come up
@@ -887,6 +937,7 @@
           if (/\S/.test(reply[to - 1])) while (to < reply.length && /\S/.test(reply[to])) to++;
           if (to > editor.value.length) {
             editor.value = reply.slice(0, to);
+            if (smooth) for (const copy of copies) copy.firstChild.textContent = editor.value;
             changed();
             // Where the textarea cannot grow, follow the reply like a chat does.
             if (editor.scrollHeight > editor.clientHeight) editor.scrollTop = editor.scrollHeight;
@@ -894,49 +945,61 @@
         }
         const ended = head >= reply.length;
         if (!smooth) {
-          if (ended) stop(true);
+          if (ended) stop();
           else frame = requestAnimationFrame(tick);
           return;
         }
 
         const text = editor.value;
         const node = mirror.textContent === text && wide === editor.clientWidth ? mirror.firstChild : copyOut(text);
+        for (const to = Math.ceil(head); seen < to; seen++) {
+          const place = /\s/.test(text[seen]) ? null : locate(node, seen, 1);
+          if (place) ends[place.row] = Math.max(ends[place.row] || 0, place.x);
+        }
         const { row, x } = spot(node, text, head);
-        const top = (line) => inset.top + line * leading - editor.scrollTop;
         if (ended) {
           active = null;
-          dot.className = "dot";
         } else if (!active || active.row !== row) {
-          active = take(row, x);
+          // A short line the head crossed in one frame comes up from its start.
+          for (let line = active ? active.row + 1 : 0; line < row; line++) if (ends[line]) strips.push({ row: line, edge: 0 });
+          strips.push(active = { row, edge: x });
         }
+        // The edge eases after the head, so it moves evenly over wide letters
+        // and narrow ones alike.
         if (active) {
-          if (x > active.edge && elapsed > 0) pace += (Math.min((x - active.edge) / elapsed, 4) - pace) * 0.2;
-          active.edge = x;
-          active.end = Math.max(active.end, x);
+          const next = active.edge + (x - active.edge) * (1 - Math.exp(-elapsed / 70));
+          if (next > active.edge && elapsed > 0) pace += (Math.min((next - active.edge) / elapsed, 4) - pace) * 0.2;
+          active.edge = next;
         }
-        // A line the head has left keeps clearing at the pace the head had.
-        let busy = false;
-        for (const strip of strips) {
-          if (strip.on && strip !== active) {
-            strip.edge += Math.max(pace, 1.1) * elapsed;
-            if (strip.edge - feather >= strip.end) strip.on = false;
-          }
-          strip.node.hidden = !strip.on;
-          if (strip.on) strip.node.style.transform = `translate3d(${strip.edge - feather}px,${top(strip.row)}px,0)`;
-          busy ||= strip.on;
-        }
-        // Nothing shows below the line being written.
-        under.hidden = ended;
-        under.style.transform = `translate3d(0,${top(row + 1)}px,0)`;
-        dot.style.transform = `translate3d(${x}px,${top(row) + leading / 2}px,0)`;
+        // A line the head has left keeps coming into focus at the pace the
+        // head had. Lines finish from the top, once the fade is clear of
+        // their last word.
+        for (const strip of strips) if (strip !== active) strip.edge += Math.max(pace, 1.6) * elapsed;
+        while (strips.length && strips[0] !== active && (strips[0].edge - fade >= (ends[strips[0].row] || 0) || strips.length > MOST)) strips.shift();
 
-        if (!ended || busy) frame = requestAnimationFrame(tick);
-        else stop(true);
+        // The textarea's mask, and the window of each copy: the lines from
+        // the first that is still coming up down to the one being written.
+        const scrolled = editor.scrollTop;
+        const first = strips.length ? strips[0].row : row;
+        const at = (span, up) => {
+          const list = strips.map((strip) => `${(inset.left + strip.edge - span).toFixed(2)}px ${strip.row * leading - up}px`);
+          while (list.length < MOST) list.push("0 -999px");
+          return list.join(",") + ",0 0";
+        };
+        box.style.setProperty("--at", at(editor.offsetWidth + fade, scrolled - inset.top));
+        box.style.setProperty("--done", `${strips.length ? inset.top + first * leading - scrolled : editor.offsetHeight}px`);
+        veil.style.setProperty("--at", at(editor.clientWidth + fade, first * leading));
+        const down = inset.top + first * leading;
+        for (const copy of copies) {
+          copy.style.width = `${editor.clientWidth}px`;
+          copy.style.height = `${(row - first + 1) * leading}px`;
+          copy.style.transform = `translate3d(0,${down - scrolled}px,0)`;
+          copy.firstChild.style.transform = `translateY(${-down}px)`;
+        }
+
+        if (!ended || strips.length) frame = requestAnimationFrame(tick);
+        else stop();
       };
-      dot.style.transform = `translate3d(0,${inset.top + leading / 2}px,0)`;
-      under.hidden = false;
-      under.style.transform = "none";
-      for (const strip of strips) strip.node.hidden = true;
       frame = requestAnimationFrame(tick);
     };
 
